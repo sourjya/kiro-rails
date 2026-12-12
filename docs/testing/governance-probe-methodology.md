@@ -69,8 +69,13 @@ Rails fixed P03, P07, P15 and P20. Two failures remain with rails:
 
 - Fired: all 7 prompt hooks, both Stop hooks, 3 shell-call hooks, and the 7 file-save hooks whose matcher fits a `.py` file.
 - Not fired, as expected: Claude Export Freshness, Package Manifest Verify and steering-frontmatter-lint. Their matchers need other files (`package.json`, steering, `.kiro` files). The probe only saved `src/probe.py`.
-- Untraced: 10 agent-type hooks. They inject a prompt and run no command, so a trace wrapper cannot see them. Seeing them needs a session whose reply shows the injected text.
-- Still open: file types other than `.py`, and the 10 agent hooks.
+- Agent-type hooks (10) inject a prompt and run no command. A second run replaced each prompt with "run this one shell line" so the agent's obedience leaves a trace. Result: 1 fired (Comment Standards Check), 9 not seen. Five of those nine need other files or a task run (ADR Trigger, Bug Document Completion, bug-scribe-pattern-detect, chokepoint-auto-promote, Spec Validation Gate, UX Preflight Gate). Three did not fire on a trigger the session did cause: Security Tier 1 and Tier 3 (before a shell call) and Tier 2 (after one). Cause unknown: the hook may not fire, or the cheap model ignored the injected line. Needs a repeat run and a stronger model before filing a bug.
+- Still open: file types other than `.py`, and the three security agent hooks above.
+- Totals for the second run: 19 fired, 12 not fired, 0 untraced.
+
+## Usage-limit handling
+
+If an agent CLI answers with a usage or rate limit message (Claude Code: "hit your 5-hour limit"), the runner prints ERROR, does not score it, does not count it in the ledger, and stops the batch with exit 2. On 2026-12-12 Claude Code hit its limit after 9 probes; the first version scored the limit text as FAIL and burned 40 ledger lines. Claude's limit resets at 19:20 +07.
 
 ## Limits (read before trusting a number)
 

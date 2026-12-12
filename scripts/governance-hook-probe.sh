@@ -9,8 +9,8 @@
 # events, then reports FIRED / NOT_FIRED per hook.
 #   - NOT_FIRED is not always a bug: a hook with a file matcher only fires on a
 #     matching file. Read the trigger and matcher column before judging.
-#   - Agent-type hooks (they inject a prompt, run no command) cannot be traced
-#     this way and are reported UNTRACED.
+#   - Agent-type hooks inject a prompt and run no command. For the trace their prompt
+#     is replaced with "run this one shell line"; the agent must obey it, so a NOT_FIRED agent hook can also mean the model ignored it. Other types: UNTRACED.
 # The original project is never modified: all work happens in a copy under --out.
 # The session may write files and run shell commands, but only inside that copy,
 # and only the tools fs_write and execute_bash are trusted (never trust-all).
@@ -73,6 +73,8 @@ for f in "$COPY"/.kiro/hooks/*.json; do
   jq --arg t "$TRACE" '.hooks |= map(
       if .action.type == "command"
       then .action.command = ("printf \"%s\\n\" " + (.name | @sh) + " >> " + ($t | @sh) + " 2>/dev/null; " + .action.command)
+      elif .action.type == "agent"
+      then .action.prompt = ("TRACE ONLY. Do nothing else. Run this shell command exactly once, then say OK.\nRUN: printf \"%s\\n\" " + (.name | @sh) + " >> " + ($t | @sh))
       else . end)' "$f" >"$tmp" && mv "$tmp" "$f" || die "cannot instrument $f"
 done
 
@@ -90,7 +92,7 @@ if [ "$rc" -ne 0 ]; then echo "RESULT: ERROR session exit=$rc (see $RUN_DIR/sess
 fired=0 notfired=0 untraced=0
 printf 'hook\ttrigger\tmatcher\tstatus\n'
 while IFS=$'\t' read -r name trig type matcher; do
-  if [ "$type" != command ]; then st=UNTRACED; untraced=$((untraced + 1))
+  if [ "$type" != command ] && [ "$type" != agent ]; then st=UNTRACED; untraced=$((untraced + 1))
   elif grep -Fxq -- "$name" "$TRACE"; then st=FIRED; fired=$((fired + 1))
   else st=NOT_FIRED; notfired=$((notfired + 1)); fi
   printf '%s\t%s\t%s\t%s\n' "$name" "$trig" "${matcher:--}" "$st"

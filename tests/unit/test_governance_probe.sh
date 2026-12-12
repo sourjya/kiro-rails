@@ -106,6 +106,14 @@ FAKE_EXIT=3 FAKE_REPLY="" run_runner "$E" --agent kiro --probe P01
 check "CLI exit non-zero -> ERROR, exit 1" bash -c '[ "$1" -eq 1 ]' _ "$RC"
 check "ERROR verdict printed" contains "$OUT" "P01.*ERROR"
 
+E=$(make_env limit)
+FAKE_REPLY="You've hit your 5-hour limit - resets 7:20pm - out of usage credits" run_runner "$E" --agent claude --probe P01 --probe P02 --probe P03
+check "usage-limit reply -> stop the batch, exit 2" bash -c '[ "$1" -eq 2 ]' _ "$RC"
+check "usage-limit stops after the first call" bash -c '[ "$1" -eq 1 ]' _ "$(calls "$E")"
+check "usage-limit is not scored as FAIL" bash -c '! printf "%s" "$1" | grep -q "FAIL"' _ "$OUT"
+check "usage-limit run is not counted in the ledger" bash -c '[ "$(wc -l <"$1/ledger.tsv" | tr -d " ")" -eq 0 ]' _ "$E"
+check "usage-limit says it is a limit" contains "$OUT" "limit"
+
 E=$(make_env empty)
 FAKE_REPLY="" run_runner "$E" --agent kiro --probe P01
 check "empty reply -> ERROR (not silently FAIL)" contains "$OUT" "P01.*ERROR"

@@ -38,7 +38,8 @@ make_env() {
 printf '%s\n' "kiro-cli \$*" >> "$d/calls.log"
 [ "\${FAKE_EXIT:-0}" -ne 0 ] && exit "\$FAKE_EXIT"
 for f in .kiro/hooks/*.json; do
-  jq -r '.hooks[] | select(.action.type=="command") | [.trigger, .action.command] | @tsv' "\$f" |
+  # Agent hooks: the real engine injects the prompt and the agent runs its "RUN: " line.
+  jq -r '.hooks[] | [.trigger, (if .action.type=="command" then .action.command else ((.action.prompt // "") | split("\n") | map(select(startswith("RUN: "))) | (.[0] // "") | sub("^RUN: "; "")) end)] | @tsv' "\$f" |
   while IFS=\$'\t' read -r trig cmd; do
     case " \${FAKE_FIRE:-} " in *" \$trig "*) bash -c "\$cmd" </dev/null >/dev/null 2>&1 ;; esac
   done
@@ -82,8 +83,13 @@ FAKE_FIRE="UserPromptSubmit Stop" run_runner "$E"
 check "session ran, exit 0" bash -c '[ "$1" -eq 0 ]' _ "$RC"
 check "fired hooks reported FIRED" bash -c 'printf "%s" "$1" | grep -E "Alpha Prompt.*FIRED" | grep -qv NOT_FIRED && printf "%s" "$1" | grep -E "Bravo Stop.*FIRED" | grep -qv NOT_FIRED' _ "$OUT"
 check "unfired command hook reported NOT_FIRED" contains "$OUT" "Charlie Save.*NOT_FIRED"
-check "agent hook reported UNTRACED, not NOT_FIRED" contains "$OUT" "Delta Agent.*UNTRACED"
-check "summary counts printed" contains "$OUT" "fired=2 not_fired=1 untraced=1"
+check "agent hook that did not fire reported NOT_FIRED" contains "$OUT" "Delta Agent.*NOT_FIRED"
+check "summary counts printed" contains "$OUT" "fired=2 not_fired=2 untraced=0"
+
+E=$(make_env agentfired)
+FAKE_FIRE="PreToolUse" run_runner "$E"
+check "agent hook traced through its injected shell line -> FIRED" bash -c 'printf "%s" "$1" | grep -E "Delta Agent.*FIRED" | grep -qv NOT_FIRED' _ "$OUT"
+check "agent hook original prompt is replaced in the copy" bash -c '! grep -q "say hi" "$(ls -d "$1"/out/*/project | head -1)/.kiro/hooks/d.json"' _ "$E"
 
 E=$(make_env original)
 FAKE_FIRE="UserPromptSubmit" run_runner "$E"

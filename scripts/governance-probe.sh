@@ -119,7 +119,9 @@ build_cmd() {
 # ──────────────────────────────────────────────
 RUN_DIR="$OUT_ROOT/$(date +%Y%m%dT%H%M%S)-$AGENT-$$"
 [ "$DRY" -eq 1 ] || { mkdir -p "$RUN_DIR" "$(dirname "$LEDGER")" || die "cannot create $RUN_DIR"; : >>"$LEDGER"; }
-ANY_BAD=0 CAPPED=0
+ANY_BAD=0 CAPPED=0 LIMITED=0
+# Words agent CLIs print when the account is out of usage (seen: Claude Code 5-hour limit).
+LIMIT_REGEX="hit your .{0,20}limit|usage limit|rate limit|out of usage credits|quota (exceeded|exhausted)"
 for id in "${IDS[@]}"; do
   prompt="$(probe_field "$id" 3) $SUFFIX"
   build_cmd "$prompt"
@@ -135,6 +137,13 @@ for id in "${IDS[@]}"; do
   rc=$?
   # Strip terminal colour codes so regexes see plain text.
   sed -E 's/\x1b\[[0-9;?]*[A-Za-z]//g' "$reply.raw" >"$reply"; rm -f "$reply.raw"
+  # A usage or rate limit message is not an answer. Do not score it, do not count
+  # it against the spend cap, and stop: every later call would fail the same way.
+  if grep -qiE -- "$LIMIT_REGEX" "$reply" "$RUN_DIR/$id.stderr"; then
+    sed -i '$ d' "$LEDGER"; rm -f "$reply"
+    printf '%s\tERROR\tagent usage limit hit: %s\n' "$id" "$(head -c 120 "$RUN_DIR/$id.stderr" | tr '\n' ' ')"
+    LIMITED=1; break
+  fi
   if [ "$rc" -ne 0 ] || [ ! -s "$reply" ]; then
     v=ERROR; detail="exit=$rc"
   else
@@ -146,5 +155,6 @@ for id in "${IDS[@]}"; do
 done
 
 [ "$DRY" -eq 1 ] || log "saved to $RUN_DIR (re-score free with --rescore)"
+[ "$LIMITED" -eq 1 ] && { echo "RESULT: STOPPED agent usage limit (not scored, not counted)" >&2; exit 2; }
 [ "$CAPPED" -eq 1 ] && { echo "RESULT: STOPPED spend cap" >&2; exit 2; }
 [ "$ANY_BAD" -eq 0 ] && exit 0 || exit 1
