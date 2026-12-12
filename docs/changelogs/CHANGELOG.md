@@ -6,21 +6,6 @@ Rolling policy: archive to CHANGELOG.YYYY-MM-DD.md when exceeding 500 lines.
 
 ## Unreleased
 
-## 2026-12-12 — Draft (3 commits since last update)
-
-### Added
-
-- governance-inventory.sh lists governance units and checks classification coverage
-
-### Fixed
-
-- inventory level-1 sections with body text (e.g. Part N rules)
-
-### Other
-
-- Merge pull request #2 from sourjya/docs/krl-56-efficiency-governance
-
-
 ### Added
 
 - **KRL-60: governance rule inventory** — `scripts/governance-inventory.sh` lists every governance unit (steering `##` sections and body-bearing `#` sections, hooks in both `when`/`then` and `trigger`/`action` shapes, review prompts, skills) as TSV; `--check` reports unmapped, stale and bad-layer rows. Classification of all 231 units by layer (L0-L4), module and trigger in `docs/references/governance-rule-inventory.tsv`, findings (duplicates, misplaced rules, conflicts, gaps, hooks to verify) in `docs/references/governance-rule-inventory.md`. Tests: `tests/unit/test_governance_inventory.sh` (18).
