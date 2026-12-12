@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "profiles": [
+    {
+      "id": "a",
+      "tier": "V0",
+      "match": {
+        "argv_prefix": [
+          "npx",
+          "vitest",
+          "run"
+        ],
+        "allow_filters": false
+      },
+      "class": "hermetic",
+      "required_exact": [
+        "tracked_content",
+        "untracked_content",
+        "lockfiles",
+        "environment",
+        "platform"
+      ],
+      "origin_required": "local",
+      "max_age_hours": 24,
+      "reuse": "off"
+    },
+    {
+      "id": "b",
+      "tier": "V1",
+      "match": {
+        "argv_prefix": [
+          "npx",
+          "vitest",
+          "run"
+        ],
+        "allow_filters": false
+      },
+      "class": "hermetic",
+      "required_exact": [
+        "tracked_content",
+        "untracked_content",
+        "lockfiles",
+        "environment",
+        "platform"
+      ],
+      "origin_required": "local",
+      "max_age_hours": 24,
+      "reuse": "off"
+    },
+    {
+      "id": "c",
+      "tier": "V2",
+      "match": {
+        "argv_prefix": [
+          "npx",
+          "vitest",
+          "run"
+        ],
+        "allow_filters": false
+      },
+      "class": "hermetic",
+      "required_exact": [
+        "tracked_content",
+        "untracked_content",
+        "lockfiles",
+        "environment",
+        "platform"
+      ],
+      "origin_required": "ci",
+      "max_age_hours": 24,
+      "reuse": "off"
+    },
+    {
+      "id": "d",
+      "tier": "V3",
+      "match": {
+        "argv_prefix": [
+          "npx",
+          "vitest",
+          "run"
+        ],
+        "allow_filters": false
+      },
+      "class": "hermetic",
+      "required_exact": [
+        "tracked_content",
+        "untracked_content",
+        "lockfiles",
+        "environment",
+        "platform"
+      ],
+      "origin_required": "reviewer",
+      "max_age_hours": 24,
+      "reuse": "off"
+    },
+    {
+      "id": "e",
+      "tier": "V4",
+      "match": {
+        "argv_prefix": [
+          "npx",
+          "vitest",
+          "run"
+        ],
+        "allow_filters": false
+      },
+      "class": "hermetic",
+      "required_exact": [
+        "tracked_content",
+        "untracked_content",
+        "lockfiles",
+        "environment",
+        "platform"
+      ],
+      "origin_required": "ci",
+      "max_age_hours": 24,
+      "reuse": "off"
+    }
+  ]
+}

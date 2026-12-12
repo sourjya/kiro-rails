@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "profiles": [
+    {
+      "id": "unit-fast",
+      "tier": "V0",
+      "match": {
+        "argv_prefix": [
+          "npx",
+          "vitest",
+          "run"
+        ],
+        "allow_filters": false
+      },
+      "class": "hermetic",
+      "required_exact": [
+        "tracked_content",
+        "untracked_content",
+        "lockfiles",
+        "environment",
+        "platform"
+      ],
+      "origin_required": "cloud",
+      "max_age_hours": 24,
+      "reuse": "off"
+    }
+  ]
+}

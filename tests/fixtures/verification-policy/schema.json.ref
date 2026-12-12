@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$"
+    },
+    "profiles": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "V0",
+              "V1",
+              "V2",
+              "V3",
+              "V4"
+            ]
+          },
+          "match": {
+            "type": "object",
+            "properties": {
+              "argv_prefix": {
+                "minItems": 1,
+                "maxItems": 16,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              },
+              "allow_filters": {
+                "default": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "argv_prefix",
+              "allow_filters"
+            ],
+            "additionalProperties": false
+          },
+          "class": {
+            "type": "string",
+            "enum": [
+              "hermetic",
+              "unknown"
+            ]
+          },
+          "required_exact": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "tracked_content",
+                "untracked_content",
+                "ignored_declared_inputs",
+                "lockfiles",
+                "installed_dependencies",
+                "workspace_links",
+                "built_artifacts",
+                "toolchain",
+                "environment",
+                "secrets",
+                "platform",
+                "external_state"
+              ]
+            }
+          },
+          "allow_absent": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "tracked_content",
+                "untracked_content",
+                "ignored_declared_inputs",
+                "lockfiles",
+                "installed_dependencies",
+                "workspace_links",
+                "built_artifacts",
+                "toolchain",
+                "environment",
+                "secrets",
+                "platform",
+                "external_state"
+              ]
+            }
+          },
+          "origin_required": {
+            "type": "string",
+            "enum": [
+              "local",
+              "ci",
+              "reviewer"
+            ]
+          },
+          "max_age_hours": {
+            "default": 24,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 168
+          },
+          "reuse": {
+            "type": "string",
+            "enum": [
+              "off",
+              "exact"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "tier",
+          "match",
+          "class",
+          "required_exact",
+          "origin_required",
+          "max_age_hours",
+          "reuse"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "profiles"
+  ],
+  "additionalProperties": false
+}
