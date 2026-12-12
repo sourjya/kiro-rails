@@ -34,13 +34,14 @@ fi
 # Find the last commit that modified the changelog
 LAST_CHANGELOG_COMMIT=$(git log -1 --format=%H -- "$CHANGELOG" 2>/dev/null || true)
 
+# --no-merges: merge commits ("Merge pull request #N ...") repeat the work of the
+# commits they merge and are not changelog material (BUG-002).
 if [ -z "$LAST_CHANGELOG_COMMIT" ]; then
     # Changelog exists but was never committed — use all commits
-    COMMIT_RANGE="HEAD"
-    COMMITS=$(git log --oneline --format="%s" 2>/dev/null || true)
+    COMMITS=$(git log --no-merges --oneline --format="%s" 2>/dev/null || true)
 else
     # Commits since last changelog update
-    COMMITS=$(git log --oneline --format="%s" "${LAST_CHANGELOG_COMMIT}..HEAD" 2>/dev/null || true)
+    COMMITS=$(git log --no-merges --oneline --format="%s" "${LAST_CHANGELOG_COMMIT}..HEAD" 2>/dev/null || true)
 fi
 
 if [ -z "$COMMITS" ]; then
@@ -75,8 +76,11 @@ OTHER=$(echo "$COMMITS" | grep -ivE '^(feat|fix|docs|refactor|chore|test|ui)(\(|
 # Build the draft entry
 # ──────────────────────────────────────────────
 
+# The draft is marked with an HTML comment, not a "## " heading: a level-2
+# heading inside "## Unreleased" reads as a new version section and breaks the
+# changelog structure (BUG-002). Group headings stay at "###".
 DRAFT=""
-DRAFT+="## ${DATE} — Draft (${COMMIT_COUNT} commits since last update)"
+DRAFT+="<!-- changelog-draft ${DATE}: ${COMMIT_COUNT} commits since last changelog update; curate before release -->"
 DRAFT+=$'\n'
 
 if [ -n "$FEATS" ]; then

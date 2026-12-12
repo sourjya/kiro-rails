@@ -106,7 +106,7 @@ database 0.4k, API 0.4k), and from phase modules that apply only at one moment
 ### 3.5 Hooks needing verification (KRL-61)
 
 - `bug-scribe-capture-diff`, `bug-scribe-on-fix`, `bug-scribe-pattern-detect` use a `trigger`/`action` file shape and event names (`fileEdit`, `beforeCommit`) that differ from the other 28 hooks (`when`/`then`, `fileEdited`, `preToolUse`). The Claude exporter already reports them as untranslatable. Whether Kiro runs them is unverified.
-- Exported Claude hooks now act, not remind (KRL-18): `changelog-maintenance` writes malformed drafts on every commit (KRL-76), `variant-search-on-fix-branch` output is noisy, `fix-spiral-detector` appends to the chokepoint log, `branch-hygiene-check` deletes merged local branches.
+- Exported Claude hooks now act, not remind (KRL-18): `changelog-maintenance` wrote malformed drafts on every commit (fixed: BUG-002 / KRL-76), `variant-search-on-fix-branch` output is noisy, `fix-spiral-detector` appended to the chokepoint log on every prompt (fixed: one entry per branch), `branch-hygiene-check` deletes merged local branches.
 
 ## 4. Next steps
 

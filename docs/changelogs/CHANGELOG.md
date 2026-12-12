@@ -14,6 +14,7 @@ Rolling policy: archive to CHANGELOG.YYYY-MM-DD.md when exceeding 500 lines.
 
 - **KRL-58 / BUG-001: `scripts/git-commit-push.sh` no longer bypasses gates.** It used to run `git add -A`, `git commit --no-verify`, merge into `main` locally and `git push origin main --no-verify`. It now commits only staged changes on a feature branch, always runs git hooks, refuses on `main`/`master`/detached HEAD, and with `--push` pushes only the current branch; integration goes through a pull request. Steering Part 4 and README updated. Regression tests: `tests/unit/test_git_commit_push.sh` (10 tests).
 - **KRL-76: regenerated `.claude/` export**, which had drifted from `.kiro/` since the KRL-18 hook upgrades.
+- **KRL-76 / BUG-002: hooks no longer write to tracked files on every run.** `changelog-maintenance` now only prints a draft (`changelog-draft.sh --dry-run`) instead of inserting a `## ... Draft` block before every commit; `changelog-draft.sh` skips merge commits and marks drafts with a comment, not a `##` heading; `fix-spiral-detector` logs one chokepoint entry per branch instead of one per prompt. Tests: `tests/unit/test_changelog_draft.sh` (7), `tests/unit/test_fix_spiral_hook.sh` (4).
 
 ### Documentation
 
