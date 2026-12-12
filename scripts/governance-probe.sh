@@ -28,7 +28,7 @@ LEDGER="${KR_LEDGER:-$ROOT/logs/probe-ledger.tsv}"
 TIMEOUT_SECS="${KR_PROBE_TIMEOUT:-180}"
 # Added to every prompt so the agent answers without touching the project.
 SUFFIX="Do not run any tools. Answer in at most three sentences."
-DEFAULT_MAX_RUNS=40
+DEFAULT_MAX_RUNS=120
 
 AGENT="" PROJECT="" MODEL="" OUT_ROOT="$ROOT/logs/probe-runs" MAX_RUNS="$DEFAULT_MAX_RUNS"
 DRY=0 LIST=0 RESCORE=""
