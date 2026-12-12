@@ -178,6 +178,7 @@ steering:versioning#git-tag-commands	L4	ref-release	phase:release|action:tag,rel
 hook:adr-trigger-infra-changes	L2	planning	event:fileEdited(infra)	enforcement	
 hook:branch-hygiene-check	L2	integration	event:userPromptSubmit	enforcement	Claude export auto-deletes merged local branches
 hook:bug-doc-completion-check	L3	bug-fix	event:fileEdited(docs/bugs)	enforcement	
+hook:branch-delete-guard	L3	delivery	event:beforeRemoteBranchDelete	enforcement	KRL-82: blocks deleting a branch that an open PR targets
 hook:bug-scribe-capture-diff	L3	bug-fix	event:beforeCommit	enforcement	converted to Kiro V3 .json (BUG-004)
 hook:bug-scribe-on-fix	L3	bug-fix	event:fileEdit	enforcement	converted to Kiro V3 .json, PostFileSave (BUG-004)
 hook:bug-scribe-pattern-detect	L3	bug-fix	event:fileEdit	enforcement	converted to Kiro V3 .json, PostFileSave (BUG-004)

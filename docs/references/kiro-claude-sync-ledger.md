@@ -88,6 +88,7 @@ on the Claude side.
 | Source (.kiro/hooks) | Hash | Claude target | Fidelity | Notes |
 |---|---|---|---|---|
 | `adr-trigger-infra-changes.json` | `e4d9582b5e91` | settings.json PostToolUse (Edit/Write) | adapted | trigger=PostFileSave |
+| `branch-delete-guard.json` | `685a1b33b8f8` | settings.json PreToolUse (Bash) | verbatim | trigger=PreToolUse |
 | `branch-hygiene-check.json` | `114e17e0f172` | settings.json UserPromptSubmit | verbatim | trigger=UserPromptSubmit |
 | `bug-doc-completion-check.json` | `bd46589e2fc0` | settings.json PostToolUse (Edit/Write) | adapted | trigger=PostFileSave |
 | `bug-scribe-capture-diff.json` | `36f288011040` | settings.json PreToolUse (Bash) | verbatim | trigger=PreToolUse |

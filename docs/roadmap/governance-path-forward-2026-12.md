@@ -5,7 +5,7 @@
 | Date | 2026-12-12 |
 | Status | Plan for approval. Planning only: no steering, hook, exporter, workflow, branch-protection, install, push or paid-inference change is authorized by this document. |
 | Tickets | KRL-59 (progressive loading, epic), KRL-56 (EXP-054A efficiency), KRL-57 (EXP-055 delivery and verification), KRL-58 (gate-bypass bug) |
-| Inputs | [EXP-054A proposal](../ideas/exp-054a-efficiency-governance-proposal.md), [ADR-003](../decisions/ADR-003-efficiency-governance-decisions.md), [EXP-054A benchmark plan](../testing/exp-054a-benchmark-plan.md), [EXP-055 proposal](../ideas/exp-055-delivery-verification-governance-proposal.md), [adapter assessment](../references/native-adapter-compatibility-exp-054a-055.md), operator research spec "Progressive Governance Loading" (attached to KRL-59) |
+| Inputs | [EXP-054A proposal](../ideas/exp-054a-efficiency-governance-proposal.md), [ADR-003](../decisions/ADR-003-efficiency-governance-decisions.md), [EXP-054A benchmark plan](../testing/exp-054a-benchmark-plan.md), [EXP-055 proposal](../ideas/exp-055-delivery-verification-governance-proposal.md), [EXP-055B proposal](../ideas/exp-055b-integration-governance-proposal.md), [adapter assessment](../references/native-adapter-compatibility-exp-054a-055.md), operator research spec "Progressive Governance Loading" (attached to KRL-59) |
 
 ## 1. Direction
 

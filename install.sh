@@ -81,6 +81,7 @@ MANAGED_FILES=(
   .kiro/hooks/adr-trigger-infra-changes.json
   .kiro/hooks/branch-hygiene-check.json
   .kiro/hooks/bug-doc-completion-check.json
+  .kiro/hooks/branch-delete-guard.json
   .kiro/hooks/bug-scribe-capture-diff.json
   .kiro/hooks/bug-scribe-on-fix.json
   .kiro/hooks/bug-scribe-pattern-detect.json
@@ -109,6 +110,7 @@ MANAGED_FILES=(
   .kiro/hooks/type-check-on-stop.json
   .kiro/hooks/ux-preflight-gate.json
   .kiro/hooks/variant-search-on-fix-branch.json
+  scripts/branch-delete-guard.sh
   scripts/bug-scribe.sh
   scripts/changelog-draft.sh
   scripts/deprecated-pattern-detect.sh
