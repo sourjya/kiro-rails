@@ -39,7 +39,7 @@ run() { OUT="$("$CHECK" "$1" 2>&1)"; RC=$?; }
 # ──────────────────────────────────────────────
 # TracePulse fixtures: accept exactly the valid ones
 # ──────────────────────────────────────────────
-check "fixtures: manifest present with 25 entries" bash -c '[ "$(jq ".fixtures|length" "$1/manifest.json")" -eq 25 ]' _ "$FIX"
+check "fixtures: manifest present with 31 entries (schema 1.1)" bash -c '[ "$(jq ".fixtures|length" "$1/manifest.json")" -eq 31 ]' _ "$FIX"
 while IFS=$'\t' read -r file valid note; do
   run "$FIX/$file"
   if [ "$valid" = true ]; then

@@ -18,6 +18,8 @@
 # Exit:  0 valid; 1 invalid (each broken rule printed, one per line); 2 usage error.
 set -uo pipefail
 
+# Conforms to the runner's policy schema 1.1 (fixtures pinned in
+# tests/fixtures/verification-policy/SOURCE.txt). Readers accept any 1.x minor version.
 # Limits from the runner's schema README. Keep in sync with tests/fixtures/verification-policy/SOURCE.txt.
 MAX_BYTES=65536
 
@@ -60,6 +62,12 @@ ERRORS="$(jq -r '
     ( if has("max_age_hours") and ((int(.max_age_hours) | not) or .max_age_hours < 1 or .max_age_hours > 168) then "\($at): max_age_hours must be an integer from 1 to 168" else empty end ),
     ( if has("required_exact") then catlist("\($at).required_exact"; .required_exact; 1) else empty end ),
     ( if has("allow_absent") then catlist("\($at).allow_absent"; .allow_absent; 0) else empty end ),
+    # Schema 1.1: allow_absent only relaxes categories the profile requires, so every
+    # entry must also be in required_exact (an extra entry would silently do nothing).
+    ( if has("allow_absent") and has("required_exact") and ((.allow_absent | type) == "array") and ((.required_exact | type) == "array")
+      then (.required_exact as $req | .allow_absent[] | . as $c | select(($req | index($c)) == null)
+            | "\($at).allow_absent: \(.|tojson) is not in required_exact")
+      else empty end ),
     ( if has("match") then
         ( .match as $m |
           if ($m | type) != "object" then "\($at).match: must be an object" else
