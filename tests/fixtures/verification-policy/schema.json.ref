@@ -4,7 +4,7 @@
   "properties": {
     "schema_version": {
       "type": "string",
-      "pattern": "^\\d+\\.\\d+$"
+      "pattern": "^1\\.\\d+$"
     },
     "profiles": {
       "maxItems": 100,
@@ -76,7 +76,8 @@
                 "platform",
                 "external_state"
               ]
-            }
+            },
+            "uniqueItems": true
           },
           "allow_absent": {
             "type": "array",
@@ -96,7 +97,8 @@
                 "platform",
                 "external_state"
               ]
-            }
+            },
+            "uniqueItems": true
           },
           "origin_required": {
             "type": "string",

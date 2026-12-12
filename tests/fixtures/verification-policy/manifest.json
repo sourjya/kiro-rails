@@ -2,6 +2,11 @@
   "schema": "tracepulse.verification-policy-fixtures/1",
   "fixtures": [
     {
+      "file": "invalid-allow-absent-not-required.json",
+      "valid": false,
+      "note": "allow_absent names a category that is not in required_exact"
+    },
+    {
       "file": "invalid-bad-version-format.json",
       "valid": false,
       "note": "schema_version must be MAJOR.MINOR"
@@ -50,6 +55,11 @@
       "file": "invalid-profiles-not-array.json",
       "valid": false,
       "note": "profiles must be an array"
+    },
+    {
+      "file": "invalid-size-limit-plus-one.json",
+      "valid": false,
+      "note": "65,537 UTF-8 bytes is rejected as too large"
     },
     {
       "file": "invalid-unknown-category.json",
@@ -107,9 +117,14 @@
       "note": "V0-V1 local ok; V2-V3 need ci or reviewer; V4 never reuses"
     },
     {
-      "file": "valid-allow-absent.json",
+      "file": "valid-allow-absent-subset.json",
       "valid": true,
-      "note": "allow_absent lists categories that may be absent"
+      "note": "allow_absent lists only categories that are in required_exact"
+    },
+    {
+      "file": "valid-allow-absent.json",
+      "valid": false,
+      "note": "schema 1.1: allow_absent names a category outside required_exact, now rejected (was valid in 1.0)"
     },
     {
       "file": "valid-empty-profiles.json",
@@ -125,6 +140,21 @@
       "file": "valid-minor-newer.json",
       "valid": true,
       "note": "same MAJOR, newer MINOR is accepted"
+    },
+    {
+      "file": "valid-size-limit-exact.json",
+      "valid": true,
+      "note": "exactly 65,536 UTF-8 bytes (the limit) is accepted"
+    },
+    {
+      "file": "valid-v0-origin-ci.json",
+      "valid": true,
+      "note": "V0 may require a stronger origin (ci)"
+    },
+    {
+      "file": "valid-v1-origin-reviewer.json",
+      "valid": true,
+      "note": "V1 may require the strongest origin (reviewer)"
     }
   ]
 }

@@ -30,3 +30,13 @@ When a pattern appears 3+ times, promote it to a steering rule per `.kiro/steeri
 - **Pattern:** PIPEFAIL_SIGPIPE (new category: early-exit reader in a pipefail pipeline)
 - **Guardrail candidate:** lint for `| grep -q` (and `| head`) inside `if`/`&&` conditions in scripts that set pipefail; test fixtures need one long-history case.
 - **Status:** Resolved
+
+### CP-004: allow_absent subset rule did not fire | scripts/verification-policy-check.sh | attempt #2 | gap: jq `$x | index(.)` rebinds `.` to $x, so the entry was never compared
+
+- **Date:** 2026-12-12
+- **Ticket:** KRL-57
+- **Root cause:** inside `$req | index(.)` the dot is `$req`, so the check compared the list with itself.
+- **Resolution:** bind the entry first (`. as $c | ($req | index($c))`); the two 1.1 fixtures that failed now pass.
+- **Pattern:** JQ_CONTEXT (new category: `.` rebound inside a pipe)
+- **Guardrail candidate:** in jq, bind loop values with `as $x` before piping into another value.
+- **Status:** Resolved
