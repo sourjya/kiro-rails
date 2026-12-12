@@ -33,6 +33,9 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 HOOK_INPUT="$SCRIPT_DIR/lib/hook-input.sh"
+# Shared gh lookups (also used by branch-check.sh --prs, KRL-72).
+# shellcheck source=lib/pr-graph.sh
+. "$SCRIPT_DIR/lib/pr-graph.sh"
 
 usage() { echo "usage: $0 --branch <name> | --command \"<cmd>\" | --hook" >&2; exit 3; }
 command -v jq >/dev/null 2>&1 || { echo "branch-delete-guard: jq is required" >&2; exit 2; }
@@ -47,19 +50,18 @@ check_branch() {
     echo "WARNING: operator override KR_ALLOW_BRANCH_DELETE=1, deleting '$b' without checking dependents"
     return 0
   fi
-  if ! def="$(gh repo view --json defaultBranchRef 2>/dev/null | jq -r '.defaultBranchRef.name // empty')"; then
+  if ! def="$(prg_default_branch)"; then
     echo "cannot verify '$b': GitHub could not be asked for the default branch (gh failed)"; return 2
   fi
   if [ "$b" = "$def" ] || [ "$b" = main ] || [ "$b" = master ]; then
     echo "REFUSED: '$b' is the default branch; it is never deleted"; return 1
   fi
-  if ! open="$(gh pr list --state open --base "$b" --json number,title,headRefName,url 2>/dev/null)" \
-     || ! n="$(printf '%s' "$open" | jq 'length' 2>/dev/null)"; then
+  if ! open="$(prg_open_dependents "$b")" || ! n="$(printf '%s' "$open" | jq 'length' 2>/dev/null)"; then
     echo "cannot verify '$b': GitHub could not be asked for open pull requests based on it (gh failed)"; return 2
   fi
   [ "$n" -eq 0 ] && { echo "ok: no open pull request targets '$b'"; return 0; }
   # Where dependents should go: the base of the branch's own PR, else the default branch.
-  base="$(gh pr list --state all --head "$b" --json number,baseRefName 2>/dev/null | jq -r '.[0].baseRefName // empty' 2>/dev/null)"
+  base="$(prg_own_pr_base "$b")"
   base="${base:-$def}"
   echo "REFUSED: $n open pull request(s) target '$b'. Deleting it would close them unmerged:"
   printf '%s' "$open" | jq -r '.[] | "  #\(.number) \(.title) (\(.headRefName)) \(.url)"'

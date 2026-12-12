@@ -20,3 +20,13 @@ When a pattern appears 3+ times, promote it to a steering rule per `.kiro/steeri
 - **Pattern:** TYPE_MISMATCH
 - **File:** `tests/fixtures/bug-scribe/valid-python.py`
 - **Status:** Open — pending resolution
+
+### CP-003: branch-check --status reported a new branch as MERGED-ALIVE on the real repo | scripts/branch-check.sh | attempt #2 | gap: tests used a tiny history, so a pipefail + grep -q SIGPIPE false negative never showed
+
+- **Date:** 2026-12-12
+- **Ticket:** KRL-72
+- **Root cause:** `git rev-list ... | grep -qx` exits early on a long history; rev-list gets SIGPIPE and `set -o pipefail` makes the pipeline false.
+- **Resolution:** read the whole list (`[ -n "$(... | grep -x ...)" ]`) and add a 400-commit test that failed on the old line.
+- **Pattern:** PIPEFAIL_SIGPIPE (new category: early-exit reader in a pipefail pipeline)
+- **Guardrail candidate:** lint for `| grep -q` (and `| head`) inside `if`/`&&` conditions in scripts that set pipefail; test fixtures need one long-history case.
+- **Status:** Resolved

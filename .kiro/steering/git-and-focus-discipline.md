@@ -62,7 +62,9 @@ most common and most damaging failure mode.
    Do not keep it "just in case" - main has the history.
 5. **Detect collisions while you work.** Run `bash scripts/branch-check.sh` (no args)
    to list other unmerged branches editing the same files you are - the early-warning
-   signal for silent divergence.
+   signal for silent divergence. `--status` shows how far each branch is behind `main`
+   (WARN at 3 days or 50 commits, BLOCK at 7 days); `--prs` lists pull requests that
+   build on a branch, need retargeting or rebuilding, or carry another open PR's commits.
 6. **Prune merged branches regularly:**
    ```bash
    git branch --merged main | grep -v '^\*\|main' | xargs -r git branch -d
