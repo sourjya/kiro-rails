@@ -438,7 +438,7 @@ This generates:
 
 You can also export to a single tool: `--cursor`, `--claude`, `--copilot`, or `--codex`.
 
-The first three targets concatenate all steering files (with `user-project-overrides.md` first) into the target tool's expected format. Regenerate after any steering file change.
+`.cursorrules` and the Copilot file concatenate all steering files (with `user-project-overrides.md` first). `AGENTS.md` is size-aware: Codex reads only the first 32 KB of project instructions (`project_doc_max_bytes`) and cuts the rest, so the Codex export starts with a rule index of every steering file, then puts the core rules first (overrides, agent boundaries, testing, session isolation, git discipline), keeps `manual`/`fileMatch` files in the index only, and warns which files fall past the limit. Set `CODEX_PROJECT_DOC_MAX_BYTES` if you raised the limit in Codex. In a Kiro workspace, do not commit a generated `AGENTS.md` at the root: Kiro always loads it too, which duplicates the steering. Regenerate after any steering file change.
 
 `--claude` is a thin delegation: `scripts/export-to-claude.sh` is the **single owner** of `.claude/`. Nothing else writes to that tree, because it is a committed artifact gated by `check-claude-fresh.sh`.
 
