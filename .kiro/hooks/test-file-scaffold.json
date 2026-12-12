@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "test-file-scaffold",
+      "description": "Auto-creates matching test file when a new source file is created. Follows naming-conventions.md: source → test path mirroring.",
+      "trigger": "PostFileSave",
+      "matcher": "((^|/)(.*/)?[^/]*\\.py$)|((^|/)(.*/)?[^/]*\\.ts$)|((^|/)(.*/)?[^/]*\\.tsx$)|((^|/)(.*/)?[^/]*\\.js$)|((^|/)(.*/)?[^/]*\\.jsx$)",
+      "action": {
+        "type": "command",
+        "command": "KR_FILE=\"$(bash scripts/lib/hook-input.sh file_path)\"; bash scripts/test-file-scaffold.sh \"${KR_FILE}\""
+      },
+      "timeout": 10
+    }
+  ]
+}

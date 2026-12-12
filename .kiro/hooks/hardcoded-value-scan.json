@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "hardcoded-value-scan",
+      "description": "Detects hardcoded UUIDs, URLs, IP addresses, and port numbers on file save. Skips test/config/constants files. Per reusable-architecture.md.",
+      "trigger": "PostFileSave",
+      "matcher": "((^|/)(.*/)?[^/]*\\.py$)|((^|/)(.*/)?[^/]*\\.ts$)|((^|/)(.*/)?[^/]*\\.tsx$)|((^|/)(.*/)?[^/]*\\.js$)|((^|/)(.*/)?[^/]*\\.jsx$)|((^|/)(.*/)?[^/]*\\.go$)|((^|/)(.*/)?[^/]*\\.rs$)",
+      "action": {
+        "type": "command",
+        "command": "KR_FILE=\"$(bash scripts/lib/hook-input.sh file_path)\"; bash scripts/hardcoded-value-scan.sh \"${KR_FILE}\""
+      },
+      "timeout": 10
+    }
+  ]
+}

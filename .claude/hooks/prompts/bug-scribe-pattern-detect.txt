@@ -1,0 +1,7 @@
+A bug doc was just created or updated at ${filePath}.
+
+1. Read the bug doc to understand the category and pattern.
+2. Read docs/engineering/chokepoint-log.md and count how many entries share the same category.
+3. If 2+ bugs share the category: flag the trend — report which bugs share it and what the common pattern is.
+4. If 3+ bugs share the category: recommend promoting it to a steering rule per .kiro/steering/chokepoint-logging.md. Suggest the specific rule text.
+5. Report your findings concisely.

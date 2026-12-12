@@ -1,0 +1,1 @@
+{"version":"v1","hooks":[{"name":"json hook","trigger":"Stop","action":{"type":"command","command":"true"}}]}

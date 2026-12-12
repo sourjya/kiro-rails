@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Changelog Maintenance",
+      "description": "Pre-commit: prints a draft changelog entry from git log (grouped by type, --dry-run) for the agent to refine and write; never edits CHANGELOG.md itself (BUG-002).",
+      "trigger": "PreToolUse",
+      "matcher": "^(execute_bash|execute_pwsh)$",
+      "action": {
+        "type": "command",
+        "command": "KR_CMD=\"$(bash scripts/lib/hook-input.sh tool_command)\"; case \"$KR_CMD\" in *'git commit'*|*git-commit-push.sh*) bash scripts/changelog-draft.sh --dry-run ;; *) echo OK ;; esac"
+      },
+      "timeout": 15
+    }
+  ]
+}

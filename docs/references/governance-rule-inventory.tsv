@@ -178,9 +178,9 @@ steering:versioning#git-tag-commands	L4	ref-release	phase:release|action:tag,rel
 hook:adr-trigger-infra-changes	L2	planning	event:fileEdited(infra)	enforcement	
 hook:branch-hygiene-check	L2	integration	event:userPromptSubmit	enforcement	Claude export auto-deletes merged local branches
 hook:bug-doc-completion-check	L3	bug-fix	event:fileEdited(docs/bugs)	enforcement	
-hook:bug-scribe-capture-diff	L3	bug-fix	event:beforeCommit	enforcement	trigger/action file shape, not when/then; Kiro may not run it (verify in KRL-61)
-hook:bug-scribe-on-fix	L3	bug-fix	event:fileEdit	enforcement	trigger/action file shape; event name fileEdit vs fileEdited (verify in KRL-61)
-hook:bug-scribe-pattern-detect	L3	bug-fix	event:fileEdit	enforcement	trigger/action file shape; event name fileEdit vs fileEdited (verify in KRL-61)
+hook:bug-scribe-capture-diff	L3	bug-fix	event:beforeCommit	enforcement	converted to Kiro V3 .json (BUG-004)
+hook:bug-scribe-on-fix	L3	bug-fix	event:fileEdit	enforcement	converted to Kiro V3 .json, PostFileSave (BUG-004)
+hook:bug-scribe-pattern-detect	L3	bug-fix	event:fileEdit	enforcement	converted to Kiro V3 .json, PostFileSave (BUG-004)
 hook:changelog-consolidation-reminder	L2	documentation	event:userPromptSubmit	enforcement	
 hook:changelog-maintenance	L2	documentation	event:beforeCommit	enforcement	drafts only (--dry-run) since BUG-002; wrote malformed drafts before
 hook:chokepoint-auto-promote	L3	bug-fix	event:fileEdited(chokepoint-log)	enforcement	
