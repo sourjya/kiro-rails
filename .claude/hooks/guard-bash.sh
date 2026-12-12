@@ -61,7 +61,7 @@ inside_root() {
 }
 
 # 1) git -C <path> pointing outside the project root
-if printf '%s' "$CLEAN" | grep -qE '\bgit[[:space:]]+-C[[:space:]]'; then
+if grep -qE '\bgit[[:space:]]+-C[[:space:]]' <<<"$CLEAN"; then
   target=$(printf '%s' "$CLEAN" | grep -oE '\bgit[[:space:]]+-C[[:space:]]+[^[:space:]]+' | head -1 \
            | sed -E 's/^git[[:space:]]+-C[[:space:]]+//')
   if [ -n "$target" ] && ! inside_root "$target"; then
@@ -74,7 +74,7 @@ fi
 #    boundary (preceded by start or whitespace). This deliberately ignores mid-token
 #    slashes from branch names (fix/x), refs (origin/main, HEAD~1..a/b), and URLs
 #    (https://...), which otherwise produce false positives.
-if printf '%s' "$CLEAN" | grep -qE '\bgit\b.*(reset[[:space:]]+--hard|checkout[[:space:]]+-f|clean[[:space:]]+-[a-z]*f|cherry-pick|push[[:space:]]+(--force|-f))'; then
+if grep -qE '\bgit\b.*(reset[[:space:]]+--hard|checkout[[:space:]]+-f|clean[[:space:]]+-[a-z]*f|cherry-pick|push[[:space:]]+(--force|-f))' <<<"$CLEAN"; then
   while IFS= read -r p; do
     p="${p#"${p%%[![:space:]]*}"}"   # strip the leading whitespace captured by the word boundary
     [ -z "$p" ] && continue
@@ -82,7 +82,7 @@ if printf '%s' "$CLEAN" | grep -qE '\bgit\b.*(reset[[:space:]]+--hard|checkout[[
       "$ROOT"|"$ROOT"/*|/usr/*|/bin/*|/etc/*|/tmp/*|/opt/*|/var/*|/dev/*) : ;;
       *) inside_root "$p" || deny "destructive git references '$p' outside the project root ($ROOT)." ;;
     esac
-  done < <(printf '%s' "$CLEAN" | grep -oE '(^|[[:space:]])/[A-Za-z0-9._/-]+')
+  done < <(grep -oE '(^|[[:space:]])/[A-Za-z0-9._/-]+' <<<"$CLEAN")
 fi
 
 exit 0

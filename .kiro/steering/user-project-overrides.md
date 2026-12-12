@@ -69,6 +69,18 @@ kiro-rails and will be overwritten on upgrade.
 - Example: Use Celery for all background tasks
 -->
 
+## PR Batching
+
+<!-- Used by git-and-focus-discipline.md Part 4, section 3. Uncomment and set if your
+     project has batch tooling; otherwise agents open one PR per batch with `gh pr create`.
+- Queue command (record finished work): e.g. `bash ../infrastructure/ci/ci-queue.sh add`
+- Train command (owner starts it: one batch branch, full gate once, one PR): e.g. `bash ../infrastructure/ci/ci-train.sh`
+- PR-open command (the only way to open a PR): e.g. `bash ../infrastructure/ci/ci-open-pr.sh --title "..." --body-file pr.md`
+- Urgent option of the PR-open command (owner's words only): e.g. `--urgent "<owner's words>"`
+- Daily PR limit: 1
+- Open-PR cap per author: 3
+-->
+
 ## Domain Constants
 
 <!-- List your project's domain-specific constant categories:

@@ -27,7 +27,7 @@ on the Claude side.
 | `documentation-standards.md` | `d7868a4cad3c` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `error-handling-performance.md` | `4bdf2aebc633` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `frontend-patterns.md` | `a0be1c9f4a81` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `git-and-focus-discipline.md` | `73e86d6afa61` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
+| `git-and-focus-discipline.md` | `c78be26863d8` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `import-path-rules.md` | `c8eb8d808924` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `naming-conventions.md` | `a54b32a701fd` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `project-conventions.md` | `b7c0bbd5582d` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
@@ -35,7 +35,7 @@ on the Claude side.
 | `review-policy.md` | `09740ee32b8c` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `session-isolation.md` | `f06d8e528568` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `testing-standards.md` | `2e861aac78d4` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `user-project-overrides.md` | `dca5a44fd00d` | `CLAUDE.md` | adapted | concatenated first; the only steering file meant to be edited |
+| `user-project-overrides.md` | `6180c477732e` | `CLAUDE.md` | adapted | concatenated first; the only steering file meant to be edited |
 | `ux-console-idiom.md` | `288904d8c274` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `ux-pattern-registry.md` | `9c067962d36a` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `versioning.md` | `ab3fd6cceec2` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
