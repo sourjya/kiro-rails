@@ -10,6 +10,7 @@ v0.16.0
 |-----------|-------------|-------|------|--------|
 | M1: Project Setup | YYYY-MM-DD | - | [ADR-001](../decisions/ADR-001-tech-stack.md) | Not Started |
 | M2: Core Feature | YYYY-MM-DD | `feat/feature-name` | - | Not Started |
+| Governance v2: progressive loading, efficiency, delivery and verification (KRL-59, KRL-56, KRL-57) | v0.21.0 | [path forward](governance-path-forward-2026-12.md) | [ADR-003](../decisions/ADR-003-efficiency-governance-decisions.md) | In progress (P1) |
 
 ## Security Reviews
 

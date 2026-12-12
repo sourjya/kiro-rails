@@ -1,0 +1,232 @@
+id	layer	module	trigger	mandatory	notes
+steering:agent-boundaries#agent-boundaries	L0	kernel	always	no	file intro paragraph; keep only if it states a rule, else drop on split
+steering:agent-boundaries#never-without-explicit-user-confirmation	L0	kernel	always	yes	hard stops; canonical home for items duplicated in change-discipline and git-and-focus
+steering:agent-boundaries#always	L0	kernel	always	yes	Always #4 conflicts with EXP-055 feature streams; Always #6 to cite stop list B1-B6 (ADR-003 A3)
+steering:agent-boundaries#when-a-new-request-arrives-mid-task	L0	kernel	always	yes	dup of git-and-focus Part 5; keep one-line kernel pointer
+steering:api-contract-discipline#api-contract-discipline	L3	api-contracts	action:edit_api_contract|path:**/api/**,**/routes/**,**/schemas/**,**/services/**	no	file intro paragraph; keep only if it states a rule, else drop on split
+steering:api-contract-discipline#contract-first-development-mandatory	L3	api-contracts	action:edit_api_contract|path:**/api/**,**/routes/**,**/schemas/**,**/services/**	yes	
+steering:api-contract-discipline#response-shape-verification-mandatory	L3	api-contracts	action:edit_api_contract|path:**/api/**,**/routes/**,**/schemas/**,**/services/**	yes	
+steering:api-contract-discipline#error-response-contract-mandatory	L3	api-contracts	action:edit_api_contract|path:**/api/**,**/routes/**,**/schemas/**,**/services/**	yes	
+steering:api-contract-discipline#rate-limiting-guidance	L3	api-contracts	action:edit_api_contract|path:**/api/**,**/routes/**,**/schemas/**,**/services/**	no	labelled GUIDANCE
+steering:change-discipline#change-discipline	L2	implementation	phase:implementation	no	file intro paragraph; keep only if it states a rule, else drop on split
+steering:change-discipline#permission-boundaries-mandatory	L0	kernel	always	yes	overlaps agent-boundaries Never list; merge into kernel
+steering:change-discipline#consistency-match-existing-patterns-mandatory	L2	implementation	phase:implementation	yes	
+steering:change-discipline#change-scope-discipline-mandatory	L2	implementation	phase:implementation	yes	dup agent-boundaries Never #8; EXP-054A E1 points here
+steering:change-discipline#fix-depth-rule-mandatory	L2	implementation	phase:implementation|event:second_fix_attempt	yes	
+steering:change-discipline#copy-paste-verification-mandatory	L2	implementation	phase:implementation	yes	
+steering:change-discipline#package-manifest-verification-mandatory	L3	dependencies	action:add_dependency,upgrade_dependency|path:package.json,pyproject.toml,*.lock|action:create_published_file	yes	
+steering:change-discipline#dependency-minimalism	L3	dependencies	action:add_dependency,upgrade_dependency|path:package.json,pyproject.toml,*.lock	yes	dup agent-boundaries Never #6; EXP-054A E2 ladder points here
+steering:change-discipline#design-principles	L2	implementation	phase:implementation	no	guidance
+steering:change-discipline#commit-discipline	L2	integration	phase:integration|action:commit,push,merge,branch	yes	pointer only; dup of git-and-focus Part 3
+steering:change-discipline#changelog-rolling-policy	L2	documentation	action:create_doc,move_doc|action:edit_changelog	yes	
+steering:change-discipline#repository-hygiene	L2	documentation	action:create_doc,move_doc	yes	
+steering:change-discipline#security-credentials	L0	kernel	always	yes	dup agent-boundaries Never #7
+steering:chokepoint-logging#chokepoint-logging-mandatory	L3	bug-fix	event:fix_attempt>=2	no	file intro paragraph; keep only if it states a rule, else drop on split
+steering:chokepoint-logging#what-is-a-chokepoint	L3	bug-fix	event:fix_attempt>=2	yes	
+steering:chokepoint-logging#when-to-log	L3	bug-fix	event:fix_attempt>=2	yes	
+steering:chokepoint-logging#pattern-categories	L4	ref-chokepoint-categories	on-demand|event:fix_attempt>=2	no	reference table
+steering:chokepoint-logging#periodic-analysis	L4	ref-chokepoint-categories	phase:sprint_end	yes	
+steering:chokepoint-logging#guardrail-promotion	L4	ref-chokepoint-categories	phase:sprint_end	yes	
+steering:code-commenting-standards#code-commenting-standards	L2	implementation	phase:implementation	no	file intro paragraph; keep only if it states a rule, else drop on split
+steering:code-commenting-standards#enforcement	L2	implementation	phase:implementation	yes	
+steering:code-commenting-standards#guiding-principle	L2	implementation	phase:implementation	yes	
+steering:code-commenting-standards#agent-readability-requirement	L2	implementation	phase:implementation	yes	
+steering:code-commenting-standards#module-level-docstrings-file-level-jsdoc	L2	implementation	phase:implementation	yes	
+steering:code-commenting-standards#class-docstrings	L2	implementation	phase:implementation	yes	
+steering:code-commenting-standards#property-and-attribute-documentation	L2	implementation	phase:implementation	yes	
+steering:code-commenting-standards#method-and-function-docstrings-all-visibility-levels	L2	implementation	phase:implementation	yes	
+steering:code-commenting-standards#inline-comments	L2	implementation	phase:implementation	no	guidance
+steering:code-commenting-standards#section-separators	L4	ref-code-style	phase:implementation	no	style example
+steering:code-commenting-standards#cross-reference-comments	L2	implementation	phase:implementation	yes	
+steering:code-commenting-standards#enum-and-constant-comments	L2	implementation	phase:implementation	yes	
+steering:code-commenting-standards#comment-safe-patterns-mandatory	L2	implementation	phase:implementation	yes	
+steering:code-organization#code-organization	L2	implementation	phase:implementation	no	file intro paragraph; keep only if it states a rule, else drop on split
+steering:code-organization#runtime-and-environment	L1	project-config	always	config	defaults overridden by user-project-overrides
+steering:code-organization#folder-organization-principles-mandatory	L2	implementation	phase:implementation|action:create_file	yes	696 words; move tree examples to L4 on split
+steering:code-organization#local-development-servers	L1	project-config	always	config	
+steering:database-conventions#database-conventions	L3	database	risk:schema_change|action:create_migration,apply_migration,edit_db_access|path:**/migrations/**,**/models/**	no	file intro paragraph; keep only if it states a rule, else drop on split
+steering:database-conventions#architecture-principles	L3	database	risk:schema_change|action:create_migration,apply_migration,edit_db_access|path:**/migrations/**,**/models/**	yes	
+steering:database-conventions#credential-management	L3	database	risk:schema_change|action:create_migration,apply_migration,edit_db_access|path:**/migrations/**,**/models/**	yes	
+steering:database-conventions#migration-rules	L3	database	risk:schema_change|action:create_migration,apply_migration,edit_db_access|path:**/migrations/**,**/models/**	yes	
+steering:database-conventions#orm-conventions	L3	database	risk:schema_change|action:create_migration,apply_migration,edit_db_access|path:**/migrations/**,**/models/**	yes	
+steering:database-conventions#transaction-boundaries	L3	database	risk:schema_change|action:create_migration,apply_migration,edit_db_access|path:**/migrations/**,**/models/**	yes	
+steering:database-conventions#connection-pooling	L3	database	risk:schema_change|action:create_migration,apply_migration,edit_db_access|path:**/migrations/**,**/models/**	yes	
+steering:database-conventions#common-pitfalls	L3	database	risk:schema_change|action:create_migration,apply_migration,edit_db_access|path:**/migrations/**,**/models/**	yes	
+steering:database-conventions#engine-specific-notes	L4	ref-database-engines	risk:schema_change|action:create_migration,apply_migration,edit_db_access|path:**/migrations/**,**/models/**	no	reference
+steering:documentation-standards#documentation-standards	L2	documentation	action:create_doc,move_doc	no	file intro paragraph; keep only if it states a rule, else drop on split
+steering:documentation-standards#documentation-organization	L2	documentation	action:create_doc,move_doc	yes	
+steering:documentation-standards#api-versioning	L3	api-contracts	action:edit_api_contract|path:**/api/**,**/routes/**,**/schemas/**,**/services/**	yes	misplaced in documentation file
+steering:documentation-standards#development-roadmap-and-planning	L2	planning	phase:planning|action:create_spec,create_adr	yes	spec quality standards
+steering:documentation-standards#code-documentation	L4	ref-code-style	phase:implementation	no	pointer only
+steering:error-handling-performance#error-handling-performance	L2	implementation	phase:implementation	no	file intro paragraph; keep only if it states a rule, else drop on split
+steering:error-handling-performance#async-discipline-mandatory	L2	implementation	phase:implementation	yes	
+steering:error-handling-performance#error-handling-standards-mandatory	L2	implementation	phase:implementation	yes	
+steering:error-handling-performance#performance-guidelines-mandatory	L2	implementation	phase:implementation	yes	
+steering:error-handling-performance#themed-dialogs-mandatory	L3	frontend-ui	path:**/*.tsx,**/*.jsx|action:edit_ui	yes	UI-only rule resident in every project today
+steering:error-handling-performance#observability-first-design-mandatory	L3	pipelines	action:create_background_job,create_pipeline	yes	
+steering:frontend-patterns#frontend-patterns	L3	frontend-ui	path:**/*.tsx,**/*.jsx|action:edit_ui	no	file intro paragraph; keep only if it states a rule, else drop on split
+steering:frontend-patterns#react-hooks-non-negotiable	L3	frontend-ui	path:**/*.tsx,**/*.jsx|action:edit_ui	yes	
+steering:frontend-patterns#event-propagation-mandatory	L3	frontend-ui	path:**/*.tsx,**/*.jsx|action:edit_ui	yes	
+steering:frontend-patterns#css-layout-mandatory	L3	frontend-ui	path:**/*.tsx,**/*.jsx|action:edit_ui	yes	
+steering:frontend-patterns#cache-data-fetching-mandatory	L3	frontend-ui	path:**/*.tsx,**/*.jsx|action:edit_ui	yes	
+steering:frontend-patterns#component-extraction-reuse-mandatory	L3	frontend-ui	path:**/*.tsx,**/*.jsx|action:edit_ui	yes	
+steering:frontend-patterns#completion-verification-mandatory	L3	frontend-ui	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:verification|action:claim_verified	yes	general 'say what was not verified' moves to EXP-054A E5; UI checklist stays
+steering:frontend-patterns#component-completeness-mandatory	L3	frontend-ui	path:**/*.tsx,**/*.jsx|action:edit_ui	yes	
+steering:frontend-patterns#ux-non-negotiables-mandatory	L3	frontend-ui	path:**/*.tsx,**/*.jsx|action:edit_ui	yes	
+steering:git-and-focus-discipline#git-focus-discipline	L2	integration	phase:integration|action:commit,push,merge,branch	no	file intro paragraph; keep only if it states a rule, else drop on split
+steering:git-and-focus-discipline#core-principle	L0	kernel	always	yes	to be replaced by the motto (EXP-055); one task = one branch conflicts with feature streams
+steering:git-and-focus-discipline#part-1-branch-hygiene	L2	integration	phase:integration|action:commit,push,merge,branch	yes	rewrite for delivery patterns (EXP-055 3.2)
+steering:git-and-focus-discipline#part-2-branch-types-naming	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
+steering:git-and-focus-discipline#part-3-commit-discipline	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
+steering:git-and-focus-discipline#what-counts-as-a-meaningful-checkpoint	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
+steering:git-and-focus-discipline#defensive-checkpoints-mandatory	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
+steering:git-and-focus-discipline#never-end-a-session-with-uncommitted-work-mandatory	L0	kernel	always	yes	dup agent-boundaries Never #2
+steering:git-and-focus-discipline#one-logical-change-per-commit-mandatory	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
+steering:git-and-focus-discipline#commit-message-format	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
+steering:git-and-focus-discipline#standard-git-scripts	L2	integration	phase:integration|action:commit,push,merge,branch	yes	updated by KRL-58
+steering:git-and-focus-discipline#1-start-from-main	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
+steering:git-and-focus-discipline#2-work-and-commit-incrementally-at-every-meaningful-checkpoint	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
+steering:git-and-focus-discipline#3-integrate-through-a-pull-request-when-done	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
+steering:git-and-focus-discipline#4-start-the-next-piece-of-work-from-main	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
+steering:git-and-focus-discipline#part-5-focus-the-request-queue-protocol	L0	kernel	always	yes	kernel keeps the one-line rule; procedure to L2
+steering:git-and-focus-discipline#part-6-definition-of-done	L2	verification	phase:verification|action:claim_verified|action:claim_done	yes	per-task merge step conflicts with EXP-055 K2
+steering:git-and-focus-discipline#part-7-handling-bugs-during-feature-work	L3	bug-fix	action:fix_bug|branch:fix/*	yes	
+steering:git-and-focus-discipline#bug-resolution-workflow-mandatory	L3	bug-fix	action:fix_bug|branch:fix/*	yes	
+steering:git-and-focus-discipline#part-8-spec-driven-work	L2	planning	phase:planning|action:start_spec	yes	'never start Phase 2 before Phase 1 merged' conflicts with EXP-055 P3 integration branches
+steering:git-and-focus-discipline#part-9-forbidden-actions-per-file-conflict-resolution	L0	kernel	always	yes	table duplicates agent-boundaries Never list
+steering:git-and-focus-discipline#per-file-conflict-resolution-mandatory	L2	integration	phase:integration|action:commit,push,merge,branch|action:resolve_conflict	yes	dup agent-boundaries Never #3
+steering:git-and-focus-discipline#cross-references	L4	ref-index	on-demand	no	becomes the L1 routing index
+steering:import-path-rules#absolute-rule-no-deep-relative-imports	L2	implementation	phase:implementation	yes	
+steering:import-path-rules#python-backend	L2	implementation	phase:implementation|path:**/*.py	yes	
+steering:import-path-rules#typescript-frontend	L2	implementation	phase:implementation|path:**/*.ts,**/*.tsx	yes	
+steering:import-path-rules#enforcement	L2	implementation	phase:implementation	yes	
+steering:naming-conventions#test-files-must-mirror-source-file-names	L2	implementation	phase:implementation|action:create_test	yes	
+steering:project-conventions#project-specific-conventions	L2	implementation	phase:implementation	no	file intro paragraph; keep only if it states a rule, else drop on split
+steering:project-conventions#git-and-terminal-workflow	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
+steering:project-conventions#domain-constants-strategy	L2	implementation	phase:implementation	yes	
+steering:project-conventions#testing-execution	L2	verification	phase:verification|action:claim_verified	yes	
+steering:project-conventions#code-style	L2	implementation	phase:implementation	yes	
+steering:project-conventions#architecture-decisions	L2	planning	phase:planning|action:create_adr	yes	
+steering:project-conventions#environment-and-tooling	L2	implementation	phase:implementation	yes	
+steering:project-conventions#command-output-logging-mandatory	L2	implementation	phase:implementation|action:run_command	yes	
+steering:project-conventions#reusable-utility-scripts-mandatory	L2	implementation	phase:implementation|event:repeated_command>=3	yes	'minimize shell calls' moves to EXP-054A E4
+steering:reusable-architecture#reusable-architecture	L2	implementation	phase:implementation	no	file intro paragraph; keep only if it states a rule, else drop on split
+steering:reusable-architecture#reusable-component-architecture-mandatory	L2	implementation	phase:implementation	yes	
+steering:reusable-architecture#infrastructure-abstraction-mandatory	L2	implementation	phase:implementation|action:add_external_integration	yes	426 words; adapter rule conflicts with Ponytail 'no abstraction' (C2), Kiro Rails wins
+steering:reusable-architecture#centralized-configuration-constants-mandatory	L2	implementation	phase:implementation	yes	
+steering:reusable-architecture#state-persistence-mandatory	L2	implementation	phase:implementation	yes	528 words; mostly frontend/backend config tree examples to L4
+steering:review-policy#purpose	L2	review	phase:review|action:run_review	yes	
+steering:review-policy#quick-reference-which-review-when	L1	routing-index	always	yes	already a routing table; seed for L1
+steering:review-policy#threat-modeling-recommended-before-first-review	L4	ref-review	phase:review|action:run_review	no	recommended
+steering:review-policy#tier-1-pre-commit-every-commit	L2	review	phase:integration|action:commit,push,merge,branch|action:commit	yes	maps to EXP-055 V1
+steering:review-policy#tier-2-feature-complete	L2	review	phase:feature_complete	yes	maps to EXP-055 V3
+steering:review-policy#tier-3-sprint-or-phase-end	L2	release	phase:sprint_end|phase:release|action:tag,release,promote	yes	maps to EXP-055 V4
+steering:review-policy#maintainability-review	L2	review	phase:review|action:run_review	yes	
+steering:review-policy#ux-review-live-browser-walk	L3	frontend-ui	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:feature_complete	yes	
+steering:review-policy#sequencing-rule	L2	review	phase:review|action:run_review	yes	
+steering:review-policy#adversarial-verification-reducing-false-positives	L2	review	phase:review|action:run_review	yes	
+steering:review-policy#output-convention	L4	ref-review	phase:review|action:run_review	no	
+steering:review-policy#report-numbering	L4	ref-review	phase:review|action:run_review	no	
+steering:review-policy#folder-structure	L4	ref-review	phase:review|action:run_review	no	
+steering:session-isolation#session-isolation	L0	kernel	always	no	file intro paragraph; keep only if it states a rule, else drop on split
+steering:session-isolation#the-boundary-mandatory	L0	kernel	always	yes	
+steering:session-isolation#concurrent-sessions-mandatory	L3	concurrent-agents	risk:concurrent_sessions|action:destructive_git,kill_process,create_worktree	yes	kernel keeps one-line boundary; worktree procedure to L3
+steering:session-isolation#processes-mandatory	L0	kernel	always	yes	
+steering:session-isolation#cross-references	L4	ref-index	on-demand	no	
+steering:testing-standards#testing-standards	L2	verification	phase:implementation	no	file intro paragraph; keep only if it states a rule, else drop on split
+steering:testing-standards#test-folder-organization-strict	L2	verification	phase:implementation|action:create_test	yes	294 words; tree examples to L4
+steering:testing-standards#task-first-discipline-mandatory	L0	kernel	always	yes	'no code without a task list' belongs in kernel
+steering:testing-standards#test-driven-development-tdd-mandatory	L0	kernel	always	yes	TDD obligation in kernel (one line); cycle detail L2
+steering:user-project-overrides#project-overrides	L1	project-config	always	config	file intro paragraph; keep only if it states a rule, else drop on split
+steering:user-project-overrides#tech-stack	L1	project-config	always	config	
+steering:user-project-overrides#dev-server-ports	L1	project-config	always	config	
+steering:user-project-overrides#database-engine	L1	project-config	always	config	
+steering:user-project-overrides#migration-tool	L1	project-config	always	config	
+steering:user-project-overrides#project-specific-rules	L0	kernel	always	yes	project rules the operator adds; always loaded
+steering:user-project-overrides#domain-constants	L1	project-config	always	config	
+steering:user-project-overrides#code-style-overrides	L1	project-config	always	config	
+steering:user-project-overrides#design-tokens-ux-rubric-thresholds	L4	ref-ux-rubric	path:**/*.tsx,**/*.jsx|action:edit_ui	config	only needed with UX rubric
+steering:user-project-overrides#environment-and-tooling	L1	project-config	always	config	
+steering:ux-console-idiom#ux-console-idiom-rubric	L4	ref-ux-rubric	path:**/*.tsx,**/*.jsx|action:edit_ui	no	file intro paragraph; keep only if it states a rule, else drop on split
+steering:ux-console-idiom#scoring-model	L4	ref-ux-rubric	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:review	no	
+steering:ux-console-idiom#d-density-type	L4	ref-ux-rubric	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:review	no	
+steering:ux-console-idiom#s-surfaces-layout	L4	ref-ux-rubric	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:review	no	
+steering:ux-console-idiom#r-read-first-editing	L4	ref-ux-rubric	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:review	no	
+steering:ux-console-idiom#v-save-model	L4	ref-ux-rubric	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:review	no	
+steering:ux-console-idiom#t-tables-lists	L4	ref-ux-rubric	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:review	no	
+steering:ux-console-idiom#e-empty-states-feedback	L4	ref-ux-rubric	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:review	no	
+steering:ux-console-idiom#c-copy-correctness	L4	ref-ux-rubric	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:review	no	
+steering:ux-console-idiom#a-accessibility-states	L4	ref-ux-rubric	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:review	no	
+steering:ux-console-idiom#k-consistency-tokens	L4	ref-ux-rubric	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:review	no	
+steering:ux-console-idiom#using-this-rubric	L4	ref-ux-rubric	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:review	no	
+steering:ux-console-idiom#cross-references	L4	ref-ux-rubric	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:review	no	
+steering:ux-pattern-registry#ux-pattern-registry	L4	ref-ux-patterns	path:**/*.tsx,**/*.jsx|action:edit_ui	no	file intro paragraph; keep only if it states a rule, else drop on split
+steering:ux-pattern-registry#task-detail-view	L4	ref-ux-patterns	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:planning	no	
+steering:ux-pattern-registry#data-table-list-view	L4	ref-ux-patterns	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:planning	no	
+steering:ux-pattern-registry#form-settings-page	L4	ref-ux-patterns	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:planning	no	
+steering:ux-pattern-registry#dashboard-overview	L4	ref-ux-patterns	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:planning	no	
+steering:ux-pattern-registry#modal-dialog	L4	ref-ux-patterns	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:planning	no	
+steering:ux-pattern-registry#empty-state	L4	ref-ux-patterns	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:planning	no	
+steering:versioning#version-scheme	L2	release	phase:release|action:tag,release,promote	yes	
+steering:versioning#pre-1-0-rules-beta	L2	release	phase:release|action:tag,release,promote	yes	
+steering:versioning#when-to-tag	L2	release	phase:release|action:tag,release,promote	yes	
+steering:versioning#when-not-to-tag	L2	release	phase:release|action:tag,release,promote	yes	
+steering:versioning#files-to-update-on-version-bump	L2	release	phase:release|action:tag,release,promote	yes	
+steering:versioning#release-checklist	L2	release	phase:release|action:tag,release,promote	yes	step 8 pushes main directly (BUG-001 variant, EXP-055)
+steering:versioning#tag-format	L4	ref-release	phase:release|action:tag,release,promote	no	
+steering:versioning#git-tag-commands	L4	ref-release	phase:release|action:tag,release,promote	no	
+hook:adr-trigger-infra-changes	L2	planning	event:fileEdited(infra)	enforcement	
+hook:branch-hygiene-check	L2	integration	event:userPromptSubmit	enforcement	Claude export auto-deletes merged local branches
+hook:bug-doc-completion-check	L3	bug-fix	event:fileEdited(docs/bugs)	enforcement	
+hook:bug-scribe-capture-diff	L3	bug-fix	event:beforeCommit	enforcement	trigger/action file shape, not when/then; Kiro may not run it (verify in KRL-61)
+hook:bug-scribe-on-fix	L3	bug-fix	event:fileEdit	enforcement	trigger/action file shape; event name fileEdit vs fileEdited (verify in KRL-61)
+hook:bug-scribe-pattern-detect	L3	bug-fix	event:fileEdit	enforcement	trigger/action file shape; event name fileEdit vs fileEdited (verify in KRL-61)
+hook:changelog-consolidation-reminder	L2	documentation	event:userPromptSubmit	enforcement	
+hook:changelog-maintenance	L2	documentation	event:beforeCommit	enforcement	Claude export runs changelog-draft.sh and writes malformed drafts (KRL-76)
+hook:chokepoint-auto-promote	L3	bug-fix	event:fileEdited(chokepoint-log)	enforcement	
+hook:claude-export-freshness	L2	integration	event:fileEdited(.kiro)	enforcement	
+hook:comment-standards-check	L2	implementation	event:preToolUse(commit)	enforcement	
+hook:commit-checkpoint-on-stop	L0	kernel	event:agentStop	enforcement	
+hook:deprecated-pattern-detect	L2	implementation	event:fileEdited	enforcement	
+hook:empty-catch-detector	L2	implementation	event:fileEdited	enforcement	
+hook:fix-spiral-detector	L3	bug-fix	event:userPromptSubmit	enforcement	Claude export appends to chokepoint log automatically
+hook:focus-guard	L0	kernel	event:userPromptSubmit	enforcement	
+hook:hardcoded-value-scan	L2	implementation	event:fileEdited	enforcement	
+hook:import-path-autofix	L2	implementation	event:fileEdited	enforcement	
+hook:lint-python-files	L2	implementation	event:fileEdited(**/*.py)	enforcement	
+hook:package-manifest-verify	L3	dependencies	event:fileEdited	enforcement	
+hook:review-suggest	L2	review	event:userPromptSubmit	enforcement	
+hook:security-tier1-precommit	L2	review	event:preToolUse(commit)	enforcement	
+hook:security-tier2-feature	L2	review	event:postToolUse	enforcement	
+hook:security-tier3-sprint	L2	review	event:preToolUse	enforcement	
+hook:session-guard-check	L3	concurrent-agents	event:userPromptSubmit	enforcement	
+hook:spec-validation-gate	L2	planning	event:fileEdited(.kiro/specs)	enforcement	
+hook:steering-frontmatter-lint	L2	integration	event:fileEdited(.kiro/steering)	enforcement	
+hook:test-file-scaffold	L2	verification	event:fileEdited	enforcement	
+hook:type-check-on-stop	L2	verification	event:agentStop	enforcement	
+hook:ux-preflight-gate	L3	frontend-ui	event:preTaskExecution	enforcement	
+hook:variant-search-on-fix-branch	L3	bug-fix	event:userPromptSubmit	enforcement	Claude export output is noisy: matches the word 'function' (observed 2026-12-12)
+prompt:review-ai-agent-surface	L4	ai-features	action:add_ai_feature|phase:review	on-demand	review procedure for module ai-features
+prompt:review-api-contracts	L4	api-contracts	action:edit_api_contract|path:**/api/**,**/routes/**,**/schemas/**,**/services/**|phase:review	on-demand	review procedure for module api-contracts
+prompt:review-cicd-pipeline	L4	ci-cd	path:.github/**,ci/**|phase:review	on-demand	review procedure for module ci-cd
+prompt:review-code-maintainability	L4	review	phase:feature_complete,sprint_end	on-demand	review procedure for module review
+prompt:review-code-security	L4	review	phase:feature_complete,sprint_end|risk:auth,secrets	on-demand	review procedure for module review
+prompt:review-commit-pr-discipline	L4	integration	action:open_pr	on-demand	review procedure for module integration
+prompt:review-css-architecture	L4	frontend-ui	path:**/*.css,**/*.scss|phase:review	on-demand	review procedure for module frontend-ui
+prompt:review-dependency-risk	L4	dependencies	action:add_dependency,upgrade_dependency|path:package.json,pyproject.toml,*.lock|phase:review	on-demand	review procedure for module dependencies
+prompt:review-frontend-performance	L4	frontend-ui	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:review	on-demand	review procedure for module frontend-ui
+prompt:review-hardcoded-values	L4	review	phase:review	on-demand	review procedure for module review
+prompt:review-iac-consistency	L4	infrastructure	path:**/*.tf,**/cdk/**,**/infra/**|phase:review	on-demand	review procedure for module infrastructure
+prompt:review-observability	L4	pipelines	action:create_background_job,create_pipeline|phase:review	on-demand	review procedure for module pipelines
+prompt:review-spec-readiness	L4	planning	action:approve_spec	on-demand	review procedure for module planning
+prompt:review-test-quality	L4	verification	phase:sprint_end	on-demand	review procedure for module verification
+prompt:review-ux-audit	L4	frontend-ui	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:review	on-demand	review procedure for module frontend-ui
+prompt:review-ux-live	L4	frontend-ui	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:feature_complete	on-demand	review procedure for module frontend-ui
+prompt:review-ux-preflight	L4	frontend-ui	path:**/*.tsx,**/*.jsx|action:edit_ui|phase:planning	on-demand	review procedure for module frontend-ui
+skill:auth-implementation	L4	authentication	risk:auth|action:edit_auth	on-demand	procedure for module authentication
+skill:incident-response	L4	incident-response	event:incident	on-demand	procedure for module incident-response
+skill:review-guide	L1	routing-index	on-demand	on-demand	procedure for module routing-index
+skill:spec-archive	L4	planning	action:archive_spec	on-demand	procedure for module planning
+skill:spec-implement	L4	planning	action:implement_spec	on-demand	procedure for module planning
+skill:spec-propose	L4	planning	action:create_spec	on-demand	procedure for module planning
+skill:spec-verify	L4	verification	action:verify_spec	on-demand	procedure for module verification
