@@ -1,0 +1,130 @@
+{
+  "schema": "tracepulse.verification-policy-fixtures/1",
+  "fixtures": [
+    {
+      "file": "invalid-bad-version-format.json",
+      "valid": false,
+      "note": "schema_version must be MAJOR.MINOR"
+    },
+    {
+      "file": "invalid-duplicate-category.json",
+      "valid": false,
+      "note": "categories must be unique"
+    },
+    {
+      "file": "invalid-duplicate-profile-id.json",
+      "valid": false,
+      "note": "profile ids must be unique"
+    },
+    {
+      "file": "invalid-empty-argv-prefix.json",
+      "valid": false,
+      "note": "argv_prefix needs at least one element"
+    },
+    {
+      "file": "invalid-empty-required-exact.json",
+      "valid": false,
+      "note": "required_exact must list at least one category"
+    },
+    {
+      "file": "invalid-lowercase-tier.json",
+      "valid": false,
+      "note": "tier is case sensitive"
+    },
+    {
+      "file": "invalid-max-age-too-long.json",
+      "valid": false,
+      "note": "ceiling is 168 hours"
+    },
+    {
+      "file": "invalid-max-age-zero.json",
+      "valid": false,
+      "note": "must be at least 1"
+    },
+    {
+      "file": "invalid-missing-id.json",
+      "valid": false,
+      "note": "id is required"
+    },
+    {
+      "file": "invalid-profiles-not-array.json",
+      "valid": false,
+      "note": "profiles must be an array"
+    },
+    {
+      "file": "invalid-unknown-category.json",
+      "valid": false,
+      "note": "unknown category name fails closed"
+    },
+    {
+      "file": "invalid-unknown-class.json",
+      "valid": false,
+      "note": "class is hermetic or unknown"
+    },
+    {
+      "file": "invalid-unknown-field.json",
+      "valid": false,
+      "note": "unknown fields are rejected (strict)"
+    },
+    {
+      "file": "invalid-unknown-major.json",
+      "valid": false,
+      "note": "unknown MAJOR fails closed"
+    },
+    {
+      "file": "invalid-unknown-origin.json",
+      "valid": false,
+      "note": "origin_required is a closed enum"
+    },
+    {
+      "file": "invalid-unknown-tier.json",
+      "valid": false,
+      "note": "tier must be V0..V4"
+    },
+    {
+      "file": "invalid-unknown-top-field.json",
+      "valid": false,
+      "note": "unknown top-level field is rejected"
+    },
+    {
+      "file": "invalid-v2-local-origin.json",
+      "valid": false,
+      "note": "V2-V3 need ci or reviewer, not local"
+    },
+    {
+      "file": "invalid-v4-reuse-exact.json",
+      "valid": false,
+      "note": "V4 never reuses"
+    },
+    {
+      "file": "valid-all-categories.json",
+      "valid": true,
+      "note": "all 12 category names"
+    },
+    {
+      "file": "valid-all-tiers.json",
+      "valid": true,
+      "note": "V0-V1 local ok; V2-V3 need ci or reviewer; V4 never reuses"
+    },
+    {
+      "file": "valid-allow-absent.json",
+      "valid": true,
+      "note": "allow_absent lists categories that may be absent"
+    },
+    {
+      "file": "valid-empty-profiles.json",
+      "valid": true,
+      "note": "no profiles is valid; every command then has no profile"
+    },
+    {
+      "file": "valid-minimal.json",
+      "valid": true,
+      "note": "one V0 local profile"
+    },
+    {
+      "file": "valid-minor-newer.json",
+      "valid": true,
+      "note": "same MAJOR, newer MINOR is accepted"
+    }
+  ]
+}

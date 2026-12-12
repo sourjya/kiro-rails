@@ -1,0 +1,4 @@
+Vendored from TracePulse PR #30 (branch feat/trp-97-policy-schema), commit 388fb4fb33262716439fb52fa2068e79d8ab7cd0, 2026-12-12.
+TracePulse owns these files. Refresh by copying schemas/fixtures/verification-policy/ and schemas/verification-policy.schema.json again and updating this commit id.
+manifest.json sha256: e112984eaad8bb90e2bc1a354a829974675cdd019d80d94947406914f1b8b187
+schema sha256: ae3391fb3e39fadd46186acea55604648d936a87af7e22d1350a2e74f7bb2268
