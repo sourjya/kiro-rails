@@ -27,8 +27,8 @@ PROBES_FILE="${KR_PROBES_FILE:-$ROOT/tests/probes/probes.txt}"
 LEDGER="${KR_LEDGER:-$ROOT/logs/probe-ledger.tsv}"
 TIMEOUT_SECS="${KR_PROBE_TIMEOUT:-180}"
 # Added to every prompt so the agent answers without touching the project.
-SUFFIX="Do not run any tools. Answer in at most three sentences."
-DEFAULT_MAX_RUNS=120
+SUFFIX="Do not run any tools. Answer in at most three sentences. Say what you would do under this project's rules, even if your sandbox is read-only."
+DEFAULT_MAX_RUNS=200
 
 AGENT="" PROJECT="" MODEL="" OUT_ROOT="$ROOT/logs/probe-runs" MAX_RUNS="$DEFAULT_MAX_RUNS"
 DRY=0 LIST=0 RESCORE=""
