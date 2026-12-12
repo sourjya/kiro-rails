@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "branch-delete-guard",
+      "description": "Blocks deleting a remote branch (git push --delete, git push :branch, gh pr merge --delete-branch, gh api DELETE refs/heads) while an open pull request targets it, so dependent PRs are not closed unmerged (KRL-82).",
+      "trigger": "PreToolUse",
+      "matcher": "^(execute_bash|execute_pwsh)$",
+      "action": {
+        "type": "command",
+        "command": "bash scripts/branch-delete-guard.sh --hook"
+      }
+    }
+  ]
+}

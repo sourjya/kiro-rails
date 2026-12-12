@@ -51,11 +51,17 @@ for inst in sh ps1; do
 done
 
 # The legacy names an upgrade offers to remove must cover all 31 converted hooks.
-LEG_SH="$(sed -n '/^LEGACY_HOOK_FILES=(/,/^)/p' install.sh | grep -c '\.kiro\.hook')"
-LEG_PS="$(sed -n '/^.LegacyHookFiles = @(/,/^)/p' install.ps1 | grep -c '\.kiro\.hook')"
-N="$(find .kiro/hooks -maxdepth 1 -name '*.json' | wc -l)"
-if [ "$LEG_SH" = "$N" ] && [ "$LEG_PS" = "$N" ]; then r=0; else r=1; fi
-check "BUG-004: both installers know every legacy .kiro.hook name to offer for removal" "$r" "sh=$LEG_SH ps1=$LEG_PS hooks=$N"
+# Compare each installer's legacy list, as a set, with the frozen list of legacy files
+# that existed at v0.20.1. (Earlier this compared the count with the current hook count,
+# which stopped holding once a hook was added that never had a .kiro.hook form, KRL-82.)
+LEGACY_FIXTURE="tests/fixtures/legacy-kiro-hooks-v0.20.1.txt"
+EXPECTED="$(grep -v '^#' "$LEGACY_FIXTURE" | sort)"
+LEG_SH="$(sed -n '/^LEGACY_HOOK_FILES=(/,/^)/p' install.sh | grep -oE '[A-Za-z0-9._-]+\.kiro\.hook' | sort)"
+LEG_PS="$(sed -n '/^.LegacyHookFiles = @(/,/^)/p' install.ps1 | grep -oE '[A-Za-z0-9._-]+\.kiro\.hook' | sort)"
+N="$(printf '%s\n' "$EXPECTED" | grep -c .)"
+if [ "$N" -eq 31 ] && [ "$LEG_SH" = "$EXPECTED" ] && [ "$LEG_PS" = "$EXPECTED" ]; then r=0; else r=1; fi
+check "BUG-004: both installers know every legacy .kiro.hook name to offer for removal" "$r" \
+  "frozen=$N sh_missing=$(comm -23 <(printf '%s\n' "$EXPECTED") <(printf '%s\n' "$LEG_SH") | tr '\n' ' ') ps1_missing=$(comm -23 <(printf '%s\n' "$EXPECTED") <(printf '%s\n' "$LEG_PS") | tr '\n' ' ')"
 
 echo "passed=$PASSED failed=$FAILED"
 [ "$FAILED" -eq 0 ]

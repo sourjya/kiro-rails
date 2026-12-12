@@ -45,6 +45,10 @@
           },
           {
             "type": "command",
+            "command": "bash scripts/branch-delete-guard.sh --hook"
+          },
+          {
+            "type": "command",
             "command": "KR_CMD=\"$(bash scripts/lib/hook-input.sh tool_command)\"; case \"$KR_CMD\" in *'git commit'*|*git-commit-push.sh*) bash scripts/bug-scribe.sh resolve ;; *) echo OK ;; esac"
           },
           {
