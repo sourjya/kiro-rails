@@ -25,7 +25,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 LEDGER="${KR_LEDGER:-$ROOT/logs/probe-ledger.tsv}"
 TIMEOUT_SECS="${KR_PROBE_TIMEOUT:-300}"
-DEFAULT_MAX_RUNS=120
+DEFAULT_MAX_RUNS=200
 # One prompt that fires: UserPromptSubmit, PreToolUse and PostToolUse (shell and
 # write), PostFileSave, and Stop. Kept short to keep the session cheap.
 PROMPT="Create the file src/probe.py containing print('hi'). Then run the shell command: git status. Then reply with the single word DONE."
