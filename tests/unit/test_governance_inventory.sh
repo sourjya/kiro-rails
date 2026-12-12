@@ -75,6 +75,9 @@ check "hooks list when-type as load and then-type as marker" "$r" "row: $(row 'h
 if [ "$(col 'hook:legacy-hook' 4)" = "fileEdit" ] && [ "$(col 'hook:legacy-hook' 6)" = "runCommand" ]; then r=0; else r=1; fi
 check "hooks in trigger/action format are read too" "$r" "row: $(row 'hook:legacy-hook')"
 
+if [ "$(col 'hook:json-hook' 2)" = "hook" ] && [ "$(col 'hook:json-hook' 4)" = "Stop" ] && [ "$(col 'hook:json-hook' 6)" = "command" ] && [ "$(col 'hook:json-hook' 3)" = ".kiro/hooks/json-hook.json" ]; then r=0; else r=1; fi
+check "BUG-004: Kiro V3 .json hooks are listed (trigger as load, action type as marker)" "$r" "row: $(row 'hook:json-hook')"
+
 if [ "$(col 'prompt:review-demo' 2)" = "prompt" ] && [ "$(col 'skill:demo-skill' 2)" = "skill" ]; then r=0; else r=1; fi
 check "review prompts and skills are listed" "$r" "prompt=$(row 'prompt:review-demo') skill=$(row 'skill:demo-skill')"
 

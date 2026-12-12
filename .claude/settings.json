@@ -45,7 +45,11 @@
           },
           {
             "type": "command",
-            "command": "IN=$(cat); printf '%s' \"$IN\" | jq -r '.tool_input.command // empty' | grep -qE '(^|[^a-z])git commit|git-commit-push\\.sh' && bash scripts/changelog-draft.sh --dry-run || echo OK"
+            "command": "KR_CMD=\"$(bash scripts/lib/hook-input.sh tool_command)\"; case \"$KR_CMD\" in *'git commit'*|*git-commit-push.sh*) bash scripts/bug-scribe.sh resolve ;; *) echo OK ;; esac"
+          },
+          {
+            "type": "command",
+            "command": "KR_CMD=\"$(bash scripts/lib/hook-input.sh tool_command)\"; case \"$KR_CMD\" in *'git commit'*|*git-commit-push.sh*) bash scripts/changelog-draft.sh --dry-run ;; *) echo OK ;; esac"
           },
           {
             "type": "command",
@@ -73,55 +77,63 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cat .claude/hooks/prompts/adr-trigger-infra-changes.txt"
+            "command": "IN=$(cat); FP=$(printf '%s' \"$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"$FP\" | grep -qE '((^|/)(.*/)?docker-compose[^/]*\\.yml$)|((^|/)(.*/)?Dockerfile[^/]*$)|((^|/)(.*/)?infrastructure/.*$)|((^|/)(.*/)?[^/]*\\.tf$)|((^|/)(.*/)?Caddyfile$)|((^|/)(.*/)?nginx\\.conf$)|((^|/)(.*/)?\\.github/workflows/.*$)'; then printf '%s' \"$IN\" | { cat .claude/hooks/prompts/adr-trigger-infra-changes.txt; }; else echo OK; fi"
           },
           {
             "type": "command",
-            "command": "cat .claude/hooks/prompts/bug-doc-completion-check.txt"
+            "command": "IN=$(cat); FP=$(printf '%s' \"$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"$FP\" | grep -qE '((^|/)docs/bugs/BUG-[^/]*\\.md$)'; then printf '%s' \"$IN\" | { cat .claude/hooks/prompts/bug-doc-completion-check.txt; }; else echo OK; fi"
           },
           {
             "type": "command",
-            "command": "cat .claude/hooks/prompts/chokepoint-auto-promote.txt"
+            "command": "IN=$(cat); FP=$(printf '%s' \"$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"$FP\" | grep -qE '((^|/)(.*/)?[^/]*\\.(py|ts|tsx|js|jsx|go|rs|java|css|scss)$)'; then printf '%s' \"$IN\" | { KR_FILE=\"$(bash scripts/lib/hook-input.sh file_path)\"; bash scripts/bug-scribe.sh discover \"${KR_FILE}\"; }; else echo OK; fi"
           },
           {
             "type": "command",
-            "command": "bash -c 'if [ -d .claude ]; then NEW=$(find .kiro/steering .kiro/hooks .kiro/agents .kiro/prompts .kiro/skills -type f -newer .claude/CLAUDE.md 2>/dev/null | head -1); if [ -n \"$NEW\" ]; then echo \"🔁 CLAUDE EXPORT STALE: .kiro/ changed after .claude/ was generated. Run: bash scripts/export-to-claude.sh && git add .claude (see versioning.md release checklist).\"; else echo OK; fi; else echo OK; fi'"
+            "command": "IN=$(cat); FP=$(printf '%s' \"$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"$FP\" | grep -qE '((^|/)docs/bugs/BUG-[^/]*\\.md$)'; then printf '%s' \"$IN\" | { cat .claude/hooks/prompts/bug-scribe-pattern-detect.txt; }; else echo OK; fi"
           },
           {
             "type": "command",
-            "command": "bash scripts/deprecated-pattern-detect.sh \"${filePath}\""
+            "command": "IN=$(cat); FP=$(printf '%s' \"$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"$FP\" | grep -qE '((^|/)docs/engineering/chokepoint-log\\.md$)'; then printf '%s' \"$IN\" | { cat .claude/hooks/prompts/chokepoint-auto-promote.txt; }; else echo OK; fi"
           },
           {
             "type": "command",
-            "command": "bash scripts/empty-catch-detect.sh \"${filePath}\""
+            "command": "IN=$(cat); FP=$(printf '%s' \"$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"$FP\" | grep -qE '((^|/)\\.kiro/steering/.*$)|((^|/)\\.kiro/hooks/.*$)|((^|/)\\.kiro/agents/.*$)|((^|/)\\.kiro/prompts/.*$)|((^|/)\\.kiro/skills/.*$)'; then printf '%s' \"$IN\" | { bash -c 'if [ -d .claude ]; then NEW=$(find .kiro/steering .kiro/hooks .kiro/agents .kiro/prompts .kiro/skills -type f -newer .claude/CLAUDE.md 2>/dev/null | head -1); if [ -n \"$NEW\" ]; then echo \"🔁 CLAUDE EXPORT STALE: .kiro/ changed after .claude/ was generated. Run: bash scripts/export-to-claude.sh && git add .claude (see versioning.md release checklist).\"; else echo OK; fi; else echo OK; fi'; }; else echo OK; fi"
           },
           {
             "type": "command",
-            "command": "bash scripts/hardcoded-value-scan.sh \"${filePath}\""
+            "command": "IN=$(cat); FP=$(printf '%s' \"$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"$FP\" | grep -qE '((^|/)(.*/)?[^/]*\\.py$)|((^|/)(.*/)?[^/]*\\.ts$)|((^|/)(.*/)?[^/]*\\.tsx$)|((^|/)(.*/)?[^/]*\\.js$)|((^|/)(.*/)?[^/]*\\.jsx$)'; then printf '%s' \"$IN\" | { KR_FILE=\"$(bash scripts/lib/hook-input.sh file_path)\"; bash scripts/deprecated-pattern-detect.sh \"${KR_FILE}\"; }; else echo OK; fi"
           },
           {
             "type": "command",
-            "command": "bash scripts/import-path-autofix.sh \"${filePath}\""
+            "command": "IN=$(cat); FP=$(printf '%s' \"$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"$FP\" | grep -qE '((^|/)(.*/)?[^/]*\\.py$)|((^|/)(.*/)?[^/]*\\.ts$)|((^|/)(.*/)?[^/]*\\.tsx$)|((^|/)(.*/)?[^/]*\\.js$)|((^|/)(.*/)?[^/]*\\.jsx$)'; then printf '%s' \"$IN\" | { KR_FILE=\"$(bash scripts/lib/hook-input.sh file_path)\"; bash scripts/empty-catch-detect.sh \"${KR_FILE}\"; }; else echo OK; fi"
           },
           {
             "type": "command",
-            "command": "bash -c 'mkdir -p logs && uvx ruff check --fix . 2>&1 | tee logs/ruff_check.log; exit ${PIPESTATUS[0]}'"
+            "command": "IN=$(cat); FP=$(printf '%s' \"$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"$FP\" | grep -qE '((^|/)(.*/)?[^/]*\\.py$)|((^|/)(.*/)?[^/]*\\.ts$)|((^|/)(.*/)?[^/]*\\.tsx$)|((^|/)(.*/)?[^/]*\\.js$)|((^|/)(.*/)?[^/]*\\.jsx$)|((^|/)(.*/)?[^/]*\\.go$)|((^|/)(.*/)?[^/]*\\.rs$)'; then printf '%s' \"$IN\" | { KR_FILE=\"$(bash scripts/lib/hook-input.sh file_path)\"; bash scripts/hardcoded-value-scan.sh \"${KR_FILE}\"; }; else echo OK; fi"
           },
           {
             "type": "command",
-            "command": "bash -c 'if [ -f package.json ] && grep -q '\"files\"' package.json 2>/dev/null; then echo \"=== npm pack dry-run ===\"; npm pack --dry-run 2>&1 | tail -20; elif [ -f pyproject.toml ]; then echo \"OK - verify pyproject.toml includes are correct\"; else echo \"OK\"; fi'"
+            "command": "IN=$(cat); FP=$(printf '%s' \"$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"$FP\" | grep -qE '((^|/)(.*/)?[^/]*\\.py$)|((^|/)(.*/)?[^/]*\\.ts$)|((^|/)(.*/)?[^/]*\\.tsx$)|((^|/)(.*/)?[^/]*\\.js$)|((^|/)(.*/)?[^/]*\\.jsx$)'; then printf '%s' \"$IN\" | { KR_FILE=\"$(bash scripts/lib/hook-input.sh file_path)\"; bash scripts/import-path-autofix.sh \"${KR_FILE}\"; }; else echo OK; fi"
           },
           {
             "type": "command",
-            "command": "cat .claude/hooks/prompts/spec-validation-gate.txt"
+            "command": "IN=$(cat); FP=$(printf '%s' \"$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"$FP\" | grep -qE '((^|/)(.*/)?[^/]*\\.py$)'; then printf '%s' \"$IN\" | { bash -c 'mkdir -p logs && uvx ruff check --fix . 2>&1 | tee logs/ruff_check.log; exit ${PIPESTATUS[0]}'; }; else echo OK; fi"
           },
           {
             "type": "command",
-            "command": "bash scripts/steering-frontmatter-lint.sh \"${filePath}\""
+            "command": "IN=$(cat); FP=$(printf '%s' \"$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"$FP\" | grep -qE '((^|/)(.*/)?package\\.json$)|((^|/)(.*/)?pyproject\\.toml$)'; then printf '%s' \"$IN\" | { bash -c 'if [ -f package.json ] && grep -q '\"files\"' package.json 2>/dev/null; then echo \"=== npm pack dry-run ===\"; npm pack --dry-run 2>&1 | tail -20; elif [ -f pyproject.toml ]; then echo \"OK - verify pyproject.toml includes are correct\"; else echo \"OK\"; fi'; }; else echo OK; fi"
           },
           {
             "type": "command",
-            "command": "bash scripts/test-file-scaffold.sh \"${filePath}\""
+            "command": "IN=$(cat); FP=$(printf '%s' \"$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"$FP\" | grep -qE '((^|/)\\.kiro/specs/(.*/)?[^/]*\\.md$)'; then printf '%s' \"$IN\" | { cat .claude/hooks/prompts/spec-validation-gate.txt; }; else echo OK; fi"
+          },
+          {
+            "type": "command",
+            "command": "IN=$(cat); FP=$(printf '%s' \"$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"$FP\" | grep -qE '((^|/)\\.kiro/steering/[^/]*\\.md$)'; then printf '%s' \"$IN\" | { KR_FILE=\"$(bash scripts/lib/hook-input.sh file_path)\"; bash scripts/steering-frontmatter-lint.sh \"${KR_FILE}\"; }; else echo OK; fi"
+          },
+          {
+            "type": "command",
+            "command": "IN=$(cat); FP=$(printf '%s' \"$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"$FP\" | grep -qE '((^|/)(.*/)?[^/]*\\.py$)|((^|/)(.*/)?[^/]*\\.ts$)|((^|/)(.*/)?[^/]*\\.tsx$)|((^|/)(.*/)?[^/]*\\.js$)|((^|/)(.*/)?[^/]*\\.jsx$)'; then printf '%s' \"$IN\" | { KR_FILE=\"$(bash scripts/lib/hook-input.sh file_path)\"; bash scripts/test-file-scaffold.sh \"${KR_FILE}\"; }; else echo OK; fi"
           }
         ]
       }

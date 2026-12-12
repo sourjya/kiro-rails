@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "bug-scribe-on-fix",
+      "description": "Scaffolds bug doc + chokepoint entry when a # bug: marker is detected in a saved source file",
+      "trigger": "PostFileSave",
+      "matcher": "((^|/)(.*/)?[^/]*\\.(py|ts|tsx|js|jsx|go|rs|java|css|scss)$)",
+      "action": {
+        "type": "command",
+        "command": "KR_FILE=\"$(bash scripts/lib/hook-input.sh file_path)\"; bash scripts/bug-scribe.sh discover \"${KR_FILE}\""
+      }
+    }
+  ]
+}

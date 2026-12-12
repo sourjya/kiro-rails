@@ -42,26 +42,6 @@ MANAGED_FILES=(
   .kiro/steering/frontend-patterns.md
   .kiro/steering/api-contract-discipline.md
   .kiro/steering/ux-pattern-registry.md
-  .kiro/hooks/comment-standards-check.kiro.hook
-  .kiro/hooks/changelog-maintenance.kiro.hook
-  .kiro/hooks/lint-python-files.kiro.hook
-  .kiro/hooks/security-tier1-precommit.kiro.hook
-  .kiro/hooks/security-tier2-feature.kiro.hook
-  .kiro/hooks/security-tier3-sprint.kiro.hook
-  .kiro/hooks/fix-spiral-detector.kiro.hook
-  .kiro/hooks/type-check-on-stop.kiro.hook
-  .kiro/hooks/commit-checkpoint-on-stop.kiro.hook
-  .kiro/hooks/package-manifest-verify.kiro.hook
-  .kiro/hooks/changelog-consolidation-reminder.kiro.hook
-  .kiro/hooks/bug-doc-completion-check.kiro.hook
-  .kiro/hooks/adr-trigger-infra-changes.kiro.hook
-  .kiro/hooks/ux-preflight-gate.kiro.hook
-  .kiro/hooks/spec-validation-gate.kiro.hook
-  .kiro/hooks/focus-guard.kiro.hook
-  .kiro/hooks/branch-hygiene-check.kiro.hook
-  .kiro/hooks/variant-search-on-fix-branch.kiro.hook
-  .kiro/hooks/session-guard-check.kiro.hook
-  .kiro/hooks/claude-export-freshness.kiro.hook
   .kiro/skills/auth-implementation/SKILL.md
   .kiro/skills/incident-response/SKILL.md
   .kiro/skills/review-guide/SKILL.md
@@ -98,6 +78,49 @@ MANAGED_FILES=(
   scripts/export-to-claude.sh
   scripts/claude-guard-bash.sh
   scripts/check-claude-fresh.sh
+  .kiro/hooks/adr-trigger-infra-changes.json
+  .kiro/hooks/branch-hygiene-check.json
+  .kiro/hooks/bug-doc-completion-check.json
+  .kiro/hooks/bug-scribe-capture-diff.json
+  .kiro/hooks/bug-scribe-on-fix.json
+  .kiro/hooks/bug-scribe-pattern-detect.json
+  .kiro/hooks/changelog-consolidation-reminder.json
+  .kiro/hooks/changelog-maintenance.json
+  .kiro/hooks/chokepoint-auto-promote.json
+  .kiro/hooks/claude-export-freshness.json
+  .kiro/hooks/comment-standards-check.json
+  .kiro/hooks/commit-checkpoint-on-stop.json
+  .kiro/hooks/deprecated-pattern-detect.json
+  .kiro/hooks/empty-catch-detector.json
+  .kiro/hooks/fix-spiral-detector.json
+  .kiro/hooks/focus-guard.json
+  .kiro/hooks/hardcoded-value-scan.json
+  .kiro/hooks/import-path-autofix.json
+  .kiro/hooks/lint-python-files.json
+  .kiro/hooks/package-manifest-verify.json
+  .kiro/hooks/review-suggest.json
+  .kiro/hooks/security-tier1-precommit.json
+  .kiro/hooks/security-tier2-feature.json
+  .kiro/hooks/security-tier3-sprint.json
+  .kiro/hooks/session-guard-check.json
+  .kiro/hooks/spec-validation-gate.json
+  .kiro/hooks/steering-frontmatter-lint.json
+  .kiro/hooks/test-file-scaffold.json
+  .kiro/hooks/type-check-on-stop.json
+  .kiro/hooks/ux-preflight-gate.json
+  .kiro/hooks/variant-search-on-fix-branch.json
+  scripts/bug-scribe.sh
+  scripts/changelog-draft.sh
+  scripts/deprecated-pattern-detect.sh
+  scripts/empty-catch-detect.sh
+  scripts/hardcoded-value-scan.sh
+  scripts/import-path-autofix.sh
+  scripts/lib/detect.sh
+  scripts/lib/hook-input.sh
+  scripts/lib/template.sh
+  scripts/migrate-kiro-hooks.sh
+  scripts/steering-frontmatter-lint.sh
+  scripts/test-file-scaffold.sh
 )
 
 # ──────────────────────────────────────────────
@@ -123,6 +146,45 @@ STALE_FILES=(
 )
 
 # ──────────────────────────────────────────────
+# Legacy hook files (BUG-004 / KRL-80) - Kiro CLI V3 ignores `.kiro.hook`; the
+# same hooks now ship as `.kiro/hooks/<id>.json`. On upgrade the installer offers
+# to remove these old copies (interactive), or prints how to remove them.
+# ──────────────────────────────────────────────
+LEGACY_HOOK_FILES=(
+  .kiro/hooks/adr-trigger-infra-changes.kiro.hook
+  .kiro/hooks/branch-hygiene-check.kiro.hook
+  .kiro/hooks/bug-doc-completion-check.kiro.hook
+  .kiro/hooks/bug-scribe-capture-diff.kiro.hook
+  .kiro/hooks/bug-scribe-on-fix.kiro.hook
+  .kiro/hooks/bug-scribe-pattern-detect.kiro.hook
+  .kiro/hooks/changelog-consolidation-reminder.kiro.hook
+  .kiro/hooks/changelog-maintenance.kiro.hook
+  .kiro/hooks/chokepoint-auto-promote.kiro.hook
+  .kiro/hooks/claude-export-freshness.kiro.hook
+  .kiro/hooks/comment-standards-check.kiro.hook
+  .kiro/hooks/commit-checkpoint-on-stop.kiro.hook
+  .kiro/hooks/deprecated-pattern-detect.kiro.hook
+  .kiro/hooks/empty-catch-detector.kiro.hook
+  .kiro/hooks/fix-spiral-detector.kiro.hook
+  .kiro/hooks/focus-guard.kiro.hook
+  .kiro/hooks/hardcoded-value-scan.kiro.hook
+  .kiro/hooks/import-path-autofix.kiro.hook
+  .kiro/hooks/lint-python-files.kiro.hook
+  .kiro/hooks/package-manifest-verify.kiro.hook
+  .kiro/hooks/review-suggest.kiro.hook
+  .kiro/hooks/security-tier1-precommit.kiro.hook
+  .kiro/hooks/security-tier2-feature.kiro.hook
+  .kiro/hooks/security-tier3-sprint.kiro.hook
+  .kiro/hooks/session-guard-check.kiro.hook
+  .kiro/hooks/spec-validation-gate.kiro.hook
+  .kiro/hooks/steering-frontmatter-lint.kiro.hook
+  .kiro/hooks/test-file-scaffold.kiro.hook
+  .kiro/hooks/type-check-on-stop.kiro.hook
+  .kiro/hooks/ux-preflight-gate.kiro.hook
+  .kiro/hooks/variant-search-on-fix-branch.kiro.hook
+)
+
+# ──────────────────────────────────────────────
 # Directories to create
 # ──────────────────────────────────────────────
 DIRS=(
@@ -136,7 +198,7 @@ DIRS=(
   docs/bugs docs/ideas docs/technical-debt docs/testing
   docs/runbooks docs/references docs/engineering docs/security
   docs/backlog
-  scripts logs
+  scripts scripts/lib logs
 )
 
 # ──────────────────────────────────────────────
@@ -240,6 +302,29 @@ if [ "$install_type" = "upgrade" ]; then
       echo "  Removed stale: $file"
     fi
   done
+fi
+
+# Legacy .kiro.hook files: replaced by .json hooks (BUG-004). Ask before removing,
+# because they live in the user's tree; never remove without consent.
+if [ "$install_type" = "upgrade" ]; then
+  legacy_found=()
+  for file in "${LEGACY_HOOK_FILES[@]}"; do [ -f "$file" ] && legacy_found+=("$file"); done
+  if [ "${#legacy_found[@]}" -gt 0 ]; then
+    echo ""
+    echo "  ${#legacy_found[@]} old .kiro.hook files found. Kiro CLI V3 does not load them; the same hooks"
+    echo "  are now installed as .kiro/hooks/*.json."
+    answer="n"
+    if [ -t 0 ]; then
+      read -r -p "  Remove the old .kiro.hook copies now? [Y/n] " answer
+      answer="${answer:-y}"
+    fi
+    case "$answer" in
+      [Yy]*)
+        for file in "${legacy_found[@]}"; do rm "$file" && removed=$((removed + 1)) && echo "  Removed legacy hook: $file"; done ;;
+      *)
+        echo "  Kept. To remove them later: rm ${legacy_found[*]}" ;;
+    esac
+  fi
 fi
 
 # ──────────────────────────────────────────────

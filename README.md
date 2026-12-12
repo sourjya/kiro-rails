@@ -300,7 +300,7 @@ All steering files above are managed and overwritten on upgrade. Project-specifi
 
 ## Automated Hooks
 
-Hooks fire automatically on file edits or before tool use:
+Hooks fire automatically on file edits or before tool use. They live in `.kiro/hooks/<id>.json`, the format Kiro CLI V3 and Kiro IDE 1.0+ load (`{"version": "v1", "hooks": [...]}`). Older `.kiro.hook` files are not loaded by Kiro CLI V3; convert your own with `bash scripts/migrate-kiro-hooks.sh`, and the installer offers to remove Kiro Rails' old copies on upgrade. Hook commands read the event (edited file path, shell command) from standard input via `scripts/lib/hook-input.sh`, so the same command works in Kiro and in the Claude export.
 
 | Hook | Trigger | What It Does |
 |------|---------|--------------|
@@ -455,7 +455,7 @@ generates a complete `.claude/` tree from your Kiro files (the single source of 
 | Generated | From | Notes |
 |---|---|---|
 | `.claude/CLAUDE.md` | `.kiro/steering/*.md` | always-on rules |
-| `.claude/settings.json` | `.kiro/hooks/*.kiro.hook` | hooks remapped to Claude events: `UserPromptSubmit`, `PostToolUse`, `Stop`, and `PreToolUse` (from `preToolUse` + `beforeCommit`) **plus a Claude-only `PreToolUse` guard** |
+| `.claude/settings.json` | `.kiro/hooks/*.json` | hooks remapped to Claude events: `UserPromptSubmit`, `PostToolUse` (file hooks, with their path matcher), `Stop`, and `PreToolUse` (shell-tool hooks, including the commit-time ones) **plus a Claude-only `PreToolUse` guard** |
 | `.claude/hooks/guard-bash.sh` | `scripts/claude-guard-bash.sh` | **blocks cross-repo git** (`git -C` / destructive git outside the project root) - enforcement Kiro's hook model can't express |
 | `.claude/hooks/prompts/*.txt` | `then.type: askAgent` hooks | Claude has no "ask the agent" hook; the prompt is emitted as a file and `cat`-ed, since Claude surfaces hook stdout to the model |
 | `.claude/agents/*.md` | `.kiro/agents/*.json` | subagents (tools + prompt body). **Fails closed**: an agent whose tools don't map gets `tools: Read`, never an empty `tools:` line (which would grant *every* tool) |

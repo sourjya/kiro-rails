@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "empty-catch-detector",
+      "description": "Detects empty error handling blocks (except: pass, catch {}) on file save. Zero false positives — an empty catch is always wrong.",
+      "trigger": "PostFileSave",
+      "matcher": "((^|/)(.*/)?[^/]*\\.py$)|((^|/)(.*/)?[^/]*\\.ts$)|((^|/)(.*/)?[^/]*\\.tsx$)|((^|/)(.*/)?[^/]*\\.js$)|((^|/)(.*/)?[^/]*\\.jsx$)",
+      "action": {
+        "type": "command",
+        "command": "KR_FILE=\"$(bash scripts/lib/hook-input.sh file_path)\"; bash scripts/empty-catch-detect.sh \"${KR_FILE}\""
+      },
+      "timeout": 10
+    }
+  ]
+}

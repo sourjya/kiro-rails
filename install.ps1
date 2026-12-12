@@ -33,26 +33,6 @@ $ManagedFiles = @(
     ".kiro/steering/frontend-patterns.md"
     ".kiro/steering/api-contract-discipline.md"
     ".kiro/steering/ux-pattern-registry.md"
-    ".kiro/hooks/comment-standards-check.kiro.hook"
-    ".kiro/hooks/changelog-maintenance.kiro.hook"
-    ".kiro/hooks/lint-python-files.kiro.hook"
-    ".kiro/hooks/security-tier1-precommit.kiro.hook"
-    ".kiro/hooks/security-tier2-feature.kiro.hook"
-    ".kiro/hooks/security-tier3-sprint.kiro.hook"
-    ".kiro/hooks/fix-spiral-detector.kiro.hook"
-    ".kiro/hooks/type-check-on-stop.kiro.hook"
-    ".kiro/hooks/commit-checkpoint-on-stop.kiro.hook"
-    ".kiro/hooks/package-manifest-verify.kiro.hook"
-    ".kiro/hooks/changelog-consolidation-reminder.kiro.hook"
-    ".kiro/hooks/bug-doc-completion-check.kiro.hook"
-    ".kiro/hooks/adr-trigger-infra-changes.kiro.hook"
-    ".kiro/hooks/ux-preflight-gate.kiro.hook"
-    ".kiro/hooks/spec-validation-gate.kiro.hook"
-    ".kiro/hooks/focus-guard.kiro.hook"
-    ".kiro/hooks/branch-hygiene-check.kiro.hook"
-    ".kiro/hooks/variant-search-on-fix-branch.kiro.hook"
-    ".kiro/hooks/session-guard-check.kiro.hook"
-    ".kiro/hooks/claude-export-freshness.kiro.hook"
     ".kiro/skills/auth-implementation/SKILL.md"
     ".kiro/skills/incident-response/SKILL.md"
     ".kiro/skills/review-guide/SKILL.md"
@@ -89,6 +69,49 @@ $ManagedFiles = @(
     "scripts/export-to-claude.sh"
     "scripts/claude-guard-bash.sh"
     "scripts/check-claude-fresh.sh"
+    ".kiro/hooks/adr-trigger-infra-changes.json"
+    ".kiro/hooks/branch-hygiene-check.json"
+    ".kiro/hooks/bug-doc-completion-check.json"
+    ".kiro/hooks/bug-scribe-capture-diff.json"
+    ".kiro/hooks/bug-scribe-on-fix.json"
+    ".kiro/hooks/bug-scribe-pattern-detect.json"
+    ".kiro/hooks/changelog-consolidation-reminder.json"
+    ".kiro/hooks/changelog-maintenance.json"
+    ".kiro/hooks/chokepoint-auto-promote.json"
+    ".kiro/hooks/claude-export-freshness.json"
+    ".kiro/hooks/comment-standards-check.json"
+    ".kiro/hooks/commit-checkpoint-on-stop.json"
+    ".kiro/hooks/deprecated-pattern-detect.json"
+    ".kiro/hooks/empty-catch-detector.json"
+    ".kiro/hooks/fix-spiral-detector.json"
+    ".kiro/hooks/focus-guard.json"
+    ".kiro/hooks/hardcoded-value-scan.json"
+    ".kiro/hooks/import-path-autofix.json"
+    ".kiro/hooks/lint-python-files.json"
+    ".kiro/hooks/package-manifest-verify.json"
+    ".kiro/hooks/review-suggest.json"
+    ".kiro/hooks/security-tier1-precommit.json"
+    ".kiro/hooks/security-tier2-feature.json"
+    ".kiro/hooks/security-tier3-sprint.json"
+    ".kiro/hooks/session-guard-check.json"
+    ".kiro/hooks/spec-validation-gate.json"
+    ".kiro/hooks/steering-frontmatter-lint.json"
+    ".kiro/hooks/test-file-scaffold.json"
+    ".kiro/hooks/type-check-on-stop.json"
+    ".kiro/hooks/ux-preflight-gate.json"
+    ".kiro/hooks/variant-search-on-fix-branch.json"
+    "scripts/bug-scribe.sh"
+    "scripts/changelog-draft.sh"
+    "scripts/deprecated-pattern-detect.sh"
+    "scripts/empty-catch-detect.sh"
+    "scripts/hardcoded-value-scan.sh"
+    "scripts/import-path-autofix.sh"
+    "scripts/lib/detect.sh"
+    "scripts/lib/hook-input.sh"
+    "scripts/lib/template.sh"
+    "scripts/migrate-kiro-hooks.sh"
+    "scripts/steering-frontmatter-lint.sh"
+    "scripts/test-file-scaffold.sh"
 )
 
 $StaleFiles = @(
@@ -104,6 +127,42 @@ $StaleFiles = @(
     ".kiro/steering/focus-and-branch-discipline.md"
 )
 
+# Legacy hook files (BUG-004 / KRL-80): Kiro CLI V3 ignores .kiro.hook; the same hooks
+# now ship as .kiro/hooks/<id>.json. On upgrade the installer offers to remove these.
+$LegacyHookFiles = @(
+    ".kiro/hooks/adr-trigger-infra-changes.kiro.hook"
+    ".kiro/hooks/branch-hygiene-check.kiro.hook"
+    ".kiro/hooks/bug-doc-completion-check.kiro.hook"
+    ".kiro/hooks/bug-scribe-capture-diff.kiro.hook"
+    ".kiro/hooks/bug-scribe-on-fix.kiro.hook"
+    ".kiro/hooks/bug-scribe-pattern-detect.kiro.hook"
+    ".kiro/hooks/changelog-consolidation-reminder.kiro.hook"
+    ".kiro/hooks/changelog-maintenance.kiro.hook"
+    ".kiro/hooks/chokepoint-auto-promote.kiro.hook"
+    ".kiro/hooks/claude-export-freshness.kiro.hook"
+    ".kiro/hooks/comment-standards-check.kiro.hook"
+    ".kiro/hooks/commit-checkpoint-on-stop.kiro.hook"
+    ".kiro/hooks/deprecated-pattern-detect.kiro.hook"
+    ".kiro/hooks/empty-catch-detector.kiro.hook"
+    ".kiro/hooks/fix-spiral-detector.kiro.hook"
+    ".kiro/hooks/focus-guard.kiro.hook"
+    ".kiro/hooks/hardcoded-value-scan.kiro.hook"
+    ".kiro/hooks/import-path-autofix.kiro.hook"
+    ".kiro/hooks/lint-python-files.kiro.hook"
+    ".kiro/hooks/package-manifest-verify.kiro.hook"
+    ".kiro/hooks/review-suggest.kiro.hook"
+    ".kiro/hooks/security-tier1-precommit.kiro.hook"
+    ".kiro/hooks/security-tier2-feature.kiro.hook"
+    ".kiro/hooks/security-tier3-sprint.kiro.hook"
+    ".kiro/hooks/session-guard-check.kiro.hook"
+    ".kiro/hooks/spec-validation-gate.kiro.hook"
+    ".kiro/hooks/steering-frontmatter-lint.kiro.hook"
+    ".kiro/hooks/test-file-scaffold.kiro.hook"
+    ".kiro/hooks/type-check-on-stop.kiro.hook"
+    ".kiro/hooks/ux-preflight-gate.kiro.hook"
+    ".kiro/hooks/variant-search-on-fix-branch.kiro.hook"
+)
+
 $Dirs = @(
     ".kiro/steering"; ".kiro/hooks"; ".kiro/agents"; ".kiro/prompts"
     ".kiro/specs"; ".kiro/templates"; ".kiro/settings"
@@ -115,7 +174,7 @@ $Dirs = @(
     "docs/bugs"; "docs/ideas"; "docs/technical-debt"; "docs/testing"
     "docs/runbooks"; "docs/references"; "docs/engineering"; "docs/security"
     "docs/backlog"
-    "scripts"; "logs"
+    "scripts"; "scripts/lib"; "logs"
 )
 
 # Safety check
@@ -221,6 +280,25 @@ if ($installType -eq "upgrade") {
 }
 
 # User project overrides
+# Legacy .kiro.hook files: replaced by .json hooks (BUG-004). Ask before removing.
+if ($installType -eq "upgrade") {
+    $legacyFound = @($LegacyHookFiles | Where-Object { Test-Path $_ })
+    if ($legacyFound.Count -gt 0) {
+        Write-Host ""
+        Write-Host "  $($legacyFound.Count) old .kiro.hook files found. Kiro CLI V3 does not load them; the same hooks are now installed as .kiro/hooks/*.json."
+        $answer = "n"
+        if ([Environment]::UserInteractive -and -not [Console]::IsInputRedirected) {
+            $answer = Read-Host "  Remove the old .kiro.hook copies now? [Y/n]"
+            if ([string]::IsNullOrWhiteSpace($answer)) { $answer = "y" }
+        }
+        if ($answer -match '^[Yy]') {
+            foreach ($file in $legacyFound) { Remove-Item $file -Force; $removed++; Write-Host "  Removed legacy hook: $file" }
+        } else {
+            Write-Host "  Kept. To remove them later: Remove-Item $($legacyFound -join ', ')"
+        }
+    }
+}
+
 $overridesLocal = $OverridesFile
 if (Test-Path $overridesLocal) {
     Write-Host ""

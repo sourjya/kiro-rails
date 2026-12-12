@@ -87,37 +87,37 @@ on the Claude side.
 
 | Source (.kiro/hooks) | Hash | Claude target | Fidelity | Notes |
 |---|---|---|---|---|
-| `adr-trigger-infra-changes.kiro.hook` | `29281e0a778f` | settings.json PostToolUse (Edit/Write) | adapted | when=fileEdited |
-| `branch-hygiene-check.kiro.hook` | `0880ef0d0a9f` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
-| `bug-doc-completion-check.kiro.hook` | `456f80af6b92` | settings.json PostToolUse (Edit/Write) | adapted | when=fileEdited |
-| `bug-scribe-capture-diff.kiro.hook` | `8043dc57e021` | (none) | dropped | unsupported then.type=none |
-| `bug-scribe-on-fix.kiro.hook` | `af30a0d32bb1` | (none) | dropped | unsupported then.type=none |
-| `bug-scribe-pattern-detect.kiro.hook` | `7217f2000c92` | (none) | dropped | unsupported then.type=none |
-| `changelog-consolidation-reminder.kiro.hook` | `cb9b4ab334ff` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
-| `changelog-maintenance.kiro.hook` | `6cf08700c6c1` | settings.json PreToolUse (Bash) | lossy | when=beforeCommit |
-| `chokepoint-auto-promote.kiro.hook` | `4be0164fe513` | settings.json PostToolUse (Edit/Write) | adapted | when=fileEdited |
-| `claude-export-freshness.kiro.hook` | `832c003cbd8a` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
-| `comment-standards-check.kiro.hook` | `984909cc441c` | settings.json PreToolUse (Bash) | adapted | when=preToolUse |
-| `commit-checkpoint-on-stop.kiro.hook` | `8cc48bcd8e7f` | settings.json Stop | verbatim | when=agentStop |
-| `deprecated-pattern-detect.kiro.hook` | `66da07f78af3` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
-| `empty-catch-detector.kiro.hook` | `b560f1ff2b3b` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
-| `fix-spiral-detector.kiro.hook` | `3a4dec7961bc` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
-| `focus-guard.kiro.hook` | `b9ab9fe59fbc` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
-| `hardcoded-value-scan.kiro.hook` | `75867eeaee06` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
-| `import-path-autofix.kiro.hook` | `cbc287da4035` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
-| `lint-python-files.kiro.hook` | `5a9c6c64894e` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
-| `package-manifest-verify.kiro.hook` | `67b02b69c3fa` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
-| `review-suggest.kiro.hook` | `66aed7f8c6b6` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
-| `security-tier1-precommit.kiro.hook` | `b896f231af1d` | settings.json PreToolUse (Bash) | adapted | when=preToolUse |
-| `security-tier2-feature.kiro.hook` | `e52f8426ee24` | (none) | dropped | disabled in .kiro |
-| `security-tier3-sprint.kiro.hook` | `6746a6c15b2c` | (none) | dropped | disabled in .kiro |
-| `session-guard-check.kiro.hook` | `7cc604e32244` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
-| `spec-validation-gate.kiro.hook` | `316e954fcd8e` | settings.json PostToolUse (Edit/Write) | adapted | when=fileEdited |
-| `steering-frontmatter-lint.kiro.hook` | `7eeedea3ccf2` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
-| `test-file-scaffold.kiro.hook` | `c5e862e67e50` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
-| `type-check-on-stop.kiro.hook` | `3d93459b6dbf` | settings.json Stop | verbatim | when=agentStop |
-| `ux-preflight-gate.kiro.hook` | `8869c0715697` | settings.json PreToolUse (Edit/Write) | lossy | when=preTaskExecution |
-| `variant-search-on-fix-branch.kiro.hook` | `d728847e0d77` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
+| `adr-trigger-infra-changes.json` | `e4d9582b5e91` | settings.json PostToolUse (Edit/Write) | adapted | trigger=PostFileSave |
+| `branch-hygiene-check.json` | `114e17e0f172` | settings.json UserPromptSubmit | verbatim | trigger=UserPromptSubmit |
+| `bug-doc-completion-check.json` | `bd46589e2fc0` | settings.json PostToolUse (Edit/Write) | adapted | trigger=PostFileSave |
+| `bug-scribe-capture-diff.json` | `36f288011040` | settings.json PreToolUse (Bash) | verbatim | trigger=PreToolUse |
+| `bug-scribe-on-fix.json` | `d25d82e86c3d` | settings.json PostToolUse (Edit/Write) | verbatim | trigger=PostFileSave |
+| `bug-scribe-pattern-detect.json` | `831a27cf64dc` | settings.json PostToolUse (Edit/Write) | adapted | trigger=PostFileSave |
+| `changelog-consolidation-reminder.json` | `5710f5b7b76a` | settings.json UserPromptSubmit | verbatim | trigger=UserPromptSubmit |
+| `changelog-maintenance.json` | `6c5d6a9f61de` | settings.json PreToolUse (Bash) | verbatim | trigger=PreToolUse |
+| `chokepoint-auto-promote.json` | `53ec82f54522` | settings.json PostToolUse (Edit/Write) | adapted | trigger=PostFileSave |
+| `claude-export-freshness.json` | `4b8c1aa9b7d6` | settings.json PostToolUse (Edit/Write) | verbatim | trigger=PostFileSave |
+| `comment-standards-check.json` | `0d2a9dffd2a7` | settings.json PreToolUse (Bash) | adapted | trigger=PreToolUse |
+| `commit-checkpoint-on-stop.json` | `4969f67930bb` | settings.json Stop | verbatim | trigger=Stop |
+| `deprecated-pattern-detect.json` | `631918fde30d` | settings.json PostToolUse (Edit/Write) | verbatim | trigger=PostFileSave |
+| `empty-catch-detector.json` | `58e9fb05a973` | settings.json PostToolUse (Edit/Write) | verbatim | trigger=PostFileSave |
+| `fix-spiral-detector.json` | `053f18bced9e` | settings.json UserPromptSubmit | verbatim | trigger=UserPromptSubmit |
+| `focus-guard.json` | `a66a7b59b94b` | settings.json UserPromptSubmit | verbatim | trigger=UserPromptSubmit |
+| `hardcoded-value-scan.json` | `6dd58aecd9c9` | settings.json PostToolUse (Edit/Write) | verbatim | trigger=PostFileSave |
+| `import-path-autofix.json` | `00e4bc1cd90f` | settings.json PostToolUse (Edit/Write) | verbatim | trigger=PostFileSave |
+| `lint-python-files.json` | `f7f143642ad4` | settings.json PostToolUse (Edit/Write) | verbatim | trigger=PostFileSave |
+| `package-manifest-verify.json` | `e6734bb1bc5c` | settings.json PostToolUse (Edit/Write) | verbatim | trigger=PostFileSave |
+| `review-suggest.json` | `0017aa977310` | settings.json UserPromptSubmit | verbatim | trigger=UserPromptSubmit |
+| `security-tier1-precommit.json` | `5af133452c5b` | settings.json PreToolUse (Bash) | adapted | trigger=PreToolUse |
+| `security-tier2-feature.json` | `f064b5360ff2` | (none) | dropped | disabled in .kiro |
+| `security-tier3-sprint.json` | `a91c7397f73e` | (none) | dropped | disabled in .kiro |
+| `session-guard-check.json` | `e5cfb07c8a31` | settings.json UserPromptSubmit | verbatim | trigger=UserPromptSubmit |
+| `spec-validation-gate.json` | `8efcd2b0ce65` | settings.json PostToolUse (Edit/Write) | adapted | trigger=PostFileSave |
+| `steering-frontmatter-lint.json` | `e41b14ec16fd` | settings.json PostToolUse (Edit/Write) | verbatim | trigger=PostFileSave |
+| `test-file-scaffold.json` | `43e0e6dc03f0` | settings.json PostToolUse (Edit/Write) | verbatim | trigger=PostFileSave |
+| `type-check-on-stop.json` | `edec218fd24a` | settings.json Stop | verbatim | trigger=Stop |
+| `ux-preflight-gate.json` | `158ea96b62b1` | settings.json PreToolUse (Edit/Write) | lossy | trigger=PreTaskExec |
+| `variant-search-on-fix-branch.json` | `591bd33e2754` | settings.json UserPromptSubmit | verbatim | trigger=UserPromptSubmit |
 
 ## Generated (no single .kiro source)
 

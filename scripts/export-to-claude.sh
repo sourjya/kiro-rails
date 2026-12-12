@@ -219,80 +219,93 @@ ups=(); post=(); pre=(); preedit=(); stop=(); skipped=(); unmapped=()
 # reflects the export's actual disposition of each hook rather than a re-derivation
 # that could drift from this logic. Row: "name<TAB>blob<TAB>target<TAB>fidelity<TAB>note".
 led_hooks=()
+# BUG-004 / KRL-80: Kiro CLI V3 ignores `.kiro.hook` files, so the hook source is
+# now `.kiro/hooks/*.json` ({"version":"v1","hooks":[{name, trigger, matcher?, action,
+# timeout?, enabled?}]}). Leftover legacy files are reported, never exported.
 for h in "$HOOKS"/*.kiro.hook; do
   [ -e "$h" ] || continue
-  hn=$(basename "$h" .kiro.hook); hb=$(blob "$h")
-  if ! jq empty "$h" 2>/dev/null; then
-    skipped+=("$(basename "$h")")
-    led_hooks+=("$hn	$hb	(none)	dropped	not valid JSON")
+  echo "  ! legacy hook $(basename "$h") ignored (Kiro V3 does not load it) - convert: bash scripts/migrate-kiro-hooks.sh" >&2
+done
+# Shell-tool matcher written by migrate-kiro-hooks.sh; Claude's equivalent is matcher "Bash".
+KIRO_SHELL_RE='execute_bash'
+for h in "$HOOKS"/*.json; do
+  [ -e "$h" ] || continue
+  hf=$(basename "$h"); hb=$(blob "$h")
+  if ! jq -e '.version == "v1" and (.hooks | type) == "array"' "$h" >/dev/null 2>&1; then
+    skipped+=("$hf")
+    led_hooks+=("$hf	$hb	(none)	dropped	not a v1 hook file")
     continue
   fi
-  if [ "$(jq -r '.enabled' "$h")" = "false" ]; then
-    led_hooks+=("$hn	$hb	(none)	dropped	disabled in .kiro")
-    continue
-  fi
-  hname="$hn"
-  wtype=$(jq -r '.when.type' "$h")
-  atype=$(jq -r '.then.type // ""' "$h")
+  n=$(jq '.hooks | length' "$h")
+  for ((i = 0; i < n; i++)); do
+    e=$(jq -c ".hooks[$i]" "$h")
+    hname=$(basename "$h" .json); label="$hf"
+    if [ "$n" -gt 1 ]; then hname="$hname-$i"; label="$hf#$i"; fi
+    if [ "$(jq -r 'if .enabled == false then "false" else "true" end' <<<"$e")" = "false" ]; then
+      led_hooks+=("$label	$hb	(none)	dropped	disabled in .kiro")
+      continue
+    fi
+    trig=$(jq -r '.trigger // ""' <<<"$e")
+    matcher=$(jq -r '.matcher // ""' <<<"$e")
+    atype=$(jq -r '.action.type // ""' <<<"$e")
 
-  case "$atype" in
-    runCommand|command) cmd=$(jq -r '.then.command // ""' "$h") ;;
-    # Path is hardcoded to .claude/, NOT "$OUT" - the emitted settings.json must be
-    # byte-identical whether generated in place or into a temp dir by
-    # check-claude-fresh.sh, which would otherwise bake a /tmp path in and always
-    # report STALE. Same reason guard-bash.sh is referenced by a fixed path below.
-    askAgent) jq -r '.then.prompt // ""' "$h" > "$PROMPTDIR/$hname.txt"
-              cmd="cat .claude/hooks/prompts/$hname.txt" ;;
-    *)        cmd="" ;;
-  esac
-  if [ -z "$cmd" ]; then
-    unmapped+=("$hname (then.type=${atype:-none})")
-    led_hooks+=("$hname	$hb	(none)	dropped	unsupported then.type=${atype:-none}")
-    continue
-  fi
+    # Kiro `agent` actions append a prompt; Claude surfaces hook stdout to the model,
+    # so the prompt is staged in a file and printed (multi-line, quote-heavy text
+    # cannot be inlined safely). Fixed .claude/ path: see check-claude-fresh.sh.
+    case "$atype" in
+      command) cmd=$(jq -r '.action.command // ""' <<<"$e") ;;
+      agent)   jq -r '.action.prompt // ""' <<<"$e" > "$PROMPTDIR/$hname.txt"
+               cmd="cat .claude/hooks/prompts/$hname.txt" ;;
+      *)       cmd="" ;;
+    esac
+    if [ -z "$cmd" ]; then
+      unmapped+=("$label (action.type=${atype:-none})")
+      led_hooks+=("$label	$hb	(none)	dropped	unsupported action.type=${atype:-none}")
+      continue
+    fi
 
-  # Fidelity baseline: a runCommand string is copied unchanged (verbatim); an
-  # askAgent prompt is emulated by printing it via cat (adapted). The approximated
-  # events below override this to lossy.
-  mapped=1; htgt=""; [ "$atype" = askAgent ] && hfid=adapted || hfid=verbatim
-  case "$wtype" in
-    userPromptSubmit)                         ups+=("$cmd");  htgt="settings.json UserPromptSubmit" ;;
-    fileEdit|fileEdited|fileSave|postToolUse) post+=("$cmd"); htgt="settings.json PostToolUse (Edit/Write)" ;;
-    agentStop|stop)                           stop+=("$cmd"); htgt="settings.json Stop" ;;
-    # Kiro gates the shell tool; Claude's equivalent is PreToolUse with matcher Bash.
-    preToolUse)
-      tt=$(jq -r '(.when.toolTypes // ["shell"])[0]' "$h")
-      if [ "$tt" != "shell" ]; then
-        unmapped+=("$hname (when.toolTypes=$tt, only 'shell' maps to a Claude matcher)"); mapped=0
-      else
-        pre+=("$cmd"); htgt="settings.json PreToolUse (Bash)"
-      fi ;;
-    # No git-commit event in Claude. Approximate with PreToolUse/Bash gated on the
-    # hook's stdin payload naming a commit. See compatibility doc, "Kiro pre-commit".
-    beforeCommit)
-      pre+=("IN=\$(cat); printf '%s' \"\$IN\" | jq -r '.tool_input.command // empty' | grep -qE '(^|[^a-z])git commit|git-commit-push\.sh' && $cmd || echo OK")
-      htgt="settings.json PreToolUse (Bash)"; hfid=lossy ;;
-    # Kiro fires preTaskExecution once per spec task; Claude has no per-task event.
-    # Approximate with PreToolUse on the write tools, gated on the payload's
-    # file_path naming a UI file - which is exactly the moment "coding begins" that
-    # the ux-preflight-gate prompt scopes itself to. Strictly noisier than Kiro
-    # (fires per UI-file write, not per task), but the hook is non-blocking by
-    # design, so the cost is repetition, not a false gate. Same fidelity trade as
-    # beforeCommit above. See compatibility doc, "Kiro preTaskExecution".
-    preTaskExecution)
-      preedit+=("IN=\$(cat); printf '%s' \"\$IN\" | jq -r '.tool_input.file_path // empty' | grep -qiE '\\.(tsx|jsx|css|scss)\$' && $cmd || echo OK")
-      htgt="settings.json PreToolUse (Edit/Write)"; hfid=lossy ;;
-    *) unmapped+=("$hname (when.type=$wtype, no Claude event)"); mapped=0 ;;
-  esac
-  # The askAgent prompt was staged before we knew whether when.type maps. If it did
-  # not, drop the orphan: check-claude-fresh.sh diffs the whole tree, so an
-  # unreferenced file is indistinguishable from drift.
-  if [ "$mapped" -eq 0 ]; then
-    rm -f "$PROMPTDIR/$hname.txt"
-    led_hooks+=("$hname	$hb	(none)	dropped	when.type=$wtype has no Claude event")
-  else
-    led_hooks+=("$hname	$hb	$htgt	$hfid	when=$wtype")
-  fi
+    mapped=1; htgt=""; [ "$atype" = agent ] && hfid=adapted || hfid=verbatim
+    case "$trig" in
+      UserPromptSubmit) ups+=("$cmd");  htgt="settings.json UserPromptSubmit" ;;
+      Stop)             stop+=("$cmd"); htgt="settings.json Stop" ;;
+      # File triggers -> PostToolUse on the write tools. Kiro's matcher is a regex on
+      # the file path; apply it to Claude's tool_input.file_path so the hook only runs
+      # for the files it was written for, and pass the event on to the command.
+      PostFileSave|PostFileCreate)
+        if [ -n "$matcher" ]; then
+          if [[ "$matcher" == *"'"* ]]; then
+            unmapped+=("$label (matcher contains a single quote)"); mapped=0
+          else
+            cmd="IN=\$(cat); FP=\$(printf '%s' \"\$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"\$FP\" | grep -qE '$matcher'; then printf '%s' \"\$IN\" | { $cmd; }; else echo OK; fi"
+          fi
+        fi
+        [ "$mapped" -eq 1 ] && { post+=("$cmd"); htgt="settings.json PostToolUse (Edit/Write)"; } ;;
+      # Shell-tool hooks -> PreToolUse matcher Bash. Commit-time hooks already limit
+      # themselves to commits inside the command (migrate-kiro-hooks.sh).
+      PreToolUse)
+        if [[ "$matcher" == *"$KIRO_SHELL_RE"* ]]; then
+          pre+=("$cmd"); htgt="settings.json PreToolUse (Bash)"
+        else
+          unmapped+=("$label (PreToolUse matcher '${matcher:-none}' has no Claude equivalent)"); mapped=0
+        fi ;;
+      # Kiro fires PreTaskExec once per spec task; Claude has no per-task event.
+      # Approximate with PreToolUse on the write tools, gated on a UI file path - the
+      # moment "coding begins" that ux-preflight-gate targets. Noisier than Kiro (per
+      # UI-file write, not per task) but non-blocking. See compatibility doc.
+      PreTaskExec)
+        preedit+=("IN=\$(cat); printf '%s' \"\$IN\" | jq -r '.tool_input.file_path // empty' | grep -qiE '\\.(tsx|jsx|css|scss)\$' && $cmd || echo OK")
+        htgt="settings.json PreToolUse (Edit/Write)"; hfid=lossy ;;
+      *) unmapped+=("$label (trigger=${trig:-none}, no Claude event)"); mapped=0 ;;
+    esac
+    # Drop a staged prompt whose hook did not map: check-claude-fresh.sh diffs the
+    # whole tree, so an unreferenced file is indistinguishable from drift.
+    if [ "$mapped" -eq 0 ]; then
+      rm -f "$PROMPTDIR/$hname.txt"
+      led_hooks+=("$label	$hb	(none)	dropped	trigger=$trig has no Claude event")
+    else
+      led_hooks+=("$label	$hb	$htgt	$hfid	trigger=$trig")
+    fi
+  done
 done
 
 ups_json=$(to_entries "${ups[@]:-}")
@@ -422,7 +435,7 @@ mkdir -p "$(dirname "$LEDGER_OUT")"
   echo "|---|---|---|---|---|"
   printf '%s\n' "${led_hooks[@]:-}" | sort | while IFS=$'\t' read -r nm hh tg fd nt; do
     [ -z "$nm" ] && continue
-    printf '| `%s.kiro.hook` | `%s` | %s | %s | %s |\n' "$nm" "$hh" "$tg" "$fd" "$nt"
+    printf '| `%s` | `%s` | %s | %s | %s |\n' "$nm" "$hh" "$tg" "$fd" "$nt"
   done
   echo
   echo "## Generated (no single .kiro source)"

@@ -53,7 +53,7 @@ new_repo() {
 echo "test_changelog_draft.sh - script: $SCRIPT"
 
 # ── Hook configuration (negative: these failed before the fix) ────────────────
-HOOK_CMD="$(tr -d '\n' < "$ROOT/.kiro/hooks/changelog-maintenance.kiro.hook" | grep -oE '"command"[[:space:]]*:[[:space:]]*"[^"]*"')"
+HOOK_CMD="$(jq -r '.hooks[0].action.command' "$ROOT/.kiro/hooks/changelog-maintenance.json")"   # Kiro V3 hook source since BUG-004
 if printf '%s' "$HOOK_CMD" | grep -q -- 'changelog-draft.sh --dry-run'; then r=0; else r=1; fi
 check "BUG-002: Kiro changelog-maintenance hook only drafts (--dry-run)" "$r" "command: $HOOK_CMD"
 

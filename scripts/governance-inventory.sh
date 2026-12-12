@@ -17,7 +17,8 @@
 #             frontmatter (none when absent); marker = MANDATORY, NON-NEGOTIABLE
 #             or STRICT when the heading says so. Headings inside ``` fences are
 #             ignored. words = body words of the section (heading line excluded).
-#   hook      one row per .kiro/hooks/*.kiro.hook; load = when.type, marker = then.type
+#   hook      one row per .kiro/hooks/*.json (Kiro V3: load = trigger, marker = action.type)
+#             or legacy .kiro/hooks/*.kiro.hook (load = when.type, marker = then.type)
 #   prompt    one row per .kiro/prompts/*.md; load = on-demand
 #   skill     one row per .kiro/skills/*/SKILL.md; load = on-demand
 #
@@ -113,6 +114,16 @@ hook_rows() {
     [ -n "$when_type" ] || when_type="$(json_obj_type "$f" trigger)"
     then_type="$(json_obj_type "$f" "then")"
     [ -n "$then_type" ] || then_type="$(json_obj_type "$f" action)"
+    printf 'hook:%s\thook\t%s\t%s\t%s\t%s\t%s\n' "$name" ".kiro/hooks/$(basename "$f")" "${when_type:-unknown}" "$(wc -w < "$f" | tr -d ' ')" "${then_type:-unknown}" "$name"
+  done
+  # Kiro V3 format (BUG-004): .kiro/hooks/<id>.json, {"version":"v1","hooks":[{trigger, action}]}.
+  # `trigger` is a plain string; the action type sits in the `action` object. One
+  # row per file (Kiro Rails writes one hook per file).
+  for f in "$ROOT"/.kiro/hooks/*.json; do
+    [ -f "$f" ] || continue
+    name="$(basename "$f" .json)"
+    when_type="$(tr -d '\n' < "$f" | grep -oE '"trigger"[[:space:]]*:[[:space:]]*"[^"]+"' | head -1 | grep -oE '"[^"]+"$' | tr -d '"')"
+    then_type="$(json_obj_type "$f" action | head -1)"
     printf 'hook:%s\thook\t%s\t%s\t%s\t%s\t%s\n' "$name" ".kiro/hooks/$(basename "$f")" "${when_type:-unknown}" "$(wc -w < "$f" | tr -d ' ')" "${then_type:-unknown}" "$name"
   done
 }

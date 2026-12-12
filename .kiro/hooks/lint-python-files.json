@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Lint Python Files",
+      "description": "Runs ruff check on Python files after editing. Uses uvx so ruff doesn't need to be in the project venv.",
+      "trigger": "PostFileSave",
+      "matcher": "((^|/)(.*/)?[^/]*\\.py$)",
+      "action": {
+        "type": "command",
+        "command": "bash -c 'mkdir -p logs && uvx ruff check --fix . 2>&1 | tee logs/ruff_check.log; exit ${PIPESTATUS[0]}'"
+      }
+    }
+  ]
+}

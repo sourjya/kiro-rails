@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "deprecated-pattern-detect",
+      "description": "Detects deprecated/banned patterns on save: datetime.utcnow(), window.alert(), var keyword, excessive console.log. Per steering rules.",
+      "trigger": "PostFileSave",
+      "matcher": "((^|/)(.*/)?[^/]*\\.py$)|((^|/)(.*/)?[^/]*\\.ts$)|((^|/)(.*/)?[^/]*\\.tsx$)|((^|/)(.*/)?[^/]*\\.js$)|((^|/)(.*/)?[^/]*\\.jsx$)",
+      "action": {
+        "type": "command",
+        "command": "KR_FILE=\"$(bash scripts/lib/hook-input.sh file_path)\"; bash scripts/deprecated-pattern-detect.sh \"${KR_FILE}\""
+      },
+      "timeout": 10
+    }
+  ]
+}

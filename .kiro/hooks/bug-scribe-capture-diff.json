@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "bug-scribe-capture-diff",
+      "description": "Captures fix diff + commit message into existing bug doc when staged files contain a # bug: marker",
+      "trigger": "PreToolUse",
+      "matcher": "^(execute_bash|execute_pwsh)$",
+      "action": {
+        "type": "command",
+        "command": "KR_CMD=\"$(bash scripts/lib/hook-input.sh tool_command)\"; case \"$KR_CMD\" in *'git commit'*|*git-commit-push.sh*) bash scripts/bug-scribe.sh resolve ;; *) echo OK ;; esac"
+      }
+    }
+  ]
+}

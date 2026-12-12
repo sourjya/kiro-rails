@@ -9,12 +9,12 @@
 # changelog-maintenance hook, BUG-002 / KRL-76).
 #
 # The test runs the hook's real command (read from .kiro/hooks/
-# fix-spiral-detector.kiro.hook with jq) inside a throwaway git repo.
+# fix-spiral-detector.json with jq) inside a throwaway git repo.
 # Usage: bash tests/unit/test_fix_spiral_hook.sh   Exit: 0 all pass, 1 otherwise.
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-HOOK="$ROOT/.kiro/hooks/fix-spiral-detector.kiro.hook"
+HOOK="$ROOT/.kiro/hooks/fix-spiral-detector.json"   # Kiro V3 hook source since BUG-004
 TMP_BASE="${KIROCREW_SCRATCH:-${TMPDIR:-/tmp}}"
 WORK="$(mktemp -d "$TMP_BASE/test-fix-spiral.XXXXXX")"
 trap '[ -d "$WORK" ] && rm -rf -- "$WORK"' EXIT
@@ -26,7 +26,7 @@ check() {
   else FAILED=$((FAILED + 1)); echo "  FAIL  $1 -- $3"; fi
 }
 
-CMD="$(jq -r '.then.command' "$HOOK")"
+CMD="$(jq -r '.hooks[0].action.command' "$HOOK")"
 
 # repo_with_fixes NAME N - throwaway repo on branch fix/x with N fix commits on top
 # of one base commit, and an empty chokepoint log. Sets REPO and LOG.
