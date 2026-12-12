@@ -27,7 +27,7 @@ on the Claude side.
 | `documentation-standards.md` | `d7868a4cad3c` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `error-handling-performance.md` | `4bdf2aebc633` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `frontend-patterns.md` | `a0be1c9f4a81` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `git-and-focus-discipline.md` | `4bba478cae98` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
+| `git-and-focus-discipline.md` | `26d0baea1949` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `import-path-rules.md` | `c8eb8d808924` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `naming-conventions.md` | `a54b32a701fd` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `project-conventions.md` | `b7c0bbd5582d` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
