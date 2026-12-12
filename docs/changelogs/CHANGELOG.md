@@ -8,6 +8,8 @@ Rolling policy: archive to CHANGELOG.YYYY-MM-DD.md when exceeding 500 lines.
 
 ### Added
 
+- **KRL-87: session-isolation guard no longer fails open on large commands** — `scripts/claude-guard-bash.sh` (and its Claude copy) reads the command through here-strings instead of `printf | grep -q`, which under `pipefail` let a large multi-line command with an outside `git -C` or destructive git through. Tests: `tests/unit/test_claude_guard_bash.sh` (5; the two large cases fail on the old guard). Chokepoint CP-005.
+
 - **KRL-88: integrate through the batch PR (AIQ-611)** — `git-and-focus-discipline.md` Part 4 section 3 now says one PR per batch, not per task: use the project's PR tool when `user-project-overrides.md` names one (new "PR Batching" section: queue, train, PR-open command, urgent option, daily limit, open-PR cap), plain `gh pr create` only when none is named; daily limit with owner-only urgent override; say what else is waiting; never offer "open the PR now" by default; security fixes and blocked prerequisites may go alone. Part 1 rule 3 treats a pushed branch waiting for its batch as parked; Part 6 item 5 merges through the batch PR. Adapted from the AuthIQ handoff patch with private fleet names removed.
 
 - **KRL-57: policy conformance updated to schema 1.1** — `scripts/verification-policy-check.sh` now rejects an `allow_absent` entry that is not in `required_exact`; fixtures re-vendored from TRP-97 PR #40 at `2120232` (31 fixtures, 31/31 match); fixture count in the test updated to 31 (operator-approved). Chokepoint CP-004 logged.

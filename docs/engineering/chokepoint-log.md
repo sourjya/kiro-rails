@@ -40,3 +40,13 @@ When a pattern appears 3+ times, promote it to a steering rule per `.kiro/steeri
 - **Pattern:** JQ_CONTEXT (new category: `.` rebound inside a pipe)
 - **Guardrail candidate:** in jq, bind loop values with `as $x` before piping into another value.
 - **Status:** Resolved
+
+### CP-005: claude-guard-bash.sh still fails open on large commands after the here-string fix | scripts/claude-guard-bash.sh | attempt #2 | gap: SIGPIPE was assumed, not proven, as the cause
+
+- **Date:** 2026-12-12
+- **Ticket:** KRL-87
+- **Root cause:** two test-harness faults hid the real behaviour: `jq --arg` with a 200 KB value fails ("Argument list too long") so the event was empty, and a single-line filler never leaves unread input (grep reads whole lines). The guard bug itself is real only for large multi-line commands.
+- **Resolution:** event built with `jq -Rs` from a file; multi-line filler; the old guard fails both large cases and the here-string fix passes them.
+- **Pattern:** TEST_HARNESS (a failing test that failed for the wrong reason)
+- **Guardrail candidate:** after a RED run, check the input the code actually received; never pass large data through argv.
+- **Status:** Resolved
