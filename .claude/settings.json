@@ -6,15 +6,15 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash -c 'M=$(git branch --merged main 2>/dev/null | grep -v \"[*]\" | grep -vw main | xargs); T=$(git branch 2>/dev/null | grep -vw main | grep -cv \"[*]\"); if [ -n \"$M\" ]; then echo \"🌿 BRANCH HYGIENE: merged into main but not deleted: $M -- run: git branch -d $M (see git-and-focus-discipline.md).\"; elif [ \"$T\" -ge 10 ]; then echo \"🌿 BRANCH HYGIENE: $T local branches. Prune merged ones (git branch --merged main) and finish or close stale ones before starting new work. Use bash scripts/branch-check.sh to spot collisions.\"; else echo OK; fi'"
+            "command": "bash -c 'MERGED=$(git branch --merged main 2>/dev/null | grep -v \"[*]\" | grep -vw main | tr -d \" \"); if [ -n \"$MERGED\" ]; then echo \"🌿 BRANCH HYGIENE: Auto-deleting merged branches:\"; for B in $MERGED; do git branch -d \"$B\" 2>/dev/null && echo \"  deleted: $B\"; done; else T=$(git branch 2>/dev/null | grep -vw main | grep -cv \"[*]\" || echo 0); if [ \"$T\" -ge 10 ]; then echo \"🌿 BRANCH HYGIENE: $T local branches. Consider finishing or closing stale ones.\"; else echo OK; fi; fi'"
           },
           {
             "type": "command",
-            "command": "bash -c 'CHANGELOG=\"docs/changelogs/CHANGELOG.md\"; if [ ! -f \"$CHANGELOG\" ]; then echo \"OK\"; exit 0; fi; LAST_MOD=$(git log -1 --format=%H -- \"$CHANGELOG\" 2>/dev/null); if [ -z \"$LAST_MOD\" ]; then echo \"OK\"; exit 0; fi; COMMITS_SINCE=$(git rev-list --count \"$LAST_MOD\"..HEAD 2>/dev/null); if [ \"$COMMITS_SINCE\" -ge 10 ]; then echo \"📝 CHANGELOG BEHIND: $COMMITS_SINCE commits since last changelog update. Consolidate recent changes into docs/changelogs/CHANGELOG.md grouped by feature (not per-commit). Run: git log --oneline $LAST_MOD..HEAD\"; else echo \"OK\"; fi'"
+            "command": "bash -c 'CHANGELOG=\"docs/changelogs/CHANGELOG.md\"; if [ ! -f \"$CHANGELOG\" ]; then echo \"OK\"; exit 0; fi; LAST_MOD=$(git log -1 --format=%H -- \"$CHANGELOG\" 2>/dev/null); if [ -z \"$LAST_MOD\" ]; then echo \"OK\"; exit 0; fi; COMMITS_SINCE=$(git rev-list --count \"$LAST_MOD\"..HEAD 2>/dev/null || echo 0); if [ \"$COMMITS_SINCE\" -ge 10 ]; then echo \"📝 CHANGELOG BEHIND: $COMMITS_SINCE commits since last update.\"; echo \"\"; echo \"Auto-drafting grouped entry...\"; bash scripts/changelog-draft.sh --dry-run; echo \"\"; echo \"Run: bash scripts/changelog-draft.sh (to write) or consolidate manually.\"; else echo OK; fi'"
           },
           {
             "type": "command",
-            "command": "bash -c 'FIXES=$(git log --oneline -5 2>/dev/null | grep -c \"^[a-f0-9]\\+ fix\"); if [ \"$FIXES\" -ge 3 ]; then echo \"⚠️ FIX SPIRAL DETECTED: $FIXES consecutive fix commits found in last 5 commits. BEFORE attempting another fix: 1) Map ALL code paths through the affected system. 2) Document what fix #1 and #2 did and why they failed. 3) Identify the ROOT CAUSE, not another symptom. See change-discipline.md Fix Depth Rule.\"; else echo \"OK\"; fi'"
+            "command": "bash -c 'FIXES=$(git log --oneline -5 2>/dev/null | grep -c \"^[a-f0-9]\\+ fix\" || echo 0); if [ \"$FIXES\" -ge 3 ]; then echo \"⚠️ FIX SPIRAL DETECTED: $FIXES consecutive fix commits in last 5.\"; echo \"\"; COMMITS=$(git log --oneline -5 2>/dev/null | grep \"^[a-f0-9]\\+ fix\"); echo \"Commits: \"; echo \"$COMMITS\"; echo \"\"; LOG=\"docs/engineering/chokepoint-log.md\"; if [ -f \"$LOG\" ]; then LAST_CP=$(grep -oE \"CP-[0-9]+\" \"$LOG\" 2>/dev/null | sed \"s/CP-//\" | sort -n | tail -1 || echo 0); NEXT=$((${LAST_CP:-0} + 1)); CPID=$(printf \"CP-%03d\" $NEXT); BRANCH=$(git branch --show-current 2>/dev/null || echo unknown); DATE=$(date +%Y-%m-%d); printf \"\\n### %s: Fix spiral detected on %s | %s | FIX_SPIRAL | auto-generated\\n- **Date:** %s\\n- **Pattern:** FIX_SPIRAL\\n- **Branch:** \\`%s\\`\\n- **Commits:** %s\\n- **Status:** Active — needs root cause analysis\\n\" \"$CPID\" \"$BRANCH\" \"$BRANCH\" \"$DATE\" \"$BRANCH\" \"$FIXES\" >> \"$LOG\"; echo \"Logged as $CPID in chokepoint-log.md\"; fi; echo \"\"; echo \"BEFORE attempting another fix: 1) Map ALL code paths. 2) Document what each fix did and why it failed. 3) Find the ROOT CAUSE. See change-discipline.md.\"; else echo OK; fi'"
           },
           {
             "type": "command",
@@ -30,7 +30,7 @@
           },
           {
             "type": "command",
-            "command": "bash -c 'B=$(git branch --show-current 2>/dev/null); case \"$B\" in fix/*) A=$(git rev-list --count main..HEAD 2>/dev/null || echo 0); if [ \"${A:-0}\" -lt 3 ]; then echo \"🔎 VARIANT SEARCH: on $B. After you identify the root cause, search every other call site for the same pattern AND the same defect class elsewhere, fix ALL instances in this branch, and document: \\\"Variant search: checked [locations]. Found [N] additional instances.\\\" The reported instance is rarely the only one. See git-and-focus-discipline.md.\"; else echo OK; fi;; *) echo OK;; esac'"
+            "command": "bash -c 'B=$(git branch --show-current 2>/dev/null); case \"$B\" in fix/*) A=$(git rev-list --count main..HEAD 2>/dev/null || echo 0); if [ \"${A:-0}\" -lt 3 ]; then echo \"🔎 VARIANT SEARCH EXECUTING on $B:\"; echo \"\"; echo \"--- Files changed in this branch ---\"; CHANGED=$(git diff --name-only main..HEAD 2>/dev/null); echo \"$CHANGED\"; echo \"\"; echo \"--- Searching for similar patterns ---\"; for F in $CHANGED; do if [ -f \"$F\" ]; then FUNCS=$(grep -oE \"(def|function|fn|func)\\s+[A-Za-z_][A-Za-z0-9_]*\" \"$F\" 2>/dev/null | head -3); for FUNC in $FUNCS; do NAME=$(echo \"$FUNC\" | sed \"s/.*\\s//\"); HITS=$(grep -rn \"$NAME\" --include=\"*.py\" --include=\"*.ts\" --include=\"*.js\" --include=\"*.go\" --include=\"*.rs\" . 2>/dev/null | grep -v \"$F\" | grep -v node_modules | grep -v .venv | head -5); if [ -n \"$HITS\" ]; then echo \"Function $NAME also appears in:\"; echo \"$HITS\"; echo \"\"; fi; done; fi; done; echo \"--- Variant search complete. Agent: evaluate above for same defect class. ---\"; else echo OK; fi;; *) echo OK;; esac'"
           }
         ]
       }
@@ -45,7 +45,7 @@
           },
           {
             "type": "command",
-            "command": "IN=$(cat); printf '%s' \"$IN\" | jq -r '.tool_input.command // empty' | grep -qE '(^|[^a-z])git commit|git-commit-push\\.sh' && cat .claude/hooks/prompts/changelog-maintenance.txt || echo OK"
+            "command": "IN=$(cat); printf '%s' \"$IN\" | jq -r '.tool_input.command // empty' | grep -qE '(^|[^a-z])git commit|git-commit-push\\.sh' && bash scripts/changelog-draft.sh || echo OK"
           },
           {
             "type": "command",
@@ -81,7 +81,27 @@
           },
           {
             "type": "command",
+            "command": "cat .claude/hooks/prompts/chokepoint-auto-promote.txt"
+          },
+          {
+            "type": "command",
             "command": "bash -c 'if [ -d .claude ]; then NEW=$(find .kiro/steering .kiro/hooks .kiro/agents .kiro/prompts .kiro/skills -type f -newer .claude/CLAUDE.md 2>/dev/null | head -1); if [ -n \"$NEW\" ]; then echo \"🔁 CLAUDE EXPORT STALE: .kiro/ changed after .claude/ was generated. Run: bash scripts/export-to-claude.sh && git add .claude (see versioning.md release checklist).\"; else echo OK; fi; else echo OK; fi'"
+          },
+          {
+            "type": "command",
+            "command": "bash scripts/deprecated-pattern-detect.sh \"${filePath}\""
+          },
+          {
+            "type": "command",
+            "command": "bash scripts/empty-catch-detect.sh \"${filePath}\""
+          },
+          {
+            "type": "command",
+            "command": "bash scripts/hardcoded-value-scan.sh \"${filePath}\""
+          },
+          {
+            "type": "command",
+            "command": "bash scripts/import-path-autofix.sh \"${filePath}\""
           },
           {
             "type": "command",
@@ -94,6 +114,14 @@
           {
             "type": "command",
             "command": "cat .claude/hooks/prompts/spec-validation-gate.txt"
+          },
+          {
+            "type": "command",
+            "command": "bash scripts/steering-frontmatter-lint.sh \"${filePath}\""
+          },
+          {
+            "type": "command",
+            "command": "bash scripts/test-file-scaffold.sh \"${filePath}\""
           }
         ]
       }

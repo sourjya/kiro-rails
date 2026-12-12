@@ -6,11 +6,24 @@ Rolling policy: archive to CHANGELOG.YYYY-MM-DD.md when exceeding 500 lines.
 
 ## Unreleased
 
+## 2026-12-12 — Draft (1 commits since last update)
+
+### Documentation
+
+- governance path forward reconciling progressive loading with EXP-054A/055
+
+
+### Fixed
+
+- **KRL-58 / BUG-001: `scripts/git-commit-push.sh` no longer bypasses gates.** It used to run `git add -A`, `git commit --no-verify`, merge into `main` locally and `git push origin main --no-verify`. It now commits only staged changes on a feature branch, always runs git hooks, refuses on `main`/`master`/detached HEAD, and with `--push` pushes only the current branch; integration goes through a pull request. Steering Part 4 and README updated. Regression tests: `tests/unit/test_git_commit_push.sh` (10 tests).
+- **KRL-76: regenerated `.claude/` export**, which had drifted from `.kiro/` since the KRL-18 hook upgrades.
+
 ### Documentation
 
 - **KRL-56 / EXP-054A: efficiency governance proposal** — gap analysis of Kiro Rails against upstream Ponytail (MIT, pinned `4b36f09`): covered, missing and conflicting principles; proposed `efficiency-governance.md` module (lean change, dependency reuse, context and tool-call economy, reply contract, continuity stop list, human handoff); Kiro / Claude Code / Codex / OpenCode adapter mapping; telemetry via Agent Usage and Rails Profiler; attribution plan. Pre-registered benchmark plan. Proposal only, no behaviour change. See `docs/ideas/exp-054a-efficiency-governance-proposal.md` and `docs/testing/exp-054a-benchmark-plan.md`.
 - **KRL-56 revision 2** — decision record `docs/decisions/ADR-003-efficiency-governance-decisions.md` (D1-D4 dispositions, amendments A1-A8); proposal revised (binding precedence, status block only at boundaries, observational stop hook first, cache-aware context budget, consolidation map); benchmark restaged into Stages 0-3 with spend checkpoints and governance-fidelity probes.
 - **KRL-57 / EXP-055: delivery and verification governance proposal** — motto "Commit frequently. Integrate intelligently. Verify proportionately. Deploy deliberately."; delivery patterns (task branches, feature streams, integration branches, trunk-based, optional release branches); V0-V4 risk-based verification matrix with escalation triggers; verification evidence reuse policy; CI and deployment cadence; integration contracts; motto rollout plan; phased implementation plan. Native adapter assessment in `docs/references/native-adapter-compatibility-exp-054a-055.md`. Planning only.
+- **KRL-59: governance path forward** — `docs/roadmap/governance-path-forward-2026-12.md`: progressive governance loading (kernel + routing manifest + conditional modules) is the architecture; EXP-054A and EXP-055 become module content; measured instruction-payload baseline; unified P0-P6 plan; decisions G1-G5 (approved 2026-12-12).
 
 ## 2026-07-18 - v0.20.1 - Internal Hardening + Frontmatter Lint
 

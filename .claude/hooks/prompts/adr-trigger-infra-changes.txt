@@ -1,17 +1,21 @@
-An infrastructure or deployment configuration file was just modified. Determine if this change represents a significant architectural decision that should be recorded.
+An infrastructure or deployment configuration file was just modified: ${filePath}
 
 A change warrants an ADR if it:
 - Introduces a new service, database, or external dependency
-- Changes deployment topology (new container, new serverless function, new queue)
-- Switches providers or tools (e.g., nginx → Caddy, PostgreSQL → DynamoDB)
-- Adds or modifies CI/CD pipeline stages that affect release process
+- Changes deployment topology (new container, serverless function, queue)
+- Switches providers or tools (e.g., nginx → Caddy)
+- Adds or modifies CI/CD pipeline stages affecting release process
 - Changes authentication or networking architecture
 
 A change does NOT warrant an ADR if it:
-- Is a minor config tweak (port change, env var addition, resource limit adjustment)
+- Is a minor config tweak (port, env var, resource limit)
 - Is a bug fix to existing infrastructure
 - Is a version bump of an existing dependency
 
-If an ADR is warranted: check docs/decisions/ for the next ADR number and suggest creating it. Format: ADR-###-short-description.md.
+If an ADR is warranted:
+1. Check docs/decisions/ for the highest ADR number and increment by 1
+2. Use scripts/lib/template.sh pattern: create docs/decisions/ADR-###-short-description.md
+3. Pre-fill: date, status (Proposed), the file that triggered this, and a Context section describing what changed
+4. Leave Decision and Consequences sections for the developer to fill
 
-If not warranted: respond with just 'OK'.
+If NOT warranted: respond with just 'OK'.

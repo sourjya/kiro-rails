@@ -241,7 +241,7 @@ docs/
 └── ux-reviews/         # UX review reports (UXR-###) with rubric-scored findings
 
 scripts/
-├── git-commit-push.sh  # Commit → merge to main → push (with log capture)
+├── git-commit-push.sh  # Commit staged changes on a feature branch, optional --push (hooks always run, never touches main)
 ├── branch-check.sh     # Detect branch collisions before they become duplicate-divergent files
 ├── session-guard.sh    # Detect concurrent-session interference on a shared working tree
 ├── export-to-tools.sh  # Generate flat config for Cursor / Copilot / Codex (delegates --claude)
@@ -369,7 +369,7 @@ main ──→ feat/A ──→ merge ──→ fix/B ──→ merge ──→ 
 
 - One branch per feature/fix - never mix unrelated work
 - Never commit directly to `main`
-- Use `bash scripts/git-commit-push.sh "feat: description"` to commit, merge, and push
+- Stage the files for one change, then `bash scripts/git-commit-push.sh "feat: description"` to commit (add `--push` to push the branch); merge through a pull request
 - Branch types: `feat/`, `fix/`, `ui/`, `test/`, `chore/`, `docs/`, `refactor/`
 - Conventional commit messages required
 
