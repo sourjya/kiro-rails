@@ -64,7 +64,10 @@ if [ "$(col 'steering:gamma#ux-rules-non-negotiable' 4)" = "fileMatch" ]; then r
 check "fileMatch inclusion is reported" "$r" "load=$(col 'steering:gamma#ux-rules-non-negotiable' 4)"
 
 if ! grep -qP '\tAlpha Rules$' "$WORK/out.tsv"; then r=0; else r=1; fi
-check "level-1 titles are not sections" "$r" "H1 listed"
+check "level-1 titles with no body are not units" "$r" "H1 listed"
+
+if [ "$(col 'steering:delta#part-1-branch-hygiene' 5)" = "3" ] && [ -n "$(row 'steering:delta#sub-rule')" ] && [ -z "$(row 'steering:delta#delta-title')" ]; then r=0; else r=1; fi
+check "level-1 sections with body text are units (e.g. 'Part N' rules)" "$r" "rows: $(grep 'steering:delta' "$WORK/out.tsv" | cut -f1,5 | tr '\n' ' ')"
 
 if [ "$(col 'hook:demo-hook' 2)" = "hook" ] && [ "$(col 'hook:demo-hook' 4)" = "agentStop" ] && [ "$(col 'hook:demo-hook' 6)" = "askAgent" ]; then r=0; else r=1; fi
 check "hooks list when-type as load and then-type as marker" "$r" "row: $(row 'hook:demo-hook')"

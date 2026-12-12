@@ -10,7 +10,9 @@
 # has no gaps and no stale rows. It is reused later as a drift check.
 #
 # Units:
-#   steering  one row per level-2 (`##`) section of .kiro/steering/*.md
+#   steering  one row per level-2 (`##`) section of .kiro/steering/*.md, plus each
+#             level-1 (`#`) section that has its own body text (such as
+#             "# Part 1 - Branch Hygiene"); bare file titles are skipped
 #             id = steering:<file-stem>#<slug>; load = inclusion mode from
 #             frontmatter (none when absent); marker = MANDATORY, NON-NEGOTIABLE
 #             or STRICT when the heading says so. Headings inside ``` fences are
@@ -56,9 +58,25 @@ steering_rows() {
     awk -v stem="$stem" -v src=".kiro/steering/$(basename "$f")" '
       # slug(s): lower-case, non-alphanumerics collapsed to "-", trimmed.
       function slug(s) { s = tolower(s); gsub(/[^a-z0-9]+/, "-", s); gsub(/^-+|-+$/, "", s); return s }
+      # flush - print the open unit. A level-1 heading with no body before the next
+      # heading is a file title, not a rule unit, so it is skipped; a level-1
+      # heading with body text (for example "# Part 1 - Branch Hygiene") is a unit.
       function flush() {
         if (heading == "") return
+        if (level == 1 && words == 0) return
         print id "\tsteering\t" src "\t" load "\t" words "\t" marker "\t" heading
+      }
+      # open(h, lvl) - start a new unit for heading text h at level lvl.
+      function open(h, lvl) {
+        flush()
+        heading = h; level = lvl
+        base = slug(heading); seen[base]++
+        id = "steering:" stem "#" base (seen[base] > 1 ? "-" seen[base] : "")
+        marker = "-"
+        if (heading ~ /NON-NEGOTIABLE/) marker = "NON-NEGOTIABLE"
+        else if (heading ~ /MANDATORY/) marker = "MANDATORY"
+        else if (heading ~ /STRICT/) marker = "STRICT"
+        words = 0
       }
       BEGIN { load = "none"; infm = 0; fence = 0; heading = "" }
       NR == 1 && /^---[[:space:]]*$/ { infm = 1; next }
@@ -68,19 +86,8 @@ steering_rows() {
         next
       }
       /^```/ { fence = !fence; if (heading != "") words += 1; next }
-      fence == 0 && /^## / {
-        flush()
-        heading = substr($0, 4)
-        base = slug(heading); seen[base]++
-        id = "steering:" stem "#" base (seen[base] > 1 ? "-" seen[base] : "")
-        marker = "-"
-        if (heading ~ /NON-NEGOTIABLE/) marker = "NON-NEGOTIABLE"
-        else if (heading ~ /MANDATORY/) marker = "MANDATORY"
-        else if (heading ~ /STRICT/) marker = "STRICT"
-        words = 0
-        next
-      }
-      fence == 0 && /^# / { flush(); heading = ""; next }
+      fence == 0 && /^## / { open(substr($0, 4), 2); next }
+      fence == 0 && /^# /  { open(substr($0, 3), 1); next }
       heading != "" { words += NF }
       END { flush() }
     ' "$f"
