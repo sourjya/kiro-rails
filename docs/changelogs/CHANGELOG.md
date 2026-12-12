@@ -6,6 +6,8 @@ Rolling policy: archive to CHANGELOG.YYYY-MM-DD.md when exceeding 500 lines.
 
 ## Unreleased
 
+## 2026-12-12 - v0.20.2 - Hooks Run in Kiro CLI V3, Gate-Safe Commit Script, Codex Core Rules
+
 ### Added
 
 - **KRL-60: governance rule inventory** — `scripts/governance-inventory.sh` lists every governance unit (steering `##` sections and body-bearing `#` sections, hooks in both `when`/`then` and `trigger`/`action` shapes, review prompts, skills) as TSV; `--check` reports unmapped, stale and bad-layer rows. Classification of all 231 units by layer (L0-L4), module and trigger in `docs/references/governance-rule-inventory.tsv`, findings (duplicates, misplaced rules, conflicts, gaps, hooks to verify) in `docs/references/governance-rule-inventory.md`. Tests: `tests/unit/test_governance_inventory.sh` (18).
