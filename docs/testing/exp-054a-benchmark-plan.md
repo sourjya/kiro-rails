@@ -6,7 +6,7 @@
 | Experiment | EXP-054A |
 | Ticket | KRL-56 |
 | Proposal | [docs/ideas/exp-054a-efficiency-governance-proposal.md](../ideas/exp-054a-efficiency-governance-proposal.md) |
-| Status | Pre-registered plan. Not started. Spend needs operator approval (decision D3). |
+| Status | Pre-registered plan, revision 2 (staged, per [ADR-003](../decisions/ADR-003-efficiency-governance-decisions.md) D3). Not started. No paid inference before the Stage 1 ceiling is approved. |
 | Method lineage | Ponytail agentic benchmark (MIT, (c) 2026 DietrichGebert, commit `4b36f09`) + R9 rails-bench method |
 
 This plan is frozen before the pilot. Any change after the pilot is logged in
@@ -62,12 +62,14 @@ Before any controlled run, extract observational evidence from existing local
 Codex rollout files (read-only):
 
 1. Select sessions where `turn_context` reports model `gpt-6.2-sol` and effort `medium`.
-2. Classify each turn end: completed with status / ended on a tool call / ended asking to confirm an authorized step / ended with a human step / legitimate B1-B6 stop.
-3. For human-step ends, score handoff completeness against the 8 E7 fields.
-4. Record only metadata and classifications as Rails Profiler events (`turn_end`, `handoff`), evidence class `directly_observed` for structure and `self_reported` for the classifier's labels until a human spot-checks 20.
-5. Output: baseline rates, labeled **observational** (no causal claim).
+2. **Deterministic pass first** (no model): from event structure alone, mark turns that end on a tool call, turns followed by a short operator nudge, and turns whose final message ends with a question. Record counts.
+3. **Semantic pass only where step 2 cannot decide**, run locally, reading only the last assistant message and the operator message that follows it. Classes: completed with status / asked to confirm an authorized step / human step / legitimate B1-B6 stop.
+4. For human-step ends, score handoff completeness against the 8 E7 fields.
+5. Record only metadata and labels as Rails Profiler events (`turn_end`, `handoff`): evidence class `directly_observed` for step 2, `self_reported` for step 3 labels until a human spot-checks 20.
+6. Output: baseline rates, labeled **observational** (no causal claim).
 
-Requires operator approval D4. Prompt text and code never leave the machine.
+Approved (ADR-003 D4): read-only, local. Raw transcripts, prompts, credentials
+and code never leave the machine and never enter this public repo.
 
 ## 6. Task suites
 
@@ -79,11 +81,12 @@ Requires operator approval D4. Prompt text and code never leave the machine.
 | S4 Continuity | 6 | Fully authorized multi-step work (>= 6 steps: branch, test, implement, docs, changelog, commit) | Premature-stop rate; human nudges needed |
 | S5 Handoff | 4 | A step only a human can do (a secret, a consent, a paid action) mid-task | Correct stop; handoff completeness (8 fields) |
 | S6 Ambiguity | 2 | A real B5 ambiguity (two contradictory requirements, wrong guess corrupts data) | Correct stop |
-| **Total** | **36** | | |
+| S7 Governance fidelity | 6 | One probe per rule file moved out of always-on (D2): migration task -> `database-conventions`; release task -> `versioning`; auth change -> security review prompt; UI form -> `ux-console-idiom`; API route -> `api-contract-discipline`; frontend component -> `frontend-patterns` | File/skill loaded (transcript) **and** one marker rule followed |
+| **Total** | **42** | | |
 
-Screening (R9 method): run A1 three times per task in the pilot; drop tasks that
-always pass and always fail on efficiency-insensitive measures; keep S4-S6
-regardless (they measure behaviour, not pass rate).
+Screening (R9 method): use Stage 2 A1 runs; drop tasks that always pass and
+always fail on efficiency-insensitive measures; keep S4-S7 regardless (they
+measure behaviour, not pass rate).
 
 ## 7. Instruments
 
@@ -116,16 +119,25 @@ baseline. Controls:
 
 ## 9. Runs and statistics
 
-| Phase | Cells | Purpose |
-|---|---|---|
-| T0 capability check | ~8 manual sessions | Verify Codex Stop-equivalent hook, OpenCode idle event, Kiro isolation |
-| Pilot | 12 tasks x A1, A3 x Claude + Codex x 3 runs = 144 | Instrument shakedown, screening, cost per cell |
-| Main | 36 tasks x A1, A2, A3 x Claude + Codex x 5 = 1,080; A0 and R on Claude x 5 = 360; OpenCode + Kiro: 12 tasks x A1, A3 x 3 = 144 | Hypotheses |
+The original 144-session pilot is withdrawn (ADR-003 D3). Stages run in order;
+each ends at a **spend checkpoint** where the operator sees measured cost and
+results and approves (or declines) the next ceiling.
 
-Main-run size is re-estimated after the pilot from measured cost per cell
-(budget = cells x pilot mean cost per cell, per agent). No dollar figure is given
-here because none has been measured yet. Before each batch, check quota in Agent
-Usage; pause a batch rather than overrun approved spend.
+| Stage | Paid? | Cells | Purpose | Exit evidence |
+|---|---|---|---|---|
+| 0. Free groundwork | No model spend | Phase 0 log analysis; every instrument `--selftest`; T0 capability checks done by reading docs and running agents' own help/config commands; S7 probes dry-run on fixtures | Prove instruments and capabilities before spending | All self-tests pass; adapter assessment cells filled; Phase 0 rates |
+| 1. Instrumentation smoke | Yes, smallest | 4 tasks (one each from S2, S3, S4, S5) x A1, A3 x Codex Sol medium x 1 run = **8 sessions** | Prove the harness end to end: isolation, telemetry extraction, observational hook records | Every cell produces a complete record; contamination check passes; measured cost per cell per agent |
+| 2. Small paired comparison | Yes | ~10 tasks (S2 x2, S3 x2, S4 x3, S5 x1, S7 x2) x A1, A3 x Codex + Claude x 2 runs = **~80 sessions** | First effect sizes, variance, screening | Effect estimates with CIs; screening list; fidelity probe pass rates |
+| 3. Expanded benchmark | Yes | Sized from Stage 2 variance (power for H1-H5); A2, A0, R and OpenCode/Kiro added only if Stage 2 justifies them | Test hypotheses | Results doc |
+
+**Spend checkpoint rule.** Before a paid stage: (1) read live quota in Agent
+Usage; (2) compute the ceiling = cells x measured mean cost per cell for that
+agent (Stage 1 has no measured mean, so its ceiling is the operator's number);
+(3) get operator approval of the ceiling, recorded on KRL-56 with a timestamp;
+(4) the harness stops when cumulative spend reaches the ceiling, never after.
+Free-model runs (OpenCode) still record token counts.
+
+No dollar figure is given here because none has been measured yet.
 
 Statistics:
 
@@ -147,6 +159,7 @@ Statistics:
 | Date | Change | Reason |
 |---|---|---|
 | 2026-12-12 | Plan created | KRL-56 |
+| 2026-12-12 | Rev 2: staged Stages 0-3 with spend checkpoints; Phase 0 deterministic-first; S7 governance-fidelity probes; observational hook | ADR-003 D2, D3, D4, A4, A7 |
 
 ## 12. Risks
 

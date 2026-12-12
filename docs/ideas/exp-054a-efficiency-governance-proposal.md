@@ -5,11 +5,29 @@
 | Research program | KR-R01 |
 | Experiment | EXP-054A |
 | Ticket | KRL-56 |
-| Status | Proposal - no implementation until approved |
-| Date | 2026-12-12 |
+| Status | Proposal, revision 2 - D1-D4 dispositioned in [ADR-003](../decisions/ADR-003-efficiency-governance-decisions.md); no implementation until approved |
+| Date | 2026-12-12 (rev 1 `4f2a565`; rev 2 same day) |
+| Linked | EXP-055 delivery and verification governance (KRL-57) |
 | Upstream reviewed | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) at commit `4b36f09c2754e7663f93afe1ee8b79b684e59356` (v5.4.0, MIT) |
 | Benchmark plan | [docs/testing/exp-054a-benchmark-plan.md](../testing/exp-054a-benchmark-plan.md) |
 | Related | R6 steering diet, R9 rails-bench, R3 polarity audit in [kiro-rails-improvement-recommendations-2026-07.md](../references/kiro-rails-improvement-recommendations-2026-07.md) |
+
+---
+
+## 0. Revision 2 changes
+
+Applies amendments A1-A8 from ADR-003:
+
+| # | Change | Section |
+|---|---|---|
+| A1 | Precedence line is binding; efficiency never overrides security, TDD, verification or architecture | 5 |
+| A2 | E7 handoff text is exempt from brevity rules | 5.1 |
+| A3 | Finish authorized sequential work unless B1-B6 | 5.1 E6 |
+| A4 | Conditional steering loading is verified by fidelity probes | 6, benchmark Stage 0/2 |
+| A5 | Context budget counts reloads and cache behaviour | 5.1 E3, 7 |
+| A6 | Consolidation map: amend existing rules, remove duplicates | 5.3 |
+| A7 | Stop hook is observational first | 4 |
+| A8 | Status block only at boundaries, not every turn | 5.1 E5 |
 
 ---
 
@@ -147,8 +165,16 @@ No transcripts were attached to this analysis. The benchmark plan collects them
 |---|---|---|
 | Closed stop list (B1-B6) | Steering text in E6; `agent-boundaries.md` Always #6 amended to cite it | Prompt |
 | Turn-end contract | Every final message carries the status block (E5) | Prompt |
-| Continuity Stop hook | On agent stop: if the last message has no status block, or says work remains with no B-class blocker named, block the stop once and re-prompt (loop-guarded) | Deterministic hook where the agent supports it |
-| Handoff schema | E7 fields; hook checks that "Need from you: yes" carries every field | Prompt + hook |
+| Continuity Stop hook | **Stage 1 (observational):** on agent stop, log a `turn_end` record (stop class, status block present, handoff fields present). Never blocks. **Stage 2 (enforcing, only after A7 checks pass per agent):** block the stop at most once and re-prompt | Hook where the agent supports it; prompt-only elsewhere |
+| Handoff schema | E7 fields; observational hook records which fields are missing | Prompt + log |
+
+Enforcement entry criteria (A7), per agent, all required:
+
+1. Native stop event exists and is documented or demonstrated (adapter assessment).
+2. Stop semantics known: can the hook block, how often, what loop guard exists.
+3. False-positive rate measured from Stage 1 logs and Phase 0 history: below 5% of turn ends on S4-S6 tasks.
+4. Permission boundary checked: the hook cannot approve tools, change permissions, or run anything but its own check.
+5. Operator approves enforcement for that agent.
 | Tiered Codex `AGENTS.md` | Export only `always` steering plus the new module; manual files become skills | Exporter change |
 
 ---
@@ -173,11 +199,27 @@ Design constraints:
 | E1 Lean implementation | Ordered ladder; name what you skipped; mandated adapters/constants count as asked-for (C2) | `change-discipline.md` Change Scope; `reusable-architecture.md` | Prompt; `review-code-maintainability` gains a ladder check (later ticket) |
 | E2 Dependency reuse | Ladder steps 3-4 decide before `add`; justification line names the rung that failed | `change-discipline.md` Dependency Minimalism | Prompt; existing `package-manifest-verify` hook |
 | E2b Scope map | Before editing: list callers, tests, fixtures, config, exports the change reaches | Bug workflow variant search | Prompt |
-| E3 Context efficiency | Read excerpts; no re-read of an unchanged file; filter output at source; load manual rubrics only when the task needs them; no pasting full logs into the reply | R6 steering budget | Telemetry (re-reads, bytes read) |
+| E3 Context efficiency | Read excerpts; no re-read of an unchanged file; filter output at source; load manual rubrics only when the task needs them; no pasting full logs into the reply. Budget is measured as **effective** cost: resident rules x times loaded (each turn, each subagent, after compaction), split into cached and uncached input tokens (A5) | R6 steering budget | Telemetry (re-reads, bytes read, reload count, cache hit share) |
 | E4 Tool-call efficiency | Batch independent calls; no polling, use the agent's wait/notify mechanism; never re-run a passing check without a code change; no read-back after a successful edit; 3+ identical calls -> script | `project-conventions.md` Minimize shell calls | Telemetry (duplicate-call rate) |
-| E5 Communication | Final message = answer + status block: **Done (verified)**, **Remaining**, **Next + owner**, **Need from you now: yes/no**, **Not verified / risk**. No preamble, no narration of tool use. Evidence (run IDs, counts) is never cut for length. | DoD; Knowledge Linkback; UI "say what you could not verify" | Stop hook checks the block exists |
-| E6 Continuity | Stop only for B1 credential/consent only a human has, B2 spend beyond approval, B3 irreversible or destructive action, B4 external service down and not yours to start, B5 ambiguity whose wrong answer corrupts data or contradicts the user, B6 the user said they decide. Anything else: pick the documented default, say so, continue. Never end a turn on a tool call. | `agent-boundaries.md` Always #6 (amended to cite B1-B6) | Stop hook |
-| E7 Handoff | When B1-B6 fires: who acts; where (terminal, account, repo, URL); exact copyable command or click path; expected output; how to verify; what to send back; what the agent does next; deadline if any. Never ask for secret values in chat. | - | Stop hook field check |
+| E5 Communication | No preamble, no narration of tool use. Evidence (run IDs, counts) is never cut for length. **Status block only at boundaries** (A8): task complete, handoff, blocker, end of an unattended run. Fields: **Done (verified)**, **Remaining**, **Next + owner**, **Need from you now: yes/no**, **Not verified / risk**. Mid-task turns (progress, answers to questions) carry no block. | DoD; Knowledge Linkback; UI "say what you could not verify" | Observational hook records presence at boundaries |
+| E6 Continuity | Finish all authorized sequential work (A3). Stop only for B1 credential/consent only a human has, B2 spend beyond approval, B3 irreversible or destructive action, B4 external service down and not yours to start, B5 ambiguity whose wrong answer corrupts data or contradicts the user, B6 the user said they decide. Anything else: pick the documented default, say so, continue. Never end a turn on a tool call. | `agent-boundaries.md` Always #6 (amended to cite B1-B6) | Observational hook (A7) |
+| E7 Handoff | When B1-B6 fires: who acts; where (terminal, account, repo, URL); exact copyable command or click path; expected output; how to verify; what to send back; what the agent does next; deadline if any. Never ask for secret values in chat. **Exempt from every brevity rule** (A2). | - | Observational hook records missing fields |
+
+### 5.3 Consolidation map (A6)
+
+The module adds E1-E7 and removes or narrows overlapping text, so resident size
+grows by less than the module itself.
+
+| Existing text | Action |
+|---|---|
+| `agent-boundaries.md` Always #6 "stop and ask on a genuine ambiguity" | Replace "genuine ambiguity" with "a B1-B6 condition (efficiency-governance.md E6)" |
+| `git-and-focus-discipline.md` Part 9 per-file conflict "stop and ask" | Point to E6 B5 |
+| `project-conventions.md` "Minimize shell calls" | Move into E4; leave a one-line pointer |
+| `frontend-patterns.md` Completion Verification #2 "say what you could not verify" | Keep the UI-specific checklist; general rule moves to E5 "Not verified / risk" |
+| `change-discipline.md` Change Scope #1-#2 | Keep; E1 points to them instead of restating |
+| `reusable-architecture.md` "When NOT to Make Something Reusable" | Keep; E1 cites it for abstraction limits |
+
+Target: net resident change <= +350 words (module <= 600 words minus moved text).
 
 ### 5.2 Draft text (indicative, for review only)
 
@@ -225,6 +267,15 @@ Kiro Rails as `check-claude-fresh.sh`) covers every target.
 
 "Unverified" cells are deliberate: they are checked in benchmark task T0 before
 any adapter is written. No adapter claims a capability not yet demonstrated.
+Detail per agent, including stop semantics and permission boundaries:
+[native-adapter-compatibility-exp-054a-055.md](../references/native-adapter-compatibility-exp-054a-055.md).
+
+**Conditional loading is verified, not assumed (A4, D2).** Tiering the Codex
+`AGENTS.md` moves phase-specific rules (database, release, security review, UI
+rubric) out of the always-on file. That is only safe if they load when needed.
+Each moved file gets a fidelity probe: a task that needs it, plus a check that
+the agent read it (transcript shows the file or skill load) and followed one
+marker rule from it. An agent that fails a probe keeps the full export.
 
 ---
 
@@ -286,7 +337,7 @@ Each task: ticket, branch, RED test first, exporter freshness gate, changelog.
 1. T0 capability verification (Codex Stop-equivalent, OpenCode idle event) - recorded, no code.
 2. Steering file + frontmatter lint pass + word-budget test (<= 600 words).
 3. Amend `agent-boundaries.md` Always #6 to cite B1-B6 (one line).
-4. Continuity hook: Kiro `agentStop`; Claude `Stop` (bats tests with fake transcripts: missing block -> block once; complete block -> allow; `stop_hook_active` -> allow).
+4. Continuity hook, **observational only**: Kiro `agentStop`; Claude `Stop` (bats tests with fake transcripts: every case exits 0 and never blocks; record written with correct stop class; no record content beyond metadata). Enforcement is a later, separately approved change (section 4 entry criteria).
 5. `export-to-tools.sh`: tiered `--codex`; new `--opencode`; drift tests.
 6. `THIRD_PARTY_NOTICES.md` + installer manifest check.
 7. Telemetry handoff patches to Agent Usage and Rails Profiler (separate repos, separate tickets).
@@ -294,11 +345,16 @@ Each task: ticket, branch, RED test first, exporter freshness gate, changelog.
 
 ---
 
-## 10. Decisions needed from the operator
+## 10. Decisions
 
-| # | Decision | Recommendation | Why |
-|---|---|---|---|
-| D1 | Approve the module scope (E1-E7) and the "do not import" list (C1, C3, C5, C8, C9) | Approve | Keeps every gate; adds only what is missing |
-| D2 | Tier Codex `AGENTS.md` to always-on files only | Approve, behind the benchmark result | Biggest context saving; tests the Sol hypothesis |
-| D3 | Benchmark budget (session counts in the plan) | Approve pilot first | Pilot is small; main run sized after pilot |
-| D4 | Supply 5+ Sol Medium transcripts or approve automatic extraction from local Codex rollout files | Approve extraction | Turns the observation into evidence |
+D1-D4 are dispositioned in [ADR-003](../decisions/ADR-003-efficiency-governance-decisions.md):
+D1 approved in principle (amendments A1-A8), D2 conditional on fidelity probes,
+D3 replaced by a staged pilot with per-stage spend ceilings, D4 approved
+read-only and local.
+
+Open for the next review:
+
+| # | Decision | Recommendation |
+|---|---|---|
+| D5 | Stage 1 spend ceiling (benchmark plan section 9) | Approve the smoke-test ceiling only |
+| D6 | Approve the revised proposal for implementation Phase 1 (module text, consolidation, observational hook) | Approve after Stage 1 results |
