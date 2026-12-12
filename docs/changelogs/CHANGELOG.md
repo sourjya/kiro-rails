@@ -6,6 +6,10 @@ Rolling policy: archive to CHANGELOG.YYYY-MM-DD.md when exceeding 500 lines.
 
 ## Unreleased
 
+### Documentation
+
+- **KRL-56 / EXP-054A: efficiency governance proposal** — gap analysis of Kiro Rails against upstream Ponytail (MIT, pinned `4b36f09`): covered, missing and conflicting principles; proposed `efficiency-governance.md` module (lean change, dependency reuse, context and tool-call economy, reply contract, continuity stop list, human handoff); Kiro / Claude Code / Codex / OpenCode adapter mapping; telemetry via Agent Usage and Rails Profiler; attribution plan. Pre-registered benchmark plan. Proposal only, no behaviour change. See `docs/ideas/exp-054a-efficiency-governance-proposal.md` and `docs/testing/exp-054a-benchmark-plan.md`.
+
 ## 2026-07-18 - v0.20.1 - Internal Hardening + Frontmatter Lint
 
 Patch release: one new hook, shared library extraction, defense-in-depth fixes, self-audit reports, and research roadmap intake.
