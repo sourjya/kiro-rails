@@ -6,6 +6,10 @@ Rolling policy: archive to CHANGELOG.YYYY-MM-DD.md when exceeding 500 lines.
 
 ## Unreleased
 
+### Added
+
+- **KRL-81: governance probes** — `scripts/governance-probe.sh` sends 20 short read-only rule questions (`tests/probes/probes.txt`) to an agent CLI (Kiro, Claude Code, Codex, OpenCode adapters) inside a project with Kiro Rails installed, scores replies by regex, saves them for free re-scoring, and enforces a cumulative spend cap through a ledger. Method and first Kiro result (18/20 with rules, 14/20 without) in `docs/testing/governance-probe-methodology.md`. Tests: `tests/unit/test_governance_probe.sh` (33, fake CLIs, no model calls). Layer L1: `scripts/governance-hook-probe.sh` wraps every command hook in a project copy, runs one real session and reports which hooks fired (Kiro CLI result: 18 fired, 3 not fired as expected, 10 agent hooks untraced); tests `tests/unit/test_governance_hook_probe.sh` (15). Default spend cap raised to 120 runs.
+
 ## 2026-12-12 - v0.20.2 - Hooks Run in Kiro CLI V3, Gate-Safe Commit Script, Codex Core Rules
 
 ### Added
