@@ -112,6 +112,7 @@ $ManagedFiles = @(
     "scripts/import-path-autofix.sh"
     "scripts/lib/detect.sh"
     "scripts/lib/hook-input.sh"
+    "scripts/lib/pr-graph.sh"
     "scripts/lib/template.sh"
     "scripts/migrate-kiro-hooks.sh"
     "scripts/steering-frontmatter-lint.sh"
