@@ -182,14 +182,14 @@ hook:bug-scribe-capture-diff	L3	bug-fix	event:beforeCommit	enforcement	trigger/a
 hook:bug-scribe-on-fix	L3	bug-fix	event:fileEdit	enforcement	trigger/action file shape; event name fileEdit vs fileEdited (verify in KRL-61)
 hook:bug-scribe-pattern-detect	L3	bug-fix	event:fileEdit	enforcement	trigger/action file shape; event name fileEdit vs fileEdited (verify in KRL-61)
 hook:changelog-consolidation-reminder	L2	documentation	event:userPromptSubmit	enforcement	
-hook:changelog-maintenance	L2	documentation	event:beforeCommit	enforcement	Claude export runs changelog-draft.sh and writes malformed drafts (KRL-76)
+hook:changelog-maintenance	L2	documentation	event:beforeCommit	enforcement	drafts only (--dry-run) since BUG-002; wrote malformed drafts before
 hook:chokepoint-auto-promote	L3	bug-fix	event:fileEdited(chokepoint-log)	enforcement	
 hook:claude-export-freshness	L2	integration	event:fileEdited(.kiro)	enforcement	
 hook:comment-standards-check	L2	implementation	event:preToolUse(commit)	enforcement	
 hook:commit-checkpoint-on-stop	L0	kernel	event:agentStop	enforcement	
 hook:deprecated-pattern-detect	L2	implementation	event:fileEdited	enforcement	
 hook:empty-catch-detector	L2	implementation	event:fileEdited	enforcement	
-hook:fix-spiral-detector	L3	bug-fix	event:userPromptSubmit	enforcement	Claude export appends to chokepoint log automatically
+hook:fix-spiral-detector	L3	bug-fix	event:userPromptSubmit	enforcement	appends one chokepoint entry per branch (BUG-002 dedupe)
 hook:focus-guard	L0	kernel	event:userPromptSubmit	enforcement	
 hook:hardcoded-value-scan	L2	implementation	event:fileEdited	enforcement	
 hook:import-path-autofix	L2	implementation	event:fileEdited	enforcement	

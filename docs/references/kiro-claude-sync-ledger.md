@@ -94,14 +94,14 @@ on the Claude side.
 | `bug-scribe-on-fix.kiro.hook` | `af30a0d32bb1` | (none) | dropped | unsupported then.type=none |
 | `bug-scribe-pattern-detect.kiro.hook` | `7217f2000c92` | (none) | dropped | unsupported then.type=none |
 | `changelog-consolidation-reminder.kiro.hook` | `cb9b4ab334ff` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
-| `changelog-maintenance.kiro.hook` | `900e853082fa` | settings.json PreToolUse (Bash) | lossy | when=beforeCommit |
+| `changelog-maintenance.kiro.hook` | `6cf08700c6c1` | settings.json PreToolUse (Bash) | lossy | when=beforeCommit |
 | `chokepoint-auto-promote.kiro.hook` | `4be0164fe513` | settings.json PostToolUse (Edit/Write) | adapted | when=fileEdited |
 | `claude-export-freshness.kiro.hook` | `832c003cbd8a` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
 | `comment-standards-check.kiro.hook` | `984909cc441c` | settings.json PreToolUse (Bash) | adapted | when=preToolUse |
 | `commit-checkpoint-on-stop.kiro.hook` | `8cc48bcd8e7f` | settings.json Stop | verbatim | when=agentStop |
 | `deprecated-pattern-detect.kiro.hook` | `66da07f78af3` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
 | `empty-catch-detector.kiro.hook` | `b560f1ff2b3b` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
-| `fix-spiral-detector.kiro.hook` | `f3519a5b2314` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
+| `fix-spiral-detector.kiro.hook` | `3a4dec7961bc` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
 | `focus-guard.kiro.hook` | `b9ab9fe59fbc` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
 | `hardcoded-value-scan.kiro.hook` | `75867eeaee06` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
 | `import-path-autofix.kiro.hook` | `cbc287da4035` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
