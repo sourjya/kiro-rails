@@ -124,6 +124,7 @@ MANAGED_FILES=(
   scripts/lib/pr-graph.sh
   scripts/lib/template.sh
   scripts/migrate-kiro-hooks.sh
+  scripts/steering-drift-check.sh
   scripts/steering-frontmatter-lint.sh
   scripts/test-file-scaffold.sh
 )
