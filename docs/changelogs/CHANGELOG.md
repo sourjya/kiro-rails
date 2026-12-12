@@ -6,6 +6,11 @@ Rolling policy: archive to CHANGELOG.YYYY-MM-DD.md when exceeding 500 lines.
 
 ## Unreleased
 
+### Fixed
+
+- **KRL-58 / BUG-001: `scripts/git-commit-push.sh` no longer bypasses gates.** It used to run `git add -A`, `git commit --no-verify`, merge into `main` locally and `git push origin main --no-verify`. It now commits only staged changes on a feature branch, always runs git hooks, refuses on `main`/`master`/detached HEAD, and with `--push` pushes only the current branch; integration goes through a pull request. Steering Part 4 and README updated. Regression tests: `tests/unit/test_git_commit_push.sh` (10 tests).
+- **KRL-76: regenerated `.claude/` export**, which had drifted from `.kiro/` since the KRL-18 hook upgrades.
+
 ## 2026-07-18 - v0.20.1 - Internal Hardening + Frontmatter Lint
 
 Patch release: one new hook, shared library extraction, defense-in-depth fixes, self-audit reports, and research roadmap intake.

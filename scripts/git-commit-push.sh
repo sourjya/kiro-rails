@@ -1,42 +1,89 @@
-#!/bin/bash
-# git-commit-push.sh - commit all changes on feature branch, merge to main, push
+#!/usr/bin/env bash
+# git-commit-push.sh - commit already-staged changes on a feature branch, optionally
+# push that branch. Never touches main. Never skips git hooks.
 #
-# Usage: bash scripts/git-commit-push.sh "commit message"
-# Output: logs/git-commit-push.txt (overwritten each run)
+# Role: the standard commit helper that steering (git-and-focus-discipline.md,
+# Part 4) points agents at, so every commit is captured to a log file.
+#
+# Why it looks like this (BUG-001 / KRL-58): the previous version ran `git add -A`,
+# `git commit --no-verify`, merged the branch into main locally and ran
+# `git push origin main --no-verify`. That skipped every commit and push hook and
+# bypassed pull requests and CI for every project that installed Kiro Rails.
+# Integration into main now happens only through a pull request.
+#
+# Usage:
+#   git add <the files for this one logical change>
+#   bash scripts/git-commit-push.sh "feat: description"          # commit only
+#   bash scripts/git-commit-push.sh --push "feat: description"   # commit, then push this branch
+#
+# Behaviour:
+#   - Commits only what is already staged; it never stages files itself, so stray
+#     or unrelated files cannot ride along.
+#   - Refuses to run on main, master or a detached HEAD.
+#   - Git hooks (pre-commit, commit-msg, pre-push) always run.
+#   - --push pushes the current branch to origin (sets upstream). Open the PR yourself
+#     (for example `gh pr create`); this script never merges.
+#
+# Output: screen and logs/git-commit-push.txt (overwritten each run). Last line is
+# "RESULT: PASS" or "RESULT: FAIL". Exit code 0 on success, 1 on any failure.
+set -uo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="$REPO/logs/git-commit-push.txt"
-MSG="${1:-chore: update}"
+LOG_DIR="$REPO/logs"
+OUT="$LOG_DIR/git-commit-push.txt"
+# Branches this script must never commit to or push; integration goes through a PR.
+PROTECTED_BRANCHES_RE='^(main|master)$'
 
-mkdir -p "$REPO/logs"
+mkdir -p "$LOG_DIR"
+: > "$OUT"
 
-{
-echo "=== COMMIT (feature branch) ==="
-cd "$REPO"
-git add -A
-git commit --no-verify -m "$MSG"
-echo "commit exit: $?"
+# log MESSAGE - print to screen and append to the log file.
+log() { printf '%s\n' "$*" | tee -a "$OUT"; }
 
-echo ""
-echo "=== MERGE TO MAIN ==="
-BRANCH=$(git branch --show-current)
-echo "merging branch: $BRANCH"
+# fail MESSAGE - report the reason, end with RESULT: FAIL, exit 1.
+fail() { log "ERROR: $*"; log "RESULT: FAIL"; exit 1; }
 
-git checkout main
-git merge "$BRANCH" --no-ff -m "merge: $MSG"
-echo "merge exit: $?"
+# run CMD... - show the command, run it, capture its output in the log, return its exit code.
+run() {
+  log "\$ $*"
+  "$@" 2>&1 | tee -a "$OUT"
+  local rc=${PIPESTATUS[0]}
+  log "exit: $rc"
+  return "$rc"
+}
 
-echo ""
-echo "=== PUSH ==="
-git push origin main --no-verify
-echo "push exit: $?"
+# ──────────────────────────────────────────────
+# Arguments
+# ──────────────────────────────────────────────
+PUSH=0
+if [ "${1:-}" = "--push" ]; then PUSH=1; shift; fi
+MSG="${1:-}"
+[ -n "$MSG" ] || fail "commit message required. Usage: $0 [--push] \"type: description\""
 
-echo ""
-echo "=== SWITCH BACK ==="
-git checkout "$BRANCH"
-echo "back on: $(git branch --show-current)"
+cd "$REPO" || fail "cannot cd to $REPO"
 
-echo ""
-echo "=== FINAL LOG ==="
-git log --oneline -5
-} > "$OUT" 2>&1
+# ──────────────────────────────────────────────
+# Preconditions
+# ──────────────────────────────────────────────
+BRANCH="$(git branch --show-current)"
+[ -n "$BRANCH" ] || fail "detached HEAD; check out a feature branch first"
+if printf '%s' "$BRANCH" | grep -qE "$PROTECTED_BRANCHES_RE"; then
+  fail "on protected branch '$BRANCH'; create a feature branch (git checkout -b feat/...) and commit there"
+fi
+if git diff --cached --quiet; then
+  fail "nothing staged; stage the files for this change with 'git add <paths>' first"
+fi
+
+log "=== COMMIT on $BRANCH ==="
+run git diff --cached --stat
+run git commit -m "$MSG" || fail "git commit failed (a hook may have rejected it; see output above)"
+
+if [ "$PUSH" -eq 1 ]; then
+  log "=== PUSH $BRANCH ==="
+  run git push -u origin "$BRANCH" || fail "git push failed (a pre-push hook may have rejected it; see output above)"
+  log "Next: open a pull request for $BRANCH (for example: gh pr create). Do not merge locally."
+fi
+
+log "=== LAST COMMITS ==="
+run git log --oneline -3
+log "RESULT: PASS"
