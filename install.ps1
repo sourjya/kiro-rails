@@ -63,6 +63,8 @@ $ManagedFiles = @(
     ".kiro/prompts/review-hardcoded-values.md"
     ".kiro/templates/tasks-template-tdd.md"
     "scripts/git-commit-push.sh"
+    "scripts/git-hooks/pre-push"
+    "scripts/push-cadence-guard.sh"
     "scripts/export-to-tools.sh"
     "scripts/branch-check.sh"
     "scripts/session-guard.sh"

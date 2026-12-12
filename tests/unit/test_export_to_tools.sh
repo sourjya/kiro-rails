@@ -81,8 +81,14 @@ check "BUG-003: manual and fileMatch files are indexed, not inlined" "$r" "ux@$(
 if [ "$(cat "$D/rc.txt")" = "0" ] && grep -q 'WARNING' "$D/out.txt" && grep -q 'git-and-focus-discipline\|cut off' "$D/out.txt"; then r=0; else r=1; fi
 check "BUG-003: exporter warns and names what Codex will cut off" "$r" "rc=$(cat "$D/rc.txt") out=$(tr '\n' '|' < "$D/out.txt")"
 
-if grep -q 'change-discipline.md (partly)' "$D/out.txt"; then r=0; else r=1; fi
-check "BUG-003: a file that starts inside but ends beyond the limit is reported as partly cut" "$r" "out=$(tr '\n' '|' < "$D/out.txt")"
+# Set the limit just inside change-discipline.md, wherever it lands today, so this tests
+# partial-cut reporting without depending on how large the steering files are (the
+# default 32 KB limit stopped falling inside it when steering grew, KRL-77).
+CD_OFF="$(offset_of "$D" "# Change Discipline")"
+P="$WORK/partly"
+if [ "$CD_OFF" -gt 0 ]; then export_codex "$P" CODEX_PROJECT_DOC_MAX_BYTES="$((CD_OFF + 200))"; fi
+if [ "$CD_OFF" -gt 0 ] && grep -q 'change-discipline.md (partly)' "$P/out.txt"; then r=0; else r=1; fi
+check "BUG-003: a file that starts inside but ends beyond the limit is reported as partly cut" "$r" "cd@$CD_OFF out=$(tr '\n' '|' < "$P/out.txt" 2>/dev/null)"
 
 INDEX_LINES="$(grep -cE '^- `\.kiro/steering/' "$D/AGENTS.md")"
 if [ "$INDEX_LINES" -ge 20 ] && ! grep -E '^- `\.kiro/steering/' "$D/AGENTS.md" | grep -q '()'; then r=0; else r=1; fi

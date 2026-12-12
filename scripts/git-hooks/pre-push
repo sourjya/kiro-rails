@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# pre-push - git hook template installed by Kiro Rails (KRL-77).
+#
+# Why: git runs this for every push, from any agent or person, so push-cadence
+# rules hold without relying on an agent remembering them. It hands git's
+# pre-push input to scripts/push-cadence-guard.sh (docs-only pushes ride along).
+#
+# Install (once per clone):  ln -s ../../scripts/git-hooks/pre-push .git/hooks/pre-push
+# If the repo already has a pre-push hook, call this script from it instead.
+# Exit: the guard's exit code; non-zero makes git abort the push.
+set -uo pipefail
+ROOT="$(git rev-parse --show-toplevel)" || exit 2
+exec bash "$ROOT/scripts/push-cadence-guard.sh" "$@"
