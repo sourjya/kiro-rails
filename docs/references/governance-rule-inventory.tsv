@@ -86,7 +86,7 @@ steering:git-and-focus-discipline#commit-message-format	L2	integration	phase:int
 steering:git-and-focus-discipline#standard-git-scripts	L2	integration	phase:integration|action:commit,push,merge,branch	yes	updated by KRL-58
 steering:git-and-focus-discipline#1-start-from-main	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
 steering:git-and-focus-discipline#2-work-and-commit-incrementally-at-every-meaningful-checkpoint	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
-steering:git-and-focus-discipline#3-integrate-through-a-pull-request-when-done	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
+steering:git-and-focus-discipline#3-integrate-through-the-batch-pull-request	L2	integration	phase:integration|action:commit,push,merge,branch	yes	KRL-88: one PR per batch via the project PR tool
 steering:git-and-focus-discipline#4-start-the-next-piece-of-work-from-main	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
 steering:git-and-focus-discipline#part-5-focus-the-request-queue-protocol	L0	kernel	always	yes	kernel keeps the one-line rule; procedure to L2
 steering:git-and-focus-discipline#part-6-definition-of-done	L2	verification	phase:verification|action:claim_verified|action:claim_done	yes	per-task merge step conflicts with EXP-055 K2
@@ -143,6 +143,7 @@ steering:user-project-overrides#dev-server-ports	L1	project-config	always	config
 steering:user-project-overrides#database-engine	L1	project-config	always	config	
 steering:user-project-overrides#migration-tool	L1	project-config	always	config	
 steering:user-project-overrides#project-specific-rules	L0	kernel	always	yes	project rules the operator adds; always loaded
+steering:user-project-overrides#pr-batching	L1	project-config	always	config	KRL-88: project PR tools and daily limit
 steering:user-project-overrides#domain-constants	L1	project-config	always	config	
 steering:user-project-overrides#code-style-overrides	L1	project-config	always	config	
 steering:user-project-overrides#design-tokens-ux-rubric-thresholds	L4	ref-ux-rubric	path:**/*.tsx,**/*.jsx|action:edit_ui	config	only needed with UX rubric

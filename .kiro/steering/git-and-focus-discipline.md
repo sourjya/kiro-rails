@@ -53,7 +53,9 @@ most common and most damaging failure mode.
    **not** create a parallel branch that will fork into a duplicate file.
 3. **Never start new work with a branch still open.** Reach Definition of Done, or
    explicitly park the current branch, *before* creating another. Unmerged branch +
-   new work = guaranteed divergence.
+   new work = guaranteed divergence. A finished, pushed branch that waits for its
+   batch pull request (Part 4, section 3) counts as parked, as long as the next branch
+   starts from `main` and touches different files.
 4. **Merge-and-delete is a single motion.** The moment work merges to main, delete
    the branch:
    ```bash
@@ -213,11 +215,40 @@ git add <files for this change> && bash scripts/git-commit-push.sh "feat: descri
 ```
 Stage named paths, not `git add -A`, so unrelated or private files cannot ride along.
 
-## 3. Integrate through a pull request when done
+## 3. Integrate through the batch pull request
 ```bash
-bash scripts/git-commit-push.sh --push "feat: description"
-gh pr create   # review + CI decide the merge; never merge or push main locally
+bash scripts/git-commit-push.sh "feat: description"   # commit on the branch; hooks run
+# Then, when the batch is ready, open ONE PR for it with the project's PR tool:
+#   the command named under "PR batching" in user-project-overrides.md, if any;
+#   otherwise: gh pr create --body-file pr.md
 ```
+Review + CI decide the merge; never merge or push `main` locally.
+
+**Finish work on its branch. Do not open a pull request for each task.** "Done" for an agent
+is: committed, local gate passed, and recorded where the project keeps its queue (the queue
+command in `user-project-overrides.md`, if named). If the project names a PR-open command,
+it is the only way to open a PR; never use plain `gh pr create` there.
+
+**Why.** Every PR costs one full CI run, the merge costs another run on `main`, and every extra
+push to an open PR costs another. A full gate often takes 10 minutes or more, and hosted CI
+minutes are usually shared and capped. A PR beyond a repository's open-PR cap may fail its
+hygiene check until an older PR merges, and the re-run costs a full run again.
+
+1. **Default: the project's daily PR limit** (from `user-project-overrides.md`; one PR a day
+   when none is set). Bundle related fixes into it. Going past the limit needs the owner's own
+   words, quoted in the PR body and on the ticket (and passed to the PR tool's urgent option,
+   if it has one). An agent never decides that something is urgent.
+2. **Before you propose or open a PR, say what else is waiting** and whether it can go in the
+   same PR. Never offer "open the PR now" as a default next step.
+3. **Push a branch when a unit is done and the local gate has passed, not to see what CI says.**
+   In a repository whose CI runs only on pull requests (check `.github/workflows`), a branch
+   push costs no CI.
+4. **Check the open-PR cap first.** At the cap, do not open another; merge or close an older one.
+5. A project's own `ci-batching` steering file adds to these rules and wins where it is stricter.
+   It must name tools that exist today; a stale "not yet merged" note is a defect.
+6. **Exceptions:** an urgent security fix, or a prerequisite another ticket or repo is blocked on
+   (EXP-055B), may go in its own PR the same day. Name the blocker; every check still runs.
+
 **Docs-only pushes ride along.** A push whose changes are all docs, to a branch that already
 exists on the remote, waits for the next code push or batch, because it would re-run the PR's
 CI for docs alone. Exception: a named ticket or repo is blocked on it; add the commit trailer
@@ -278,7 +309,8 @@ true, **in order**:
 2. Tests are written and **passing** (TDD - see `testing-standards.md`).
 3. The changelog and any affected docs are updated.
 4. The work is **committed** on its own branch.
-5. The branch is **merged to main**.
+5. The branch is **merged to main** through its batch pull request (Part 4, section 3). The PR
+   opens when the batch is ready, not when this one task ends.
 6. The merged branch is **deleted**.
 7. The backlog is checked - drain the next `docs/backlog/INBOX.md` item or report what
    remains.
