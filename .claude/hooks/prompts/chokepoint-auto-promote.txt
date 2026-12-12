@@ -1,0 +1,13 @@
+The chokepoint log was just updated. Perform pattern analysis:
+
+1. Read docs/engineering/chokepoint-log.md
+2. Count entries per **Pattern:** category
+3. For any category with 2 entries: note the trend ("2x TYPE_MISMATCH — worth watching")
+4. For any category with 3+ entries: this MUST be promoted to a steering rule per chokepoint-logging.md.
+   - Identify which steering file the rule belongs in
+   - Draft the concrete rule text (one sentence, actionable)
+   - Suggest where to insert it
+   - Do NOT auto-insert — present the draft for review
+5. If no category has 2+ entries, respond with just 'OK'
+
+Also check docs/bugs/ledger.json if it exists — it may have additional categorized entries from Bug Scribe.

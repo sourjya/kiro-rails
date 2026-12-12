@@ -27,7 +27,7 @@ on the Claude side.
 | `documentation-standards.md` | `d7868a4cad3c` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `error-handling-performance.md` | `4bdf2aebc633` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `frontend-patterns.md` | `a0be1c9f4a81` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `git-and-focus-discipline.md` | `097e22f184ff` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
+| `git-and-focus-discipline.md` | `4bba478cae98` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `import-path-rules.md` | `c8eb8d808924` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `naming-conventions.md` | `a54b32a701fd` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `project-conventions.md` | `b7c0bbd5582d` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
@@ -87,16 +87,24 @@ on the Claude side.
 
 | Source (.kiro/hooks) | Hash | Claude target | Fidelity | Notes |
 |---|---|---|---|---|
-| `adr-trigger-infra-changes.kiro.hook` | `941662c06658` | settings.json PostToolUse (Edit/Write) | adapted | when=fileEdited |
-| `branch-hygiene-check.kiro.hook` | `7611544b5e96` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
+| `adr-trigger-infra-changes.kiro.hook` | `29281e0a778f` | settings.json PostToolUse (Edit/Write) | adapted | when=fileEdited |
+| `branch-hygiene-check.kiro.hook` | `0880ef0d0a9f` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
 | `bug-doc-completion-check.kiro.hook` | `456f80af6b92` | settings.json PostToolUse (Edit/Write) | adapted | when=fileEdited |
-| `changelog-consolidation-reminder.kiro.hook` | `40025eefc1af` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
-| `changelog-maintenance.kiro.hook` | `70f7e857d76e` | settings.json PreToolUse (Bash) | lossy | when=beforeCommit |
+| `bug-scribe-capture-diff.kiro.hook` | `8043dc57e021` | (none) | dropped | unsupported then.type=none |
+| `bug-scribe-on-fix.kiro.hook` | `af30a0d32bb1` | (none) | dropped | unsupported then.type=none |
+| `bug-scribe-pattern-detect.kiro.hook` | `7217f2000c92` | (none) | dropped | unsupported then.type=none |
+| `changelog-consolidation-reminder.kiro.hook` | `cb9b4ab334ff` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
+| `changelog-maintenance.kiro.hook` | `900e853082fa` | settings.json PreToolUse (Bash) | lossy | when=beforeCommit |
+| `chokepoint-auto-promote.kiro.hook` | `4be0164fe513` | settings.json PostToolUse (Edit/Write) | adapted | when=fileEdited |
 | `claude-export-freshness.kiro.hook` | `832c003cbd8a` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
 | `comment-standards-check.kiro.hook` | `984909cc441c` | settings.json PreToolUse (Bash) | adapted | when=preToolUse |
 | `commit-checkpoint-on-stop.kiro.hook` | `8cc48bcd8e7f` | settings.json Stop | verbatim | when=agentStop |
-| `fix-spiral-detector.kiro.hook` | `9dfc375fa01b` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
+| `deprecated-pattern-detect.kiro.hook` | `66da07f78af3` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
+| `empty-catch-detector.kiro.hook` | `b560f1ff2b3b` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
+| `fix-spiral-detector.kiro.hook` | `f3519a5b2314` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
 | `focus-guard.kiro.hook` | `b9ab9fe59fbc` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
+| `hardcoded-value-scan.kiro.hook` | `75867eeaee06` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
+| `import-path-autofix.kiro.hook` | `cbc287da4035` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
 | `lint-python-files.kiro.hook` | `5a9c6c64894e` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
 | `package-manifest-verify.kiro.hook` | `67b02b69c3fa` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
 | `review-suggest.kiro.hook` | `66aed7f8c6b6` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
@@ -105,9 +113,11 @@ on the Claude side.
 | `security-tier3-sprint.kiro.hook` | `6746a6c15b2c` | (none) | dropped | disabled in .kiro |
 | `session-guard-check.kiro.hook` | `7cc604e32244` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
 | `spec-validation-gate.kiro.hook` | `316e954fcd8e` | settings.json PostToolUse (Edit/Write) | adapted | when=fileEdited |
+| `steering-frontmatter-lint.kiro.hook` | `7eeedea3ccf2` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
+| `test-file-scaffold.kiro.hook` | `c5e862e67e50` | settings.json PostToolUse (Edit/Write) | verbatim | when=fileEdited |
 | `type-check-on-stop.kiro.hook` | `3d93459b6dbf` | settings.json Stop | verbatim | when=agentStop |
 | `ux-preflight-gate.kiro.hook` | `8869c0715697` | settings.json PreToolUse (Edit/Write) | lossy | when=preTaskExecution |
-| `variant-search-on-fix-branch.kiro.hook` | `fc8539bf3a1b` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
+| `variant-search-on-fix-branch.kiro.hook` | `d728847e0d77` | settings.json UserPromptSubmit | verbatim | when=userPromptSubmit |
 
 ## Generated (no single .kiro source)
 

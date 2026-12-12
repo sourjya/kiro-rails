@@ -1261,7 +1261,7 @@ to `logs/`. This ensures output is always captured.
 
 | Script | Purpose | Log file |
 |---|---|---|
-| `./scripts/git-commit-push.sh "message"` | Commit, merge to main, push | `logs/git-commit-push.txt` |
+| `./scripts/git-commit-push.sh [--push] "message"` | Commit staged changes on a feature branch (hooks always run); `--push` pushes that branch. Never merges or pushes `main` | `logs/git-commit-push.txt` |
 
 ## 1. Start from main
 ```bash
@@ -1270,12 +1270,14 @@ git checkout main && git checkout -b feat/my-work
 
 ## 2. Work and commit incrementally (at every meaningful checkpoint)
 ```bash
-git add -A && git commit -m "feat: description of what changed"
+git add <files for this change> && bash scripts/git-commit-push.sh "feat: description of what changed"
 ```
+Stage named paths, not `git add -A`, so unrelated or private files cannot ride along.
 
-## 3. Merge to main when done
+## 3. Integrate through a pull request when done
 ```bash
-bash scripts/git-commit-push.sh "feat: description"
+bash scripts/git-commit-push.sh --push "feat: description"
+gh pr create   # review + CI decide the merge; never merge or push main locally
 ```
 
 ## 4. Start the next piece of work from main
