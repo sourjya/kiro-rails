@@ -1,0 +1,6 @@
+{
+  "enabled": true,
+  "name": "Demo Hook",
+  "when": { "type": "agentStop" },
+  "then": { "type": "askAgent", "prompt": "check" }
+}

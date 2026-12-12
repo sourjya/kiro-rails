@@ -6,12 +6,9 @@ Rolling policy: archive to CHANGELOG.YYYY-MM-DD.md when exceeding 500 lines.
 
 ## Unreleased
 
-## 2026-12-12 — Draft (1 commits since last update)
+### Added
 
-### Documentation
-
-- governance path forward reconciling progressive loading with EXP-054A/055
-
+- **KRL-60: governance rule inventory** — `scripts/governance-inventory.sh` lists every governance unit (steering `##` sections and body-bearing `#` sections, hooks in both `when`/`then` and `trigger`/`action` shapes, review prompts, skills) as TSV; `--check` reports unmapped, stale and bad-layer rows. Classification of all 231 units by layer (L0-L4), module and trigger in `docs/references/governance-rule-inventory.tsv`, findings (duplicates, misplaced rules, conflicts, gaps, hooks to verify) in `docs/references/governance-rule-inventory.md`. Tests: `tests/unit/test_governance_inventory.sh` (18).
 
 ### Fixed
 
@@ -23,6 +20,7 @@ Rolling policy: archive to CHANGELOG.YYYY-MM-DD.md when exceeding 500 lines.
 - **KRL-56 / EXP-054A: efficiency governance proposal** — gap analysis of Kiro Rails against upstream Ponytail (MIT, pinned `4b36f09`): covered, missing and conflicting principles; proposed `efficiency-governance.md` module (lean change, dependency reuse, context and tool-call economy, reply contract, continuity stop list, human handoff); Kiro / Claude Code / Codex / OpenCode adapter mapping; telemetry via Agent Usage and Rails Profiler; attribution plan. Pre-registered benchmark plan. Proposal only, no behaviour change. See `docs/ideas/exp-054a-efficiency-governance-proposal.md` and `docs/testing/exp-054a-benchmark-plan.md`.
 - **KRL-56 revision 2** — decision record `docs/decisions/ADR-003-efficiency-governance-decisions.md` (D1-D4 dispositions, amendments A1-A8); proposal revised (binding precedence, status block only at boundaries, observational stop hook first, cache-aware context budget, consolidation map); benchmark restaged into Stages 0-3 with spend checkpoints and governance-fidelity probes.
 - **KRL-57 / EXP-055: delivery and verification governance proposal** — motto "Commit frequently. Integrate intelligently. Verify proportionately. Deploy deliberately."; delivery patterns (task branches, feature streams, integration branches, trunk-based, optional release branches); V0-V4 risk-based verification matrix with escalation triggers; verification evidence reuse policy; CI and deployment cadence; integration contracts; motto rollout plan; phased implementation plan. Native adapter assessment in `docs/references/native-adapter-compatibility-exp-054a-055.md`. Planning only.
+- **KRL-59: documentation impact plan** — README, changelog, feature sheet and release plan for the governance program (path-forward section 6); ADR-003 linked in the roadmap; README hook count corrected (31) and inventory script listed.
 - **KRL-59: governance path forward** — `docs/roadmap/governance-path-forward-2026-12.md`: progressive governance loading (kernel + routing manifest + conditional modules) is the architecture; EXP-054A and EXP-055 become module content; measured instruction-payload baseline; unified P0-P6 plan; decisions G1-G5 (approved 2026-12-12).
 
 ## 2026-07-18 - v0.20.1 - Internal Hardening + Frontmatter Lint

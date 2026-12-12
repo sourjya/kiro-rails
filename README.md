@@ -6,7 +6,7 @@
 
 An opinionated project template for [Kiro](https://kiro.dev)-driven development. Steering files, automated hooks, documentation taxonomy, and workflow scripts that give your agentic IDE or CLI assistant persistent engineering discipline - TDD, spec-driven planning, security reviews, and structured documentation - from the first commit.
 
-**What's included:** [22 steering files](.kiro/steering/) · [30 automated hooks](.kiro/hooks/) · [17 review prompts](.kiro/prompts/) · [4 agents](.kiro/agents/) · [7 skills](.kiro/skills/) · [1 TDD task template](.kiro/templates/) · 3 doc templates · 14 docs directories · [multi-tool export](scripts/export-to-tools.sh) · [native Claude Code layer](#bonus-native-claude-code-support)
+**What's included:** [22 steering files](.kiro/steering/) · [31 automated hooks](.kiro/hooks/) · [17 review prompts](.kiro/prompts/) · [4 agents](.kiro/agents/) · [7 skills](.kiro/skills/) · [1 TDD task template](.kiro/templates/) · 3 doc templates · 14 docs directories · [multi-tool export](scripts/export-to-tools.sh) · [native Claude Code layer](#bonus-native-claude-code-support)
 
 ## Why Use This Template
 
@@ -242,6 +242,7 @@ docs/
 
 scripts/
 ├── git-commit-push.sh  # Commit staged changes on a feature branch, optional --push (hooks always run, never touches main)
+├── governance-inventory.sh # List every governance unit (steering section, hook, prompt, skill); --check verifies the classification TSV
 ├── branch-check.sh     # Detect branch collisions before they become duplicate-divergent files
 ├── session-guard.sh    # Detect concurrent-session interference on a shared working tree
 ├── export-to-tools.sh  # Generate flat config for Cursor / Copilot / Codex (delegates --claude)

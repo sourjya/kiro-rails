@@ -1,0 +1,5 @@
+{
+  "name": "legacy-hook",
+  "trigger": { "type": "fileEdit", "filePattern": "**/*.py" },
+  "action": { "type": "runCommand", "command": "true" }
+}

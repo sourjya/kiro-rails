@@ -89,7 +89,56 @@ regression. A shorter projection is never accepted only because it is shorter.
 
 These earlier documents get a pointer to this plan when it is approved, not before.
 
-## 6. Decisions needed
+## 6. Documentation impact (README, changelog, other docs)
+
+The program changes most of what the README describes. Measured on 2026-12-12
+(README is 6,479 words):
+
+| README section | Words | Change | When |
+|---|---|---|---|
+| Intro / "What's included" counts | ~60 | Counts change (steering split, hooks; already wrong: says 30 hooks, there are 31) | Fact fixes with each change; final at P5 |
+| Why Use This Template | 631 | Add the motto and progressive loading as reasons | P5 |
+| Quick Start | 325 | Installer flag for progressive mode, rollback | P5 |
+| Project Structure | 1,160 | New `.kiro/governance/`, new scripts, `tests/unit/` | Script lines land with each script; tree rewrite at P5 |
+| Steering Files | 609 | 22-file table becomes kernel + routing index + modules | P5 (rewrite) |
+| Automated Hooks | 753 | Hook fixes (KRL-76), observational hooks (KRL-68) | With those tickets; summary at P5 |
+| Development Workflow + Focus, Branch & Session | 685 | Motto, delivery patterns, V0-V4, push cadence (KRL-77) | P5 (rewrite) |
+| Multi-Tool Export + BONUS Claude | 563 | Per-harness compact entry points, OpenCode, fallback | P3 facts, P5 rewrite |
+| Acknowledgments | 351 | Ponytail attribution + `THIRD_PARTY_NOTICES.md` | P2c (KRL-66) |
+
+About 4,300 of 6,479 words (two thirds) change over the program; four sections
+are rewritten.
+
+Other documents:
+
+| Document | Change | When |
+|---|---|---|
+| `docs/references/feature-sheet.md` | "22 always-on context documents" is wrong today (16 resident in Kiro, all 22 in Claude/Codex exports); rewrite for progressive loading | Correct the figure with KRL-62 measurements; rewrite at P5 |
+| `docs/roadmap/roadmap.md` | Stale (says v0.16.0; template placeholder rows); add governance milestones | Milestone row now; refresh at release |
+| `docs/runbooks/release-process.md`, `versioning.md` | Release via PR, not direct push to `main` | EXP-055 release work |
+| Generated `.claude/`, `AGENTS.md`, `.cursorrules` | Regenerated, never hand-edited | Every steering change |
+
+Rules applied:
+
+1. **Facts land with the change that makes them true.** A new script gets its
+   README line in the same commit; a count that changes is corrected then. The
+   README is never knowingly wrong.
+2. **Narrative rewrites land once, at P5,** with the opt-in switch, so readers
+   never see a half-old, half-new description of how governance loads.
+3. **Changelog: one entry per merged ticket** under `## Unreleased`, grouped by
+   feature (Fixed / Added / Documentation); consolidated into a version section at
+   each release.
+4. **Docs-only changes ride along** with the next code change (KRL-77), so doc
+   fixes do not cause extra pushes or CI runs.
+
+Releases:
+
+| Version | Contents | Why |
+|---|---|---|
+| v0.20.2 (patch) | KRL-58 commit-script fix, KRL-76 export regeneration, KRL-60 inventory tool | KRL-58 is a gate-bypass fix every installed project should get; versioning rules make that a patch release. Needs the release flow to go through a PR, not a direct push to `main`. |
+| v0.21.0 (minor) | Progressive governance loading opt-in (P5), motto, delivery and verification modules, README rewrite | New capability and changed defaults |
+
+## 7. Decisions needed
 
 | # | Decision | Recommendation | Why |
 |---|---|---|---|
