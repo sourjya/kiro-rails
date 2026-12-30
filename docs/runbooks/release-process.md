@@ -8,7 +8,7 @@ the repo-specific publish + verification steps.
 1. **Work on a branch**, never on `main` (per `git-and-focus-discipline.md`).
 2. **Bump the version** in both installers - `install.sh` (`CURRENT_VERSION`) and `install.ps1` (`$CurrentVersion`). They must match. (The bump is what makes existing installs pick up changes on re-run.)
 3. **Update the changelog** - add a dated `vX.Y.Z` section to `docs/changelogs/CHANGELOG.md`.
-4. **Regenerate the Claude layer** - `bash scripts/export-to-claude.sh && git add .claude .mcp.json`, then confirm `bash scripts/check-claude-fresh.sh` prints `OK`.
+4. **Regenerate the Claude layer** - `bash scripts/export-to-claude.sh && git add .claude .mcp.json`, then confirm `bash scripts/check-claude-fresh.sh` prints `OK`. Then run `bash scripts/docs-catalog-check.sh` and confirm it prints `OK: docs match the repo` (the README counts, catalog and project tree match the real `.kiro/` files).
 5. **Pre-push smoke test** - validate the *un-pushed* working tree before it goes out:
 
    ```bash
