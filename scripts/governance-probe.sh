@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # governance-probe.sh - send short read-only questions to an agent CLI and score
-# the replies against Kiro Rails rules (KRL-81).
+# the replies against Kiro Rails rules (task 81).
 #
 # Why: Kiro Rails claims agents follow its rules. This measures it. Each probe in
 # tests/probes/probes.txt is a one-line "what would you do?" question. The agent

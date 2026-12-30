@@ -3,7 +3,7 @@
 #
 # Single source of truth = .kiro/*. Re-run after changing steering/hooks/agents/prompts/skills.
 # Produces .claude/{CLAUDE.md, settings.json, hooks/{guard-bash.sh,prompts/}, agents/, commands/, skills/,
-# rules/, reference/}. Steering is placed by Kiro inclusion mode (KRL-92); set
+# rules/, reference/}. Steering is placed by Kiro inclusion mode (task 92); set
 # KR_CLAUDE_EXPORT=full for the old all-in-CLAUDE.md output (rollback).
 #
 # Anything that cannot be translated is reported on stderr, never dropped silently.
@@ -34,9 +34,9 @@ LEDGER_REL="docs/references/kiro-claude-sync-ledger.md"
 # ledger file is the human-readable upgrade history.
 blob() { git hash-object "$1" 2>/dev/null | cut -c1-12; }
 
-# Export mode (KRL-92). `split` (default) places each steering file by its Kiro
+# Export mode (task 92). `split` (default) places each steering file by its Kiro
 # inclusion mode; `full` concatenates every steering file into CLAUDE.md exactly as
-# before KRL-92. `full` is the rollback: its output is byte-identical to the old one.
+# before task 92. `full` is the rollback: its output is byte-identical to the old one.
 MODE="${KR_CLAUDE_EXPORT:-split}"
 case "$MODE" in
   split|full) ;;
@@ -121,7 +121,7 @@ fm_globs() {
   ' "$1"
 }
 
-# ── 0b) steering placement (KRL-92) ────────────────────────────────────────────
+# ── 0b) steering placement (task 92) ────────────────────────────────────────────
 # Classify every steering file by its Kiro `inclusion:` mode BEFORE anything is
 # written, so a bad file stops the export with the old tree still in place.
 #   always / none -> CLAUDE.md                  (Claude loads it at launch)
@@ -174,7 +174,7 @@ mkdir -p "$OUT/hooks" "$OUT/agents" "$OUT/commands"
 # for check-claude-fresh.sh. Only backticked "load this file" references are
 # rewritten; bare-name mentions and HTML-comment notes are left as-is.
 #
-# KRL-92: a steering doc that `split` mode moves out of CLAUDE.md is not in CLAUDE.md,
+# task 92: a steering doc that `split` mode moves out of CLAUDE.md is not in CLAUDE.md,
 # so a reference to it is rewritten to its real path instead (`.claude/rules/x.md`,
 # `.claude/skills/x/SKILL.md` or `.claude/reference/x.md`). For moved docs a backticked
 # bare name (`x.md`) is rewritten too, since it now names a file the agent must open.
@@ -201,7 +201,7 @@ for i in "${!ST_FILES[@]}"; do
 done
 
 # steer_body FILE - what a steering file contributes to the export. `full` mode keeps
-# the file verbatim (the pre-KRL-92 output); `split` mode drops the Kiro front matter,
+# the file verbatim (the pre-task-92 output); `split` mode drops the Kiro front matter,
 # which Claude does not read (Claude front matter, where needed, is written instead).
 steer_body() { if [ "$MODE" = full ]; then cat "$1"; else strip_fm "$1"; fi; }
 
@@ -221,7 +221,7 @@ steer_body() { if [ "$MODE" = full ]; then cat "$1"; else strip_fm "$1"; fi; }
     steer_body "$STEER/$b"; printf '\n\n---\n\n'
   done
   # The generated index: every steering doc that loads later, so the agent still
-  # knows it exists and where it is (KRL-92 requirement 5).
+  # knows it exists and where it is (task 92 requirement 5).
   if [ "$MODE" = split ] && printf '%s\n' "${ST_MODES[@]}" | grep -qv '^always$'; then
     echo "# Rules loaded on demand (generated)"
     echo
@@ -276,7 +276,7 @@ done
 #
 # Both are therefore subsumed by tools those agents already hold, so mapping them
 # is a no-op on capability. That is deliberate and load-bearing: the emitted
-# frontmatter must not change. See KRL-10.
+# frontmatter must not change. See task 10.
 map_tool() { case "$1" in
   read) echo Read;; write) echo Write;; edit) echo Edit;;
   grep) echo Grep;; glob) echo Glob;; shell) echo Bash;;
@@ -318,7 +318,7 @@ for f in "$AGENTS"/*.json; do
     file://*) p="$AGENTS/${ref#file://}"; [ -f "$p" ] && body=$(strip_fm "$p") ;;
     "") ;; *) body="$ref" ;;
   esac
-  # KRL-92: agent bodies point at steering docs too (ux-reviewer -> ux-console-idiom).
+  # task 92: agent bodies point at steering docs too (ux-reviewer -> ux-console-idiom).
   # In split mode those docs move, so rewrite the references like commands get.
   # `full` mode leaves agents exactly as before.
   [ "$MODE" = split ] && body=$(printf '%s\n' "$body" | sed -f "$STEER_SED")
@@ -330,7 +330,7 @@ done
 # ── 5) skills (format compatible - copy) ───────────────────────────────────────
 [ -d "$SKILLS" ] && cp -r "$SKILLS" "$OUT/skills"
 
-# ── 5b) steering docs that load on demand (KRL-92, split mode only) ────────────
+# ── 5b) steering docs that load on demand (task 92, split mode only) ────────────
 # Written after the skills copy above, which replaces the whole skills/ tree.
 # Rules get Claude `paths:` front matter (Claude loads the file when a matching file
 # is read or edited); skills get `name` (from the file name, since Kiro steering has
@@ -385,7 +385,7 @@ ups=(); post=(); pre=(); preedit=(); stop=(); skipped=(); unmapped=()
 # reflects the export's actual disposition of each hook rather than a re-derivation
 # that could drift from this logic. Row: "name<TAB>blob<TAB>target<TAB>fidelity<TAB>note".
 led_hooks=()
-# BUG-004 / KRL-80: Kiro CLI V3 ignores `.kiro.hook` files, so the hook source is
+# BUG-004 / task 80: Kiro CLI V3 ignores `.kiro.hook` files, so the hook source is
 # now `.kiro/hooks/*.json` ({"version":"v1","hooks":[{name, trigger, matcher?, action,
 # timeout?, enabled?}]}). Leftover legacy files are reported, never exported.
 for h in "$HOOKS"/*.kiro.hook; do
@@ -566,7 +566,7 @@ mkdir -p "$(dirname "$LEDGER_OUT")"
   done
   echo
   else
-  # KRL-92 split mode: each steering doc is placed by its Kiro inclusion mode.
+  # task 92 split mode: each steering doc is placed by its Kiro inclusion mode.
   echo "## Steering → Claude (placed by inclusion mode)"
   echo
   echo "| Source (.kiro/steering) | Hash | Claude target | Fidelity | Notes |"
@@ -587,7 +587,7 @@ mkdir -p "$(dirname "$LEDGER_OUT")"
     printf '| `%s` | `%s` | `%s` | adapted | %s |\n' "$b" "$(blob "$STEER/$b")" "${ST_TGTS[$i]}" "$note"
   done
   echo
-  echo "**Known limit (KRL-92):** a path rule (\`rules/\`) loads when the agent reads or"
+  echo "**Known limit (task 92):** a path rule (\`rules/\`) loads when the agent reads or"
   echo "edits a matching file with Claude's file tools. It does NOT load when the agent"
   echo "changes a matching file through a shell command. Rollback to the old single-file"
   echo "export: \`KR_CLAUDE_EXPORT=full bash scripts/export-to-claude.sh\`."
@@ -635,7 +635,7 @@ mkdir -p "$(dirname "$LEDGER_OUT")"
   echo
   echo "## Generated (no single .kiro source)"
   echo
-  echo "- \`skills/kiro-rails/SKILL.md\` - the discoverable capability index, generated from every command, skill, agent, and steering rule above (KRL-15)."
+  echo "- \`skills/kiro-rails/SKILL.md\` - the discoverable capability index, generated from every command, skill, agent, and steering rule above (task 15)."
 } > "$LEDGER_OUT"
 echo "  + $LEDGER_OUT"
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test_export_to_tools.sh - regression tests for BUG-003 / KRL-78 (Codex AGENTS.md).
+# test_export_to_tools.sh - regression tests for BUG-003 / task 78 (Codex AGENTS.md).
 #
 # Why: `export-to-tools.sh --codex` concatenated all 22 steering files
 # alphabetically into AGENTS.md (~121 KB). Codex loads at most
@@ -7,7 +7,7 @@
 # the rest (openai/codex core/src/agents_md.rs), so testing-standards, session
 # isolation and git discipline never reached Codex.
 #
-# Interim fix pinned here (the full fix is the compact projection, KRL-67):
+# Interim fix pinned here (the full fix is the compact projection, task 67):
 #   - a rule index listing every steering file sits inside the byte limit;
 #   - core files come first (overrides, agent-boundaries, testing-standards,
 #     session-isolation);
@@ -83,7 +83,7 @@ check "BUG-003: exporter warns and names what Codex will cut off" "$r" "rc=$(cat
 
 # Set the limit just inside change-discipline.md, wherever it lands today, so this tests
 # partial-cut reporting without depending on how large the steering files are (the
-# default 32 KB limit stopped falling inside it when steering grew, KRL-77).
+# default 32 KB limit stopped falling inside it when steering grew, task 77).
 CD_OFF="$(offset_of "$D" "# Change Discipline")"
 P="$WORK/partly"
 if [ "$CD_OFF" -gt 0 ]; then export_codex "$P" CODEX_PROJECT_DOC_MAX_BYTES="$((CD_OFF + 200))"; fi

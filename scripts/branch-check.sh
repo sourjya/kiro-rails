@@ -8,7 +8,7 @@
 # Usage:
 #   bash scripts/branch-check.sh <area>   # BEFORE branching: does any branch already touch <area>?
 #   bash scripts/branch-check.sh          # no args: which other unmerged branches edit the files I'm editing?
-#   bash scripts/branch-check.sh --status                 # staleness of every local branch (KRL-72)
+#   bash scripts/branch-check.sh --status                 # staleness of every local branch (task 72)
 #   bash scripts/branch-check.sh --can-branch-from <b>    # may a new task branch start from <b>?
 #   bash scripts/branch-check.sh --prs                    # pull-request graph problems (needs gh)
 #

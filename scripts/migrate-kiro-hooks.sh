@@ -2,7 +2,7 @@
 # migrate-kiro-hooks.sh - convert legacy `.kiro.hook` files to the Kiro hook
 # format that Kiro CLI V3 and Kiro IDE 1.0+ load: `.kiro/hooks/<id>.json`.
 #
-# Why (BUG-004 / KRL-80): a live check on kiro-cli 3.10.2 (2026-12-12) showed that
+# Why (BUG-004 / task 80): a live check on kiro-cli 3.10.2 (2026-12-12) showed that
 # `.kiro.hook` files (`when`/`then`) never fire, while `.json` files with
 # {"version":"v1","hooks":[{name, trigger, matcher, action}]} do. Every Kiro Rails
 # hook was therefore inert in Kiro CLI V3.

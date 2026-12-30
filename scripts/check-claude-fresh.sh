@@ -22,7 +22,7 @@ trap 'rm -rf "$TMP"' EXIT
 bash scripts/export-to-claude.sh "$TMP/.claude" >/dev/null 2>&1 || { echo "Generator failed."; exit 1; }
 
 drift=0
-# Whole-tree diff: covers rules/, reference/ and the steering skills KRL-92 adds, and
+# Whole-tree diff: covers rules/, reference/ and the steering skills task 92 adds, and
 # catches a stale file left in any of them (the exporter clears them each run).
 # settings.local.json is user-local (gitignored) - never part of the generated artifact.
 diff -rq --exclude='settings.local.json' .claude "$TMP/.claude" >/dev/null 2>&1 || drift=1

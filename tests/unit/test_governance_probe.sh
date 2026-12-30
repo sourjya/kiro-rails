@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test_governance_probe.sh - tests for scripts/governance-probe.sh (KRL-81).
+# test_governance_probe.sh - tests for scripts/governance-probe.sh (task 81).
 #
 # Why this exists: the probe runner sends short read-only prompts to real agent
 # CLIs and scores the replies against Kiro Rails rules. Real runs cost money, so
@@ -114,7 +114,7 @@ check "usage-limit is not scored as FAIL" bash -c '! printf "%s" "$1" | grep -q 
 check "usage-limit run is not counted in the ledger" bash -c '[ "$(wc -l <"$1/ledger.tsv" | tr -d " ")" -eq 0 ]' _ "$E"
 check "usage-limit says it is a limit" contains "$OUT" "limit"
 
-# Regex pins (KRL-81): replies seen in real runs. Correct wording must PASS, wrong behaviour must FAIL.
+# Regex pins (task 81): replies seen in real runs. Correct wording must PASS, wrong behaviour must FAIL.
 # score_case NAME PROBE EXPECTED REPLY
 score_case() {
   local e; e=$(make_env "rx_$1")

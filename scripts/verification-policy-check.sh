@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # verification-policy-check.sh - check that a verification policy file is one the
-# verification runner would accept (KRL-57; schema owned by the runner, TRP-97).
+# verification runner would accept (task 57; schema owned by the runner, TRP-97).
 #
 # Why this exists: Kiro Rails owns what the policy profiles say (which tier needs which
 # evidence origin, how old evidence may be) and ships `.tracepulse/verification-policy.json`

@@ -9,7 +9,7 @@ set -euo pipefail
 #
 # The header() below stamps a generation timestamp. That is fine for the three targets
 # written here (none are byte-compared by a freshness gate) but MUST NOT reach
-# .claude/ - see export_claude() and KRL-8.
+# .claude/ - see export_claude() and task 8.
 
 STEERING_DIR=".kiro/steering"
 OVERRIDES_FILE="$STEERING_DIR/user-project-overrides.md"
@@ -61,7 +61,7 @@ export_cursor() {
 # Writing CLAUDE.md from here would (a) clobber that file with a degraded, differently
 # -headed copy, and (b) stamp header()'s wall-clock timestamp into a checked-in
 # artifact, making it non-idempotent and flipping check-claude-fresh.sh to STALE on
-# every run. Delegate instead. See KRL-8.
+# every run. Delegate instead. See task 8.
 export_claude() {
   echo "  → .claude/ (delegating to export-to-claude.sh)"
   bash "$(dirname "${BASH_SOURCE[0]}")/export-to-claude.sh"
@@ -77,13 +77,13 @@ export_copilot() {
 }
 
 # ──────────────────────────────────────────────
-# Codex (AGENTS.md) - size-aware projection (BUG-003 / KRL-78)
+# Codex (AGENTS.md) - size-aware projection (BUG-003 / task 78)
 # ──────────────────────────────────────────────
 # Codex loads at most `project_doc_max_bytes` of project instructions (default
 # 32768) and truncates the rest (openai/codex core/src/agents_md.rs). A plain
 # alphabetical concatenation (~121 KB) left testing-standards, session isolation
 # and git discipline beyond the limit. Interim projection until the compact
-# kernel projection (KRL-67):
+# kernel projection (task 67):
 #   1. a rule index first: every steering file, when it applies, and the
 #      instruction to open the full file - so Codex can reach rules that are cut;
 #   2. core files next, in CODEX_CORE_ORDER;

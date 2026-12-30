@@ -134,7 +134,7 @@ $StaleFiles = @(
     ".kiro/steering/focus-and-branch-discipline.md"
 )
 
-# Legacy hook files (BUG-004 / KRL-80): Kiro CLI V3 ignores .kiro.hook; the same hooks
+# Legacy hook files (BUG-004 / task 80): Kiro CLI V3 ignores .kiro.hook; the same hooks
 # now ship as .kiro/hooks/<id>.json. On upgrade the installer offers to remove these.
 $LegacyHookFiles = @(
     ".kiro/hooks/adr-trigger-infra-changes.kiro.hook"

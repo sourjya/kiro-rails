@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # push-cadence-guard.sh - git pre-push check: a docs-only push to a branch that
 # already exists on the remote waits and rides along with the next code push
-# (KRL-77, EXP-055B section 2).
+# (task 77, EXP-055B section 2).
 #
 # Why this exists: agents kept pushing docs-only commits by themselves to branches
 # with an open pull request, and each push re-ran the full hosted CI. A rule in

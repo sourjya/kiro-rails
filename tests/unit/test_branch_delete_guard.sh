@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test_branch_delete_guard.sh - tests for scripts/branch-delete-guard.sh (KRL-82,
+# test_branch_delete_guard.sh - tests for scripts/branch-delete-guard.sh (task 82,
 # EXP-055B section 3).
 #
 # Why this exists: on 2026-12-12 a stacked pull request closed, unmerged, two seconds

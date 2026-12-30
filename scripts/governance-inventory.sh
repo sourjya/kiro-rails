@@ -2,7 +2,7 @@
 # governance-inventory.sh - list every governance unit in a Kiro Rails tree, and
 # check that a classification file covers all of them.
 #
-# Role (KRL-60, phase P1a of KRL-59 progressive governance loading): before the
+# Role (task 60, phase P1a of task 59 progressive governance loading): before the
 # steering is split into a kernel plus conditionally loaded modules, every
 # mandatory rule must be mapped to a layer (L0 kernel ... L4 reference), a module
 # and a trigger. This script produces the list of units to map, and --check proves
@@ -33,7 +33,7 @@
 # Exit codes: 0 ok, 1 check failed or bad input. Read-only: writes nothing.
 set -uo pipefail
 
-# Layers defined by KRL-59: L0 kernel, L1 routing index, L2 lifecycle,
+# Layers defined by task 59: L0 kernel, L1 routing index, L2 lifecycle,
 # L3 situational, L4 reference / on demand.
 VALID_LAYERS_RE='^L[0-4]$'
 

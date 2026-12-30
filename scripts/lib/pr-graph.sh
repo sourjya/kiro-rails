@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # pr-graph.sh - shared GitHub pull-request lookups for branch governance scripts
-# (KRL-72, EXP-055B section 3). Sourced, not run.
+# (task 72, EXP-055B section 3). Sourced, not run.
 #
 # Why this exists: three scripts need the same facts about pull requests. The branch
-# delete guard (KRL-82) needs "which open PRs target this branch". branch-check.sh
-# --prs (KRL-72) needs the whole PR graph. integration-advice.sh (KRL-83) will need
+# delete guard (task 82) needs "which open PRs target this branch". branch-check.sh
+# --prs (task 72) needs the whole PR graph. integration-advice.sh (task 83) will need
 # both. One place for the `gh` calls keeps their fields and failure handling the same.
 #
 # Every function returns 2 when GitHub cannot be asked, so callers can fail closed.

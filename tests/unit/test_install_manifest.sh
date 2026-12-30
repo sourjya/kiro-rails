@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # test_install_manifest.sh - installer manifests ship every hook and what hooks need
-# (BUG-004 / KRL-80 variant).
+# (BUG-004 / task 80 variant).
 #
 # Why: hooks moved to `.kiro/hooks/*.json` (Kiro CLI V3 ignores `.kiro.hook`).
 # While fixing that, the installers were found to ship only 21 of 31 hooks and only
@@ -53,7 +53,7 @@ done
 # The legacy names an upgrade offers to remove must cover all 31 converted hooks.
 # Compare each installer's legacy list, as a set, with the frozen list of legacy files
 # that existed at v0.20.1. (Earlier this compared the count with the current hook count,
-# which stopped holding once a hook was added that never had a .kiro.hook form, KRL-82.)
+# which stopped holding once a hook was added that never had a .kiro.hook form, task 82.)
 LEGACY_FIXTURE="tests/fixtures/legacy-kiro-hooks-v0.20.1.txt"
 EXPECTED="$(grep -v '^#' "$LEGACY_FIXTURE" | sort)"
 LEG_SH="$(sed -n '/^LEGACY_HOOK_FILES=(/,/^)/p' install.sh | grep -oE '[A-Za-z0-9._-]+\.kiro\.hook' | sort)"

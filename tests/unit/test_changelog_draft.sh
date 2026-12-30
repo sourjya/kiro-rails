@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test_changelog_draft.sh - regression tests for BUG-002 / KRL-76.
+# test_changelog_draft.sh - regression tests for BUG-002 / task 76.
 #
 # Why: the `changelog-maintenance` hook ran scripts/changelog-draft.sh in write
 # mode before every commit. Exported to Claude Code (PreToolUse on any command

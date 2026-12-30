@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test_git_commit_push.sh - regression tests for scripts/git-commit-push.sh (BUG-001, KRL-58).
+# test_git_commit_push.sh - regression tests for scripts/git-commit-push.sh (BUG-001, task 58).
 #
 # Why this exists: the script that steering tells every agent to use for commits
 # used to run `git add -A`, `git commit --no-verify`, merge into main locally and

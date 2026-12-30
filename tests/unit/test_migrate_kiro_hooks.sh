@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test_migrate_kiro_hooks.sh - tests for scripts/migrate-kiro-hooks.sh (BUG-004 / KRL-80).
+# test_migrate_kiro_hooks.sh - tests for scripts/migrate-kiro-hooks.sh (BUG-004 / task 80).
 #
 # Why: Kiro CLI V3 ignores `.kiro/hooks/*.kiro.hook` (when/then) files and reads
 # `.kiro/hooks/<id>.json` ({"version":"v1","hooks":[{name, trigger, matcher, action}]}).

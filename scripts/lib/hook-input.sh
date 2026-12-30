@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # scripts/lib/hook-input.sh - read one field from a hook's JSON event on stdin.
 #
-# Why (BUG-004 / KRL-80): Kiro CLI V3 does not substitute `${filePath}` into hook
+# Why (BUG-004 / task 80): Kiro CLI V3 does not substitute `${filePath}` into hook
 # commands. It sends the event as JSON on standard input, for example
 #   {"hook_event_name":"PostFileSave","cwd":"...","file_path":"/abs/path"}
 #   {"hook_event_name":"PreToolUse","tool_name":"execute_bash","tool_input":{"command":"..."}}

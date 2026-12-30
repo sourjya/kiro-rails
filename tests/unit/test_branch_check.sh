@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# test_branch_check.sh - tests for scripts/branch-check.sh (KRL-72, EXP-055 section 3.2,
+# test_branch_check.sh - tests for scripts/branch-check.sh (task 72, EXP-055 section 3.2,
 # EXP-055B section 3) and the shared PR lookup scripts/lib/pr-graph.sh.
 #
-# Why this exists: branch-check.sh is the detective control for branch sprawl. KRL-72
+# Why this exists: branch-check.sh is the detective control for branch sprawl. task 72
 # adds two things it could not see: how stale each branch is (age, commits and days
 # behind main, merged-but-alive), and the pull-request graph (a branch other PRs build
 # on, a parent that merged or was squash-merged, a child PR that carries an open

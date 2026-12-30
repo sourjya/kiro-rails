@@ -6,7 +6,7 @@
 # `fix` commits it appended a fresh "### CP-NNN: Fix spiral detected" entry to
 # docs/engineering/chokepoint-log.md each time, so the log filled with numbered
 # duplicates that were then swept into commits (same defect class as the
-# changelog-maintenance hook, BUG-002 / KRL-76).
+# changelog-maintenance hook, BUG-002 / task 76).
 #
 # The test runs the hook's real command (read from .kiro/hooks/
 # fix-spiral-detector.json with jq) inside a throwaway git repo.

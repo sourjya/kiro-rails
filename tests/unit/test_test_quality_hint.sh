@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test_test_quality_hint.sh - Lacuna Part C / C1 (FLT-219).
+# test_test_quality_hint.sh - Lacuna Part C / C1 (task 219).
 #
 # The shipped .kiro/hooks/test-quality-hint.json is read, its command is executed
 # with a fake `lacuna` on PATH (Lacuna is a separate repo and is not installed in

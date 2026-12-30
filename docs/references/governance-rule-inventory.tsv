@@ -83,10 +83,10 @@ steering:git-and-focus-discipline#defensive-checkpoints-mandatory	L2	integration
 steering:git-and-focus-discipline#never-end-a-session-with-uncommitted-work-mandatory	L0	kernel	always	yes	dup agent-boundaries Never #2
 steering:git-and-focus-discipline#one-logical-change-per-commit-mandatory	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
 steering:git-and-focus-discipline#commit-message-format	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
-steering:git-and-focus-discipline#standard-git-scripts	L2	integration	phase:integration|action:commit,push,merge,branch	yes	updated by KRL-58
+steering:git-and-focus-discipline#standard-git-scripts	L2	integration	phase:integration|action:commit,push,merge,branch	yes	updated by task 58
 steering:git-and-focus-discipline#1-start-from-main	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
 steering:git-and-focus-discipline#2-work-and-commit-incrementally-at-every-meaningful-checkpoint	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
-steering:git-and-focus-discipline#3-integrate-through-the-batch-pull-request	L2	integration	phase:integration|action:commit,push,merge,branch	yes	KRL-88: one PR per batch via the project PR tool
+steering:git-and-focus-discipline#3-integrate-through-the-batch-pull-request	L2	integration	phase:integration|action:commit,push,merge,branch	yes	task 88: one PR per batch via the project PR tool
 steering:git-and-focus-discipline#4-start-the-next-piece-of-work-from-main	L2	integration	phase:integration|action:commit,push,merge,branch	yes	
 steering:git-and-focus-discipline#part-5-focus-the-request-queue-protocol	L0	kernel	always	yes	kernel keeps the one-line rule; procedure to L2
 steering:git-and-focus-discipline#part-6-definition-of-done	L2	verification	phase:verification|action:claim_verified|action:claim_done	yes	per-task merge step conflicts with EXP-055 K2
@@ -143,7 +143,7 @@ steering:user-project-overrides#dev-server-ports	L1	project-config	always	config
 steering:user-project-overrides#database-engine	L1	project-config	always	config	
 steering:user-project-overrides#migration-tool	L1	project-config	always	config	
 steering:user-project-overrides#project-specific-rules	L0	kernel	always	yes	project rules the operator adds; always loaded
-steering:user-project-overrides#pr-batching	L1	project-config	always	config	KRL-88: project PR tools and daily limit
+steering:user-project-overrides#pr-batching	L1	project-config	always	config	task 88: project PR tools and daily limit
 steering:user-project-overrides#domain-constants	L1	project-config	always	config	
 steering:user-project-overrides#code-style-overrides	L1	project-config	always	config	
 steering:user-project-overrides#design-tokens-ux-rubric-thresholds	L4	ref-ux-rubric	path:**/*.tsx,**/*.jsx|action:edit_ui	config	only needed with UX rubric
@@ -179,7 +179,7 @@ steering:versioning#git-tag-commands	L4	ref-release	phase:release|action:tag,rel
 hook:adr-trigger-infra-changes	L2	planning	event:fileEdited(infra)	enforcement	
 hook:branch-hygiene-check	L2	integration	event:userPromptSubmit	enforcement	Claude export auto-deletes merged local branches
 hook:bug-doc-completion-check	L3	bug-fix	event:fileEdited(docs/bugs)	enforcement	
-hook:branch-delete-guard	L3	delivery	event:beforeRemoteBranchDelete	enforcement	KRL-82: blocks deleting a branch that an open PR targets
+hook:branch-delete-guard	L3	delivery	event:beforeRemoteBranchDelete	enforcement	task 82: blocks deleting a branch that an open PR targets
 hook:bug-scribe-capture-diff	L3	bug-fix	event:beforeCommit	enforcement	converted to Kiro V3 .json (BUG-004)
 hook:bug-scribe-on-fix	L3	bug-fix	event:fileEdit	enforcement	converted to Kiro V3 .json, PostFileSave (BUG-004)
 hook:bug-scribe-pattern-detect	L3	bug-fix	event:fileEdit	enforcement	converted to Kiro V3 .json, PostFileSave (BUG-004)
@@ -205,7 +205,7 @@ hook:session-guard-check	L3	concurrent-agents	event:userPromptSubmit	enforcement
 hook:spec-validation-gate	L2	planning	event:fileEdited(.kiro/specs)	enforcement	
 hook:steering-frontmatter-lint	L2	integration	event:fileEdited(.kiro/steering)	enforcement	
 hook:test-file-scaffold	L2	verification	event:fileEdited	enforcement	
-hook:test-quality-hint	L2	verification	event:fileEdited(tests)	enforcement	Lacuna Part C (FLT-219): non-blocking test-quality hints; silent when Lacuna is absent
+hook:test-quality-hint	L2	verification	event:fileEdited(tests)	enforcement	Lacuna Part C (task 219): non-blocking test-quality hints; silent when Lacuna is absent
 hook:type-check-on-stop	L2	verification	event:agentStop	enforcement	
 hook:ux-preflight-gate	L3	frontend-ui	event:preTaskExecution	enforcement	
 hook:variant-search-on-fix-branch	L3	bug-fix	event:userPromptSubmit	enforcement	Claude export output is noisy: matches the word 'function' (observed 2026-12-12)

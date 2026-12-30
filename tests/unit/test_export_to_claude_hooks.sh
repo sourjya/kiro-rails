@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test_export_to_claude_hooks.sh - BUG-004 / KRL-80: export-to-claude.sh reads the
+# test_export_to_claude_hooks.sh - BUG-004 / task 80: export-to-claude.sh reads the
 # Kiro V3 hook files (.kiro/hooks/*.json) and translates them into .claude/settings.json.
 #
 # Why: hooks moved from `.kiro.hook` (when/then) to `.json` ({version:"v1", hooks:[...]})

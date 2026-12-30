@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # governance-hook-probe.sh - find out which Kiro Rails hooks really fire in an
-# agent CLI session (KRL-81, layer L1).
+# agent CLI session (task 81, layer L1).
 #
-# Why: KRL-80 showed that hooks can be silently inert (wrong file format). Reading
+# Why: task 80 showed that hooks can be silently inert (wrong file format). Reading
 # the files cannot prove they run. This script copies a project, wraps every
 # COMMAND hook so it appends its name to a trace file before doing its own work,
 # runs ONE short real session that triggers prompt, shell, file-save and stop
@@ -19,7 +19,7 @@
 #          [--max-runs N] [--dry-run]
 # Env:   KR_LEDGER (default logs/probe-ledger.tsv), KR_PROBE_TIMEOUT (default 300 s).
 # Exit:  0 session ran and report printed, 1 session failed, 2 usage error or cap.
-# Only the kiro agent is supported for now (Claude, Codex, OpenCode: KRL-81 part 3).
+# Only the kiro agent is supported for now (Claude, Codex, OpenCode: task 81 part 3).
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

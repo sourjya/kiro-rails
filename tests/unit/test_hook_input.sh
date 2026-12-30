@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test_hook_input.sh - tests for scripts/lib/hook-input.sh (BUG-004 / KRL-80).
+# test_hook_input.sh - tests for scripts/lib/hook-input.sh (BUG-004 / task 80).
 #
 # Why: Kiro CLI V3 no longer substitutes `${filePath}` into hook commands; it sends
 # the event as JSON on standard input (`file_path` for file triggers,

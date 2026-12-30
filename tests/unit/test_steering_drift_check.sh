@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# test_steering_drift_check.sh - tests for scripts/steering-drift-check.sh (KRL-89, AIQ-611 request A).
+# test_steering_drift_check.sh - tests for scripts/steering-drift-check.sh (task 89, downstream request A).
 #
 # Why this exists: projects keep copies of Kiro Rails steering files. A copy edited by
-# hand (AuthIQ's git-and-focus-discipline.md differed by 68 diff lines) never gets Kiro
+# hand (a downstream app's git-and-focus-discipline.md differed by 68 diff lines) never gets Kiro
 # Rails fixes, and nothing noticed. The check compares each managed steering file with
 # the copy at the installed version and with upstream main.
 #

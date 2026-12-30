@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test_governance_hook_probe.sh - tests for scripts/governance-hook-probe.sh (KRL-81, layer L1).
+# test_governance_hook_probe.sh - tests for scripts/governance-hook-probe.sh (task 81, layer L1).
 #
 # Why this exists: the hook probe runs ONE real agent session in a COPY of a
 # project, with every command hook wrapped so it appends its name to a trace file

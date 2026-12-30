@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# test_governance_inventory.sh - tests for scripts/governance-inventory.sh (KRL-60).
+# test_governance_inventory.sh - tests for scripts/governance-inventory.sh (task 60).
 #
-# Why: KRL-59 (progressive governance loading) needs every mandatory rule mapped to
+# Why: task 59 (progressive governance loading) needs every mandatory rule mapped to
 # a layer, module and trigger before any steering is restructured. The inventory
 # script lists every governance unit (steering `##` section, hook, review prompt,
 # skill) and its --check mode proves the hand-written classification file covers

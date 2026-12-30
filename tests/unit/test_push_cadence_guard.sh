@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # test_push_cadence_guard.sh - tests for scripts/push-cadence-guard.sh and the git
-# pre-push template scripts/git-hooks/pre-push (KRL-77, EXP-055B section 2).
+# pre-push template scripts/git-hooks/pre-push (task 77, EXP-055B section 2).
 #
 # Why this exists: agents kept pushing docs-only commits by themselves to branches
 # that already had an open pull request, so each one re-ran the whole hosted CI. The
@@ -107,9 +107,9 @@ check "remote tip unknown locally -> cannot tell, allowed with a warning" bash -
 # ──────────────────────────────────────────────
 # Exceptions: blocked consumer and operator override
 # ──────────────────────────────────────────────
-C=$(repo e1); ( cd "$C" && mkdir -p docs && echo x >docs/c.md && git add docs/c.md && git commit -qm "docs: contract" -m "Unblocks: KRL-12" ); feed "$C"
+C=$(repo e1); ( cd "$C" && mkdir -p docs && echo x >docs/c.md && git add docs/c.md && git commit -qm "docs: contract" -m "Unblocks: TASK-12" ); feed "$C"
 check "docs-only with an Unblocks: trailer -> allowed" bash -c '[ "$1" -eq 0 ]' _ "$RC"
-check "the blocked ticket is named in the output" contains "$OUT" "KRL-12"
+check "the blocked ticket is named in the output" contains "$OUT" "TASK-12"
 C=$(repo e2); ( cd "$C" && mkdir -p docs && echo x >docs/c.md && git add docs/c.md && git commit -qm "docs" -m "Unblocks: " ); feed "$C"
 check "empty Unblocks: trailer -> still refused" bash -c '[ "$1" -eq 1 ]' _ "$RC"
 C=$(repo e3); commit_files "$C" "docs" docs/g.md; OUT="$(cd "$C" && printf 'refs/heads/feat/x %s refs/heads/feat/x %s\n' "$(git rev-parse HEAD)" "$(git rev-parse origin/feat/x)" | KR_ALLOW_DOCS_PUSH=1 "$GUARD" origin x 2>&1)"; RC=$?

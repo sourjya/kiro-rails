@@ -40,7 +40,7 @@ on the Claude side.
 | `ux-pattern-registry.md` | `9c067962d36a` | `reference/ux-pattern-registry.md` | adapted | manual; no front matter; loads only when a command or the user points to it |
 | `versioning.md` | `023c3014d361` | `skills/versioning/SKILL.md` | adapted | auto; Claude skill, `name` from file name, `description` kept; loads when relevant |
 
-**Known limit (KRL-92):** a path rule (`rules/`) loads when the agent reads or
+**Known limit (task 92):** a path rule (`rules/`) loads when the agent reads or
 edits a matching file with Claude's file tools. It does NOT load when the agent
 changes a matching file through a shell command. Rollback to the old single-file
 export: `KR_CLAUDE_EXPORT=full bash scripts/export-to-claude.sh`.
@@ -93,7 +93,7 @@ export: `KR_CLAUDE_EXPORT=full bash scripts/export-to-claude.sh`.
 | Source (.kiro/hooks) | Hash | Claude target | Fidelity | Notes |
 |---|---|---|---|---|
 | `adr-trigger-infra-changes.json` | `e4d9582b5e91` | settings.json PostToolUse (Edit/Write) | adapted | trigger=PostFileSave |
-| `branch-delete-guard.json` | `685a1b33b8f8` | settings.json PreToolUse (Bash) | verbatim | trigger=PreToolUse |
+| `branch-delete-guard.json` | `0d31d2493bcd` | settings.json PreToolUse (Bash) | verbatim | trigger=PreToolUse |
 | `branch-hygiene-check.json` | `114e17e0f172` | settings.json UserPromptSubmit | verbatim | trigger=UserPromptSubmit |
 | `bug-doc-completion-check.json` | `bd46589e2fc0` | settings.json PostToolUse (Edit/Write) | adapted | trigger=PostFileSave |
 | `bug-scribe-capture-diff.json` | `36f288011040` | settings.json PreToolUse (Bash) | verbatim | trigger=PreToolUse |
@@ -128,4 +128,4 @@ export: `KR_CLAUDE_EXPORT=full bash scripts/export-to-claude.sh`.
 
 ## Generated (no single .kiro source)
 
-- `skills/kiro-rails/SKILL.md` - the discoverable capability index, generated from every command, skill, agent, and steering rule above (KRL-15).
+- `skills/kiro-rails/SKILL.md` - the discoverable capability index, generated from every command, skill, agent, and steering rule above (task 15).

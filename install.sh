@@ -153,7 +153,7 @@ STALE_FILES=(
 )
 
 # ──────────────────────────────────────────────
-# Legacy hook files (BUG-004 / KRL-80) - Kiro CLI V3 ignores `.kiro.hook`; the
+# Legacy hook files (BUG-004 / task 80) - Kiro CLI V3 ignores `.kiro.hook`; the
 # same hooks now ship as `.kiro/hooks/<id>.json`. On upgrade the installer offers
 # to remove these old copies (interactive), or prints how to remove them.
 # ──────────────────────────────────────────────

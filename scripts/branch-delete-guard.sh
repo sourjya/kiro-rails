@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # branch-delete-guard.sh - refuse to delete a remote branch while an open pull request
-# targets it (KRL-82, EXP-055B section 3).
+# targets it (task 82, EXP-055B section 3).
 #
 # Why this exists: on 2026-12-12 a stacked pull request was closed, unmerged, two
 # seconds after the branch it targeted was merged and deleted. GitHub closes a pull
@@ -18,7 +18,7 @@
 # Limits: words are split on whitespace, so text inside quotes or heredocs that looks
 # like a deletion is also checked. That only costs a lookup, and blocks only when the
 # named branch really has open dependents. Squash-merged parents and contaminated
-# child diffs are KRL-72, not this script.
+# child diffs are task 72, not this script.
 #
 # Usage:
 #   scripts/branch-delete-guard.sh --branch <name>      check one branch
@@ -33,7 +33,7 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 HOOK_INPUT="$SCRIPT_DIR/lib/hook-input.sh"
-# Shared gh lookups (also used by branch-check.sh --prs, KRL-72).
+# Shared gh lookups (also used by branch-check.sh --prs, task 72).
 # shellcheck source=lib/pr-graph.sh
 . "$SCRIPT_DIR/lib/pr-graph.sh"
 
@@ -160,7 +160,7 @@ case "${1:-}" in
     [ -n "$cmd" ] || exit 0
     out="$(check_command "$cmd")"; rc=$?
     [ "$rc" -eq 0 ] && exit 0
-    { echo "BLOCKED by branch-delete-guard (KRL-82):"; echo "$out"; } >&2
+    { echo "BLOCKED by branch-delete-guard (task 82):"; echo "$out"; } >&2
     exit 2 ;;
   *) usage ;;
 esac

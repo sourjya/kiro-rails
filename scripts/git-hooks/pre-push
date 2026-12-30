@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pre-push - git hook template installed by Kiro Rails (KRL-77).
+# pre-push - git hook template installed by Kiro Rails (task 77).
 #
 # Why: git runs this for every push, from any agent or person, so push-cadence
 # rules hold without relying on an agent remembering them. It hands git's

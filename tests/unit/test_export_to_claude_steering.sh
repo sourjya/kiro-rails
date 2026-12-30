@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test_export_to_claude_steering.sh - KRL-92 step 1: export-to-claude.sh places each
+# test_export_to_claude_steering.sh - task 92 step 1: export-to-claude.sh places each
 # steering file by its Kiro inclusion mode instead of concatenating all of them into
 # .claude/CLAUDE.md.
 #
@@ -11,7 +11,7 @@
 # Why: every always-loaded word costs context on every turn. Files Kiro itself loads
 # only on a file match, on relevance, or on request should not sit in CLAUDE.md.
 #
-# Groups (from the KRL-92 step-1 spec): conservation, file-match, manual+auto,
+# Groups (from the task 92 step-1 spec): conservation, file-match, manual+auto,
 # fallback, cross-references, full mode, determinism; plus the auto-description
 # failure (requirement 3) and check-claude-fresh coverage (requirement 8).
 #
@@ -26,7 +26,7 @@ TMP_BASE="${KIROCREW_SCRATCH:-${TMPDIR:-/tmp}}"
 WORK="$(mktemp -d "$TMP_BASE/test-export-claude-steering.XXXXXX")"
 trap '[ -d "$WORK" ] && rm -rf -- "$WORK"' EXIT
 
-# The full-mode test compares against the exporter as it was before KRL-92.
+# The full-mode test compares against the exporter as it was before task 92.
 # shortcut: pinned to the pre-change commit; if a later change alters BOTH modes on
 # purpose (hooks, agents), move this pin to that commit.
 BASELINE_REV="ed7500a"
@@ -210,12 +210,17 @@ check "cross-refs: six ux-console-idiom refs point at .claude/reference/" "$r" "
 
 # ── Full mode ───────────────────────────────────────────────────────────────
 PF="$WORK/full"; PB="$WORK/base"; mkproj "$PF"; mkproj "$PB"
-git -C "$ROOT" show "$BASELINE_REV:scripts/export-to-claude.sh" > "$PB/scripts/export-to-claude.sh"
+# The baseline exporter predates the public-release scrub, which renamed internal
+# ticket ids in the exporter's printed text to "task N". Apply the same rename to the
+# baseline so full mode is still checked against the old logic. `[K]` keeps the
+# internal prefix itself out of this file.
+git -C "$ROOT" show "$BASELINE_REV:scripts/export-to-claude.sh" \
+  | sed -E 's/\b[K]RL-([0-9]+)/task \1/g' > "$PB/scripts/export-to-claude.sh"
 (cd "$PB" && bash scripts/export-to-claude.sh >/dev/null 2>&1)
 (cd "$PF" && KR_CLAUDE_EXPORT=full bash scripts/export-to-claude.sh >/dev/null 2>&1)
 r=0; d=$(diff -r "$PB/.claude" "$PF/.claude" 2>&1) || r=1
 diff -q "$PB/docs/references/kiro-claude-sync-ledger.md" "$PF/docs/references/kiro-claude-sync-ledger.md" >/dev/null 2>&1 || r=1
-check "full mode: byte-identical to the pre-KRL-92 export" "$r" "$(printf '%s' "$d" | head -5 | tr '\n' '|')"
+check "full mode: byte-identical to the pre-task-92 export" "$r" "$(printf '%s' "$d" | head -5 | tr '\n' '|')"
 
 # ── Determinism ─────────────────────────────────────────────────────────────
 (cd "$P" && bash scripts/export-to-claude.sh "$WORK/d1/.claude" >/dev/null 2>&1 \

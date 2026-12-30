@@ -5,7 +5,7 @@
 # Role: the standard commit helper that steering (git-and-focus-discipline.md,
 # Part 4) points agents at, so every commit is captured to a log file.
 #
-# Why it looks like this (BUG-001 / KRL-58): the previous version ran `git add -A`,
+# Why it looks like this (BUG-001 / task 58): the previous version ran `git add -A`,
 # `git commit --no-verify`, merged the branch into main locally and ran
 # `git push origin main --no-verify`. That skipped every commit and push hook and
 # bypassed pull requests and CI for every project that installed Kiro Rails.

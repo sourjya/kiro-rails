@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# test_claude_guard_bash.sh - tests for scripts/claude-guard-bash.sh (KRL-87).
+# test_claude_guard_bash.sh - tests for scripts/claude-guard-bash.sh (task 87).
 #
 # Why this exists: the guard blocks git operations that reach outside the project root.
 # It ran `printf "$CLEAN" | grep -qE ...` under `set -o pipefail`. When the command text

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # test_verification_policy_check.sh - conformance tests for
-# scripts/verification-policy-check.sh (KRL-57, TracePulse TRP-97 Phase A).
+# scripts/verification-policy-check.sh (task 57, TracePulse TRP-97 Phase A).
 #
 # Why this exists: TracePulse owns the verification-policy schema and parser; Kiro Rails
 # owns what the policy profiles say and ships the policy file. Kiro Rails therefore needs

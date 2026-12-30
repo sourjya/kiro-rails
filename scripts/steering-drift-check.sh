@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # steering-drift-check.sh - is this project's copy of the Kiro Rails steering still
-# Kiro Rails' text? (KRL-89, AIQ-611 request A)
+# Kiro Rails' text? (task 89, downstream request A)
 #
 # Why this exists: installed projects keep their own copies of the managed steering
-# files. A copy edited by hand stops receiving Kiro Rails fixes, silently: AuthIQ's
+# files. A copy edited by hand stops receiving Kiro Rails fixes, silently: a downstream app's
 # git-and-focus-discipline.md had drifted by 68 diff lines when a fix was needed. This
 # compares each managed steering file with Kiro Rails upstream:
 #   OK          same as the installed version and as upstream <ref>
