@@ -109,6 +109,7 @@ MANAGED_FILES=(
   .kiro/hooks/spec-validation-gate.json
   .kiro/hooks/steering-frontmatter-lint.json
   .kiro/hooks/test-file-scaffold.json
+  .kiro/hooks/test-quality-hint.json
   .kiro/hooks/type-check-on-stop.json
   .kiro/hooks/ux-preflight-gate.json
   .kiro/hooks/variant-search-on-fix-branch.json

@@ -46,6 +46,7 @@ When any rule below conflicts with convenience, the rule wins.
 6. **Always stop and ask on a genuine ambiguity or conflict.** Two minutes of
    clarification beats twenty hours of rebuilding; a confident wrong guess is the
    expensive failure mode. → `git-and-focus-discipline.md`
+7. **Apply gate and hook hints.** When a gate or hook prints a hint, apply its fix. Never weaken, skip or delete a test to make the hint go away.
 
 ## When a new request arrives mid-task
 
