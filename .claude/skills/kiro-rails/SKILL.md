@@ -61,9 +61,18 @@ endpoints/models/UI), follow the Kiro spec cycle rather than coding ad hoc:
 **spec-propose** → **spec-implement** → **spec-verify** → **spec-archive** (the
 skills above). Specs live under `.kiro/specs/`.
 
-## Engineering rules (always loaded)
+## Engineering rules
 
-Every steering rule is concatenated into `CLAUDE.md`. Start with **Agent
-Boundaries** (the hard stops), then **Git & Focus Discipline**, **Change
-Discipline**, **Testing Standards**, and **Database Conventions**. The review
-commands above exist to enforce these rules.
+Always-on steering rules are in `CLAUDE.md`. Start with **Agent Boundaries**
+(the hard stops), then **Git & Focus Discipline**, **Change Discipline**,
+**Testing Standards**, and **Database Conventions**. The review commands above
+exist to enforce these rules.
+
+Other steering rules load on demand (listed at the end of `CLAUDE.md` too):
+
+- **api-contract-discipline** (fileMatch) - `.claude/rules/api-contract-discipline.md`
+- **frontend-patterns** (fileMatch) - `.claude/rules/frontend-patterns.md`
+- **naming-conventions** (auto) - `.claude/skills/naming-conventions/SKILL.md`
+- **ux-console-idiom** (manual) - `.claude/reference/ux-console-idiom.md`
+- **ux-pattern-registry** (manual) - `.claude/reference/ux-pattern-registry.md`
+- **versioning** (auto) - `.claude/skills/versioning/SKILL.md`
