@@ -13,32 +13,37 @@ which capabilities moved, and `git log -p docs/references/kiro-claude-sync-ledge
 `lossy` approximated (semantics differ - see the note) · `dropped` not represented
 on the Claude side.
 
-## Steering → CLAUDE.md
+## Steering → Claude (placed by inclusion mode)
 
 | Source (.kiro/steering) | Hash | Claude target | Fidelity | Notes |
 |---|---|---|---|---|
-| `agent-boundaries.md` | `30542f062bd5` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `api-contract-discipline.md` | `568620816190` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `change-discipline.md` | `9f11d86991a3` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `chokepoint-logging.md` | `3fa1af90b295` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `code-commenting-standards.md` | `d02237645d28` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `code-organization.md` | `95d5aa94d78f` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `database-conventions.md` | `83d51613bcdd` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `documentation-standards.md` | `d7868a4cad3c` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `error-handling-performance.md` | `4bdf2aebc633` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `frontend-patterns.md` | `a0be1c9f4a81` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `git-and-focus-discipline.md` | `c78be26863d8` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `import-path-rules.md` | `c8eb8d808924` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `naming-conventions.md` | `a54b32a701fd` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `project-conventions.md` | `b7c0bbd5582d` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `reusable-architecture.md` | `2553aea5d379` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `review-policy.md` | `09740ee32b8c` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `session-isolation.md` | `f06d8e528568` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `testing-standards.md` | `2e861aac78d4` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `user-project-overrides.md` | `6180c477732e` | `CLAUDE.md` | adapted | concatenated first; the only steering file meant to be edited |
-| `ux-console-idiom.md` | `288904d8c274` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `ux-pattern-registry.md` | `9c067962d36a` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
-| `versioning.md` | `ab3fd6cceec2` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
+| `agent-boundaries.md` | `30542f062bd5` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `api-contract-discipline.md` | `568620816190` | `rules/api-contract-discipline.md` | adapted | fileMatch; Claude path rule, `paths` from `fileMatchPattern`; loads on read/edit of a matching file |
+| `change-discipline.md` | `9f11d86991a3` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `chokepoint-logging.md` | `3fa1af90b295` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `code-commenting-standards.md` | `d02237645d28` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `code-organization.md` | `95d5aa94d78f` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `database-conventions.md` | `83d51613bcdd` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `documentation-standards.md` | `d7868a4cad3c` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `error-handling-performance.md` | `4bdf2aebc633` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `frontend-patterns.md` | `a0be1c9f4a81` | `rules/frontend-patterns.md` | adapted | fileMatch; Claude path rule, `paths` from `fileMatchPattern`; loads on read/edit of a matching file |
+| `git-and-focus-discipline.md` | `c78be26863d8` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `import-path-rules.md` | `c8eb8d808924` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `naming-conventions.md` | `a54b32a701fd` | `skills/naming-conventions/SKILL.md` | adapted | auto; Claude skill, `name` from file name, `description` kept; loads when relevant |
+| `project-conventions.md` | `b7c0bbd5582d` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `reusable-architecture.md` | `2553aea5d379` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `review-policy.md` | `09740ee32b8c` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `session-isolation.md` | `f06d8e528568` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `testing-standards.md` | `2e861aac78d4` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `user-project-overrides.md` | `6180c477732e` | `CLAUDE.md` | adapted | always; concatenated first; the only steering file meant to be edited |
+| `ux-console-idiom.md` | `288904d8c274` | `reference/ux-console-idiom.md` | adapted | manual; no front matter; loads only when a command or the user points to it |
+| `ux-pattern-registry.md` | `9c067962d36a` | `reference/ux-pattern-registry.md` | adapted | manual; no front matter; loads only when a command or the user points to it |
+| `versioning.md` | `ab3fd6cceec2` | `skills/versioning/SKILL.md` | adapted | auto; Claude skill, `name` from file name, `description` kept; loads when relevant |
+
+**Known limit (KRL-92):** a path rule (`rules/`) loads when the agent reads or
+edits a matching file with Claude's file tools. It does NOT load when the agent
+changes a matching file through a shell command. Rollback to the old single-file
+export: `KR_CLAUDE_EXPORT=full bash scripts/export-to-claude.sh`.
 
 ## Prompts → commands (slash-commands)
 
