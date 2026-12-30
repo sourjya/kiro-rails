@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "test-quality-hint",
+      "description": "On saving a test file, asks Lacuna for up to 3 test-quality hints (missing assertions, weak checks). Never blocks: the gate owns blocking. Silent when the file is clean or Lacuna is not installed.",
+      "trigger": "PostFileSave",
+      "matcher": "((^|/)(.*/)?tests?/.*)|((^|/)(.*/)?[^/]*\\.test\\.tsx?$)|((^|/)(.*/)?[^/]*\\.spec\\.ts$)",
+      "action": {
+        "type": "command",
+        "command": "KR_FILE=\"$(bash scripts/lib/hook-input.sh file_path)\"; if [ -n \"${KR_FILE}\" ] && command -v lacuna >/dev/null 2>&1; then lacuna scan --file \"${KR_FILE}\" --format hints --max-hints 3 2>/dev/null || true; fi"
+      },
+      "timeout": 10
+    }
+  ]
+}

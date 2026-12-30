@@ -205,6 +205,7 @@ hook:session-guard-check	L3	concurrent-agents	event:userPromptSubmit	enforcement
 hook:spec-validation-gate	L2	planning	event:fileEdited(.kiro/specs)	enforcement	
 hook:steering-frontmatter-lint	L2	integration	event:fileEdited(.kiro/steering)	enforcement	
 hook:test-file-scaffold	L2	verification	event:fileEdited	enforcement	
+hook:test-quality-hint	L2	verification	event:fileEdited(tests)	enforcement	Lacuna Part C (FLT-219): non-blocking test-quality hints; silent when Lacuna is absent
 hook:type-check-on-stop	L2	verification	event:agentStop	enforcement	
 hook:ux-preflight-gate	L3	frontend-ui	event:preTaskExecution	enforcement	
 hook:variant-search-on-fix-branch	L3	bug-fix	event:userPromptSubmit	enforcement	Claude export output is noisy: matches the word 'function' (observed 2026-12-12)

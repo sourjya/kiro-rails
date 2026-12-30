@@ -17,7 +17,7 @@ on the Claude side.
 
 | Source (.kiro/steering) | Hash | Claude target | Fidelity | Notes |
 |---|---|---|---|---|
-| `agent-boundaries.md` | `30542f062bd5` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
+| `agent-boundaries.md` | `7c26583ec5d5` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `api-contract-discipline.md` | `568620816190` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `change-discipline.md` | `9f11d86991a3` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
 | `chokepoint-logging.md` | `3fa1af90b295` | `CLAUDE.md` | adapted | concatenated; `.kiro/steering` cross-refs rewritten to CLAUDE.md sections |
@@ -57,7 +57,7 @@ on the Claude side.
 | `review-iac-consistency.md` | `b5f8976b6fef` | `commands/review-iac-consistency.md` | adapted | frontmatter reduced to `description`; cross-refs rewritten |
 | `review-observability.md` | `66d70732af85` | `commands/review-observability.md` | adapted | frontmatter reduced to `description`; cross-refs rewritten |
 | `review-spec-readiness.md` | `47925763a381` | `commands/review-spec-readiness.md` | adapted | frontmatter reduced to `description`; cross-refs rewritten |
-| `review-test-quality.md` | `af4b9ac0d1d8` | `commands/review-test-quality.md` | adapted | frontmatter reduced to `description`; cross-refs rewritten |
+| `review-test-quality.md` | `13c05fb8e04c` | `commands/review-test-quality.md` | adapted | frontmatter reduced to `description`; cross-refs rewritten |
 | `review-ux-audit.md` | `f32e3d55cce2` | `commands/review-ux-audit.md` | adapted | frontmatter reduced to `description`; cross-refs rewritten |
 | `review-ux-live.md` | `8d48cf3b8ab3` | `commands/review-ux-live.md` | adapted | frontmatter reduced to `description`; cross-refs rewritten |
 | `review-ux-preflight.md` | `897761daddae` | `commands/review-ux-preflight.md` | adapted | frontmatter reduced to `description`; cross-refs rewritten |
@@ -116,6 +116,7 @@ on the Claude side.
 | `spec-validation-gate.json` | `8efcd2b0ce65` | settings.json PostToolUse (Edit/Write) | adapted | trigger=PostFileSave |
 | `steering-frontmatter-lint.json` | `e41b14ec16fd` | settings.json PostToolUse (Edit/Write) | verbatim | trigger=PostFileSave |
 | `test-file-scaffold.json` | `43e0e6dc03f0` | settings.json PostToolUse (Edit/Write) | verbatim | trigger=PostFileSave |
+| `test-quality-hint.json` | `b0e6b9902201` | settings.json PostToolUse (Edit/Write) | verbatim | trigger=PostFileSave |
 | `type-check-on-stop.json` | `edec218fd24a` | settings.json Stop | verbatim | trigger=Stop |
 | `ux-preflight-gate.json` | `158ea96b62b1` | settings.json PreToolUse (Edit/Write) | lossy | trigger=PreTaskExec |
 | `variant-search-on-fix-branch.json` | `591bd33e2754` | settings.json UserPromptSubmit | verbatim | trigger=UserPromptSubmit |

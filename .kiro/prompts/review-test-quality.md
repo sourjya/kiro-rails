@@ -7,6 +7,10 @@ description: >
 inclusion: manual
 ---
 
+## Step 1: Read Lacuna findings first
+
+If `.lacuna/findings.json` exists, read it before scanning. Cite its fingerprints as evidence for every finding it already reports, and do not re-derive what it already reports: verify those findings and build on them.
+
 Before scanning, read `docs/testing/` and `docs/decisions/` if they exist. Use documented test strategy decisions to distinguish intentional coverage gaps from accidental omissions.
 
 Act as a principal-level software engineer and test architect performing a comprehensive test quality audit.
