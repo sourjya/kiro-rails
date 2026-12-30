@@ -205,7 +205,7 @@ DIRS=(
   docs/bugs docs/ideas docs/technical-debt docs/testing
   docs/runbooks docs/references docs/engineering docs/security
   docs/backlog
-  scripts scripts/lib logs
+  scripts scripts/lib scripts/git-hooks logs
 )
 
 # ──────────────────────────────────────────────
