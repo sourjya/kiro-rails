@@ -191,7 +191,8 @@ Most teams say "we should document things" but have no enforcement. Kiro-rails m
 │   ├── review-suggest                # Prompt submit: suggest relevant review prompts based on branch changes
 │   ├── bug-scribe-on-fix            # File edit: scaffolds bug doc when # bug: marker detected in source
 │   ├── bug-scribe-capture-diff      # Pre-commit: captures fix diff + solution into existing bug doc
-│   └── bug-scribe-pattern-detect    # File edit: agent-powered pattern analysis on bug doc creation
+│   ├── bug-scribe-pattern-detect    # File edit: agent-powered pattern analysis on bug doc creation
+│   └── test-quality-hint            # Test file saved: up to 3 Lacuna test-quality hints, never blocks (unreleased)
 ├── agents/
 │   ├── code-security-reviewer.json   # Restricted-tool security auditor agent
 │   ├── security-verifier.json        # Adversarial agent that disproves false positives
@@ -292,6 +293,31 @@ They are included based on their `inclusion` setting:
 | [agent-boundaries.md](.kiro/steering/agent-boundaries.md) | always | The hard "never" rules (the non-negotiables) in their shortest form, with `→` pointers to the detailed files - the first thing an agent should read |
 | [session-isolation.md](.kiro/steering/session-isolation.md) | always | Stay inside your project root, never operate on sibling repos (`git -C`/cross-repo PRs), verify before destructive git, never kill processes you didn't spawn |
 
+### Progressive Loading
+
+> **Unreleased** - lands in the next tagged release. See [docs/changelogs/CHANGELOG.md](docs/changelogs/CHANGELOG.md).
+
+Not every rule needs to be in context on every prompt. A UX rubric matters when you review UI, not when you fix a database query. Each steering file's `inclusion:` front matter says when it loads, and `scripts/export-to-claude.sh` honors the same modes for Claude Code instead of pasting every file into one `CLAUDE.md`:
+
+| Kiro `inclusion:` | Loads in Kiro | Claude Code export target |
+|---|---|---|
+| `always` (or none) | Every prompt | `.claude/CLAUDE.md` |
+| `fileMatch` | When a matching file is in play | `.claude/rules/<name>.md` (`paths:` from `fileMatchPattern`) |
+| `auto` | When the agent judges it relevant (needs `description:`) | `.claude/skills/<name>/SKILL.md` |
+| `manual` | Only when you or a prompt point at it | `.claude/reference/<name>.md` |
+
+On this repo, six files move out of the always-loaded context:
+
+| | Words | ~Tokens |
+|---|---|---|
+| Before: loaded on every prompt | 18,618 | ~25K |
+| After: always loaded | 13,981 | ~19K |
+| Saved per prompt (loaded on demand) | 4,637 | ~6K |
+
+That is a 25% cut in baseline context. The files moved: `ux-console-idiom` (~1,650 words), `frontend-patterns` (~1,235), `ux-pattern-registry` (~590), `versioning` (~580), `api-contract-discipline` (~440), `naming-conventions` (~115). Each loads only when its topic comes up.
+
+The export rewrites references to moved files to their new `.claude/` path and appends an index of on-demand rules to `CLAUDE.md`, so the agent can still find them. An unknown mode falls back to `CLAUDE.md` with a warning; an `auto` file without a `description:` stops the export. Known limit: a path rule does not load when a matching file is changed by a shell command. To go back to the old single-file output, run `KR_CLAUDE_EXPORT=full ./scripts/export-to-claude.sh`.
+
 ### Customization Points
 
 All steering files above are managed and overwritten on upgrade. Project-specific settings go in one file:
@@ -335,6 +361,32 @@ Hooks fire automatically on file edits or before tool use. They live in `.kiro/h
 | Empty Catch Detector | `.py`/`.ts`/`.js` edited | Catches empty `except: pass` and `catch {}` blocks. Zero false positives — an empty catch is always wrong. |
 | Deprecated Pattern Detect | `.py`/`.ts`/`.js` edited | Catches `datetime.utcnow()`, `window.alert()`, `var` keyword, excessive `console.log`. Configurable pattern list. |
 | Chokepoint Auto-Promote | `chokepoint-log.md` edited | Agent-powered: counts entries per category, drafts steering rule promotion when 3+ share a pattern. |
+| Test Quality Hint *(unreleased)* | Test file saved (`tests/`, `test/`, `*.test.ts`, `*.test.tsx`, `*.spec.ts`) | Runs [Lacuna](#test-quality-hints-with-lacuna) on the saved file and prints up to 3 test-quality hints. Never blocks. Silent when the file is clean or Lacuna is not installed. |
+
+**Hints are instructions, not noise.** Several hooks print a hint instead of blocking. `agent-boundaries.md` (the shortest always-on file) tells the agent what to do with one: *"When a gate or hook prints a hint, apply its fix. Never weaken, skip or delete a test to make the hint go away."* *(Unreleased.)*
+
+## Test-Quality Hints with Lacuna
+
+> **Unreleased** - lands in the next tagged release. See [docs/changelogs/CHANGELOG.md](docs/changelogs/CHANGELOG.md).
+
+[Lacuna](https://github.com/sourjya/lacuna-mcp-server) audits a codebase for testing gaps: missing negative-path tests, weak assertions, brittle, slow or redundant tests. It ships as an MCP server (`lacuna-mcp-server`) for guided audits and as a model-free CLI (`lacuna scan`) for hooks and CI. The scan calls no model and writes its results to `.lacuna/findings.json`.
+
+kiro-rails uses it in two places:
+
+- **On save** - the `test-quality-hint` hook (`.kiro/hooks/test-quality-hint.json`) runs `lacuna scan --file <saved file> --format hints --max-hints 3` when you save a test file. The agent sees at most three hints and fixes them while the test is still open. The hook never blocks, and does nothing if `lacuna` is not on your `PATH`. The Claude Code export carries it too.
+- **In review** - `/review-test-quality` (`.kiro/prompts/review-test-quality.md`) reads `.lacuna/findings.json` first when it exists. It cites each finding's fingerprint as evidence, verifies what Lacuna already found, and builds on it instead of re-deriving it.
+
+**Install Lacuna** (needs [uv](https://docs.astral.sh/uv/getting-started/installation/)):
+
+```bash
+# CLI: puts `lacuna` (and `lacuna-mcp-server`) on your PATH for the hook
+uv tool install git+https://github.com/sourjya/lacuna-mcp-server.git
+
+# Optional: write .lacuna/findings.json for /review-test-quality
+lacuna scan .
+```
+
+For guided audits in chat, also add the MCP server to `.kiro/settings/mcp.json` - see the [Lacuna README](https://github.com/sourjya/lacuna-mcp-server#quick-start) for the config. kiro-rails works the same without Lacuna; the hook just stays silent.
 
 ## Development Workflow
 
