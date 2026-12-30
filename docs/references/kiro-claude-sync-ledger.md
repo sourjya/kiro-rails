@@ -27,18 +27,18 @@ on the Claude side.
 | `documentation-standards.md` | `d7868a4cad3c` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
 | `error-handling-performance.md` | `4bdf2aebc633` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
 | `frontend-patterns.md` | `a0be1c9f4a81` | `rules/frontend-patterns.md` | adapted | fileMatch; Claude path rule, `paths` from `fileMatchPattern`; loads on read/edit of a matching file |
-| `git-and-focus-discipline.md` | `c78be26863d8` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `git-and-focus-discipline.md` | `7708361bdc05` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
 | `import-path-rules.md` | `c8eb8d808924` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
 | `naming-conventions.md` | `a54b32a701fd` | `skills/naming-conventions/SKILL.md` | adapted | auto; Claude skill, `name` from file name, `description` kept; loads when relevant |
-| `project-conventions.md` | `b7c0bbd5582d` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `project-conventions.md` | `1d99bfff531d` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
 | `reusable-architecture.md` | `2553aea5d379` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
 | `review-policy.md` | `09740ee32b8c` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
-| `session-isolation.md` | `f06d8e528568` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
+| `session-isolation.md` | `0139d6c72f41` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
 | `testing-standards.md` | `2e861aac78d4` | `CLAUDE.md` | adapted | always; concatenated, front matter stripped; cross-refs rewritten |
 | `user-project-overrides.md` | `6180c477732e` | `CLAUDE.md` | adapted | always; concatenated first; the only steering file meant to be edited |
 | `ux-console-idiom.md` | `288904d8c274` | `reference/ux-console-idiom.md` | adapted | manual; no front matter; loads only when a command or the user points to it |
 | `ux-pattern-registry.md` | `9c067962d36a` | `reference/ux-pattern-registry.md` | adapted | manual; no front matter; loads only when a command or the user points to it |
-| `versioning.md` | `ab3fd6cceec2` | `skills/versioning/SKILL.md` | adapted | auto; Claude skill, `name` from file name, `description` kept; loads when relevant |
+| `versioning.md` | `023c3014d361` | `skills/versioning/SKILL.md` | adapted | auto; Claude skill, `name` from file name, `description` kept; loads when relevant |
 
 **Known limit (KRL-92):** a path rule (`rules/`) loads when the agent reads or
 edits a matching file with Claude's file tools. It does NOT load when the agent

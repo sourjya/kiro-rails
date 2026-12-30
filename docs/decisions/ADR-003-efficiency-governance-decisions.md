@@ -5,7 +5,7 @@
 | **Status** | Proposed - decisions D1-D4 dispositioned; implementation not approved |
 | **Date** | 2026-12-12 |
 | **Decision Makers** | Operator (dispositions); agent (author) |
-| **Ticket** | KRL-56 (linked: KRL-57 / EXP-055) |
+| **Ticket** | task 56 (linked: task 57 / EXP-055) |
 | **Proposal** | [exp-054a-efficiency-governance-proposal.md](../ideas/exp-054a-efficiency-governance-proposal.md) |
 | **Benchmark** | [exp-054a-benchmark-plan.md](../testing/exp-054a-benchmark-plan.md) |
 
@@ -74,6 +74,6 @@ Nothing in these dispositions authorizes pushing the public branch.
 
 ## Links
 
-- Delivery and verification governance: [exp-055 proposal](../ideas/exp-055-delivery-verification-governance-proposal.md) (KRL-57)
+- Delivery and verification governance: [exp-055 proposal](../ideas/exp-055-delivery-verification-governance-proposal.md)
 - Adapter assessment: [native adapter compatibility](../references/native-adapter-compatibility-exp-054a-055.md)
 - Related research: R3, R6, R9 in [kiro-rails-improvement-recommendations-2026-07.md](../references/kiro-rails-improvement-recommendations-2026-07.md)

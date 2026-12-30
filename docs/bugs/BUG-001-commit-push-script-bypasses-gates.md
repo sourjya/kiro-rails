@@ -5,7 +5,7 @@
 | Field | Value |
 |-------|-------|
 | **ID** | BUG-001 |
-| **Ticket** | KRL-58 |
+| **Ticket** | task 58 |
 | **Severity** | High |
 | **Status** | FIXED (pending merge) |
 | **Category** | Gate bypass / branch protection |
@@ -68,9 +68,9 @@ Searched the whole repo (`git grep`) for `--no-verify`, `push origin main`,
 | `scripts/git-commit-push.sh` | Reported instance | Fixed |
 | `.kiro/steering/git-and-focus-discipline.md` Part 4 | Described the script as "commit, merge to main, push"; step 2 used `git add -A` | Fixed |
 | `README.md` (2 places) | Same description | Fixed |
-| `.claude/CLAUDE.md` | Generated copy of the steering | Regenerated (separate commit; see KRL-76) |
-| `.kiro/steering/versioning.md` step 8, `docs/runbooks/release-process.md` step 7 | Release pushes `main` directly (`git push origin main --tags`) | **Not changed here.** No hook bypass, but it is a direct push to `main`. Release flow is redesigned in EXP-055 "Deploy deliberately" (KRL-57 / KRL-73). Flagged to the operator. |
-| `git-and-focus-discipline.md` Part 3 checkpoint `git add -A && git commit -m "checkpoint: ..."` | Sweeping stage, but deliberately labeled checkpoint commits | Kept; revisit in the P2c consolidation (KRL-66) |
+| `.claude/CLAUDE.md` | Generated copy of the steering | Regenerated (separate commit; see task 76) |
+| `.kiro/steering/versioning.md` step 8, `docs/runbooks/release-process.md` step 7 | Release pushes `main` directly (`git push origin main --tags`) | **Not changed here.** No hook bypass, but it is a direct push to `main`. Release flow is redesigned in EXP-055 "Deploy deliberately" (task 57 / task 73). Flagged to the operator. |
+| `git-and-focus-discipline.md` Part 3 checkpoint `git add -A && git commit -m "checkpoint: ..."` | Sweeping stage, but deliberately labeled checkpoint commits | Kept; revisit in the P2c consolidation |
 | Security hooks matching `git-commit-push.sh` | Still match the script name | No change needed |
 | `install.sh`, `install.ps1` | Copy the script; no bypass of their own | No change needed |
 

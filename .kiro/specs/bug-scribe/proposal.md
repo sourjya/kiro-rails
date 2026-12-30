@@ -30,8 +30,8 @@ The developer's workflow becomes: write the fix, add `# bug: CATEGORY — descri
 
 **Out of scope:**
 - Auto-generating regression test bodies (TDD mandate already handles the requirement)
-- Integration with Tactiq tickets (future enhancement)
-- Auto-running variant searches (separate ticket in KRL-18 Hook Automation Sweep)
+- Integration with the issue tracker tickets (future enhancement)
+- Auto-running variant searches (separate ticket in the Hook Automation Sweep)
 
 ## Success Criteria
 

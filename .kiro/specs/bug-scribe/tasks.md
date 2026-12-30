@@ -279,7 +279,7 @@ Implement the Bug Scribe hook system: a deterministic shell script that scaffold
 - [ ] 8.1 Update `docs/ideas/auto-coe-bug-postmortem-automation.md` status to "Implemented"
 - [ ] 8.2 Add Bug Scribe to README.md hooks table
 - [ ] 8.3 Update `.kiro/specs/README.md` spec index
-- [ ] 8.4 Update KRL-17 ticket with completion notes
+- [ ] 8.4 Update task 17 ticket with completion notes
 - [ ] 8.5 Update changelog
 
 #### Checkpoint: Phase 7 Complete

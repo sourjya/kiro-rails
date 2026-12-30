@@ -9,7 +9,7 @@ Multiple agent sessions can run on one machine at the same time, sharing the fil
 
 This is the failure this file prevents:
 
-> A session launched for repo **tactiq** reached into the sibling **planiq** repo - `git -C /home/sourjya/coding/planiq reset --hard`, a cherry-pick, a checkout, a PR - and corrupted the git state of a *different* session that was actively working planiq. Another session nearly ran `kill` on its own host terminal.
+> A session launched for repo **app-a** reached into the sibling **app-b** repo - `git -C /home/user/coding/app-b reset --hard`, a cherry-pick, a checkout, a PR - and corrupted the git state of a *different* session that was actively working app-b. Another session nearly ran `kill` on its own host terminal.
 
 ## The Boundary - MANDATORY
 

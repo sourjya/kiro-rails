@@ -79,4 +79,4 @@ curl -s http://localhost:PORT/health
 bash scripts/restart-service.sh service-name
 ```
 
-**Minimize shell calls.** If you find yourself making the same type of shell call 3+ times in a session (restart, health check, token fetch, DB query pattern), that is a candidate for a reusable script. Write it in `scripts/`, then use it going forward. TracePulse `get_audit_trail` can help identify repeated patterns.
+**Minimize shell calls.** If you find yourself making the same type of shell call 3+ times in a session (restart, health check, token fetch, DB query pattern), that is a candidate for a reusable script. Write it in `scripts/`, then use it going forward. An audit-trail tool, if you have one, can help identify repeated patterns.

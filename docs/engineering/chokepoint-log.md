@@ -24,7 +24,7 @@ When a pattern appears 3+ times, promote it to a steering rule per `.kiro/steeri
 ### CP-003: branch-check --status reported a new branch as MERGED-ALIVE on the real repo | scripts/branch-check.sh | attempt #2 | gap: tests used a tiny history, so a pipefail + grep -q SIGPIPE false negative never showed
 
 - **Date:** 2026-12-12
-- **Ticket:** KRL-72
+- **Ticket:** task 72
 - **Root cause:** `git rev-list ... | grep -qx` exits early on a long history; rev-list gets SIGPIPE and `set -o pipefail` makes the pipeline false.
 - **Resolution:** read the whole list (`[ -n "$(... | grep -x ...)" ]`) and add a 400-commit test that failed on the old line.
 - **Pattern:** PIPEFAIL_SIGPIPE (new category: early-exit reader in a pipefail pipeline)
@@ -34,7 +34,7 @@ When a pattern appears 3+ times, promote it to a steering rule per `.kiro/steeri
 ### CP-004: allow_absent subset rule did not fire | scripts/verification-policy-check.sh | attempt #2 | gap: jq `$x | index(.)` rebinds `.` to $x, so the entry was never compared
 
 - **Date:** 2026-12-12
-- **Ticket:** KRL-57
+- **Ticket:** task 57
 - **Root cause:** inside `$req | index(.)` the dot is `$req`, so the check compared the list with itself.
 - **Resolution:** bind the entry first (`. as $c | ($req | index($c))`); the two 1.1 fixtures that failed now pass.
 - **Pattern:** JQ_CONTEXT (new category: `.` rebound inside a pipe)
@@ -44,7 +44,7 @@ When a pattern appears 3+ times, promote it to a steering rule per `.kiro/steeri
 ### CP-005: claude-guard-bash.sh still fails open on large commands after the here-string fix | scripts/claude-guard-bash.sh | attempt #2 | gap: SIGPIPE was assumed, not proven, as the cause
 
 - **Date:** 2026-12-12
-- **Ticket:** KRL-87
+- **Ticket:** task 87
 - **Root cause:** two test-harness faults hid the real behaviour: `jq --arg` with a 200 KB value fails ("Argument list too long") so the event was empty, and a single-line filler never leaves unread input (grep reads whole lines). The guard bug itself is real only for large multi-line commands.
 - **Resolution:** event built with `jq -Rs` from a file; multi-line filler; the old guard fails both large cases and the here-string fix passes them.
 - **Pattern:** TEST_HARNESS (a failing test that failed for the wrong reason)

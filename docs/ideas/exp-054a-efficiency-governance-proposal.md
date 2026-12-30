@@ -4,10 +4,10 @@
 |---|---|
 | Research program | KR-R01 |
 | Experiment | EXP-054A |
-| Ticket | KRL-56 |
+| Ticket | task 56 |
 | Status | Proposal, revision 2 - D1-D4 dispositioned in [ADR-003](../decisions/ADR-003-efficiency-governance-decisions.md); no implementation until approved |
 | Date | 2026-12-12 (rev 1 `4f2a565`; rev 2 same day) |
-| Linked | EXP-055 delivery and verification governance (KRL-57) |
+| Linked | EXP-055 delivery and verification governance |
 | Upstream reviewed | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) at commit `4b36f09c2754e7663f93afe1ee8b79b684e59356` (v5.4.0, MIT) |
 | Benchmark plan | [docs/testing/exp-054a-benchmark-plan.md](../testing/exp-054a-benchmark-plan.md) |
 | Related | R6 steering diet, R9 rails-bench, R3 polarity audit in [kiro-rails-improvement-recommendations-2026-07.md](../references/kiro-rails-improvement-recommendations-2026-07.md) |
@@ -123,7 +123,7 @@ Kiro Rails wins every conflict below. The proposal imports nothing that lowers a
 | C1 | "One small test or an assert self-check" for non-trivial logic; trivial changes need none. | TDD RED first, positive **and** negative tests, 80% new-code coverage, regression tests named after bugs. | **Do not import.** Ponytail's test rule is weaker. Keep Kiro Rails TDD. Ponytail's mutation-testing idea is reused only as a benchmark instrument. |
 | C2 | "No abstraction, wrapper, type conversion, option, config ... nobody asked for." | Infrastructure Abstraction is MANDATORY (every external dependency behind an interface); ZERO embedded literals (constants modules). | Ladder applies to **unrequested** abstraction only. Mandated adapters and constants are "asked for" by governance. State this in one sentence in the new module. |
 | C3 | "Comment only the why, in one line." | Code Commenting Standards: docstrings on every module, class, method, property. | **Do not import.** Commenting cost becomes a benchmark ablation (does it pay for itself?), not a rule change. |
-| C4 | `shortcut: <limit>, <when to upgrade>` comments, harvested by `/ponytail-debt`. | Deferred work must trace to a ticket; `TODO(ticket)` convention; no ad-hoc work. | Adopt the marker only with a ticket: `shortcut(KRL-123): <limit>, <upgrade trigger>`. No separate debt ledger; tickets are the ledger. |
+| C4 | `shortcut: <limit>, <when to upgrade>` comments, harvested by `/ponytail-debt`. | Deferred work must trace to a ticket; `TODO(ticket)` convention; no ad-hoc work. | Adopt the marker only with a ticket: `shortcut: <limit>, <upgrade trigger>`. No separate debt ledger; tickets are the ledger. |
 | C5 | Levels `lite` / `full` / `ultra` / `off`, switchable per session. | "No step is optional." A standing grant never lowers the bar. | **Do not import levels.** One behaviour, always on. A "lite" switch is a gate-lowering knob. |
 | C6 | Reply ends with "one or two lines". | Definition of Done, Knowledge Linkback, evidence requirements (quote CI run IDs, test counts). | Keep the footer as a **required element**, not a length cap. Evidence lines are never cut for brevity. |
 | C7 | Benchmark disables Bash. | Verification is mandatory; agents must run tests. | Our benchmark enables tools and **measures** verification. |

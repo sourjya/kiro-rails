@@ -1,4 +1,4 @@
-Vendored from TracePulse PR #40 (schema 1.1), commit 2120232, 2026-12-12. Previously PR #30 at 388fb4f (schema 1.0).
-TracePulse owns these files. Refresh by copying schemas/fixtures/verification-policy/ and schemas/verification-policy.schema.json again and updating this commit id.
+Vendored from the upstream verification tool's PR #40 (schema 1.1), commit 2120232, 2026-12-12. Previously PR #30 at 388fb4f (schema 1.0).
+The upstream verification tool owns these files. Refresh by copying schemas/fixtures/verification-policy/ and schemas/verification-policy.schema.json again and updating this commit id.
 manifest.json sha256: a0c35d6ea43c9b6dcb8547f365ba850eea30977b613531d5e56ca3a021323bee
 schema sha256: cd9b1832aa4a4c6db6916a090136d3fdf15f0a20290496915a8ffeb08ec2d7b0

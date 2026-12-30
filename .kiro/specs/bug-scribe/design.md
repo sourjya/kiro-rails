@@ -138,7 +138,7 @@ docs/engineering/
 
 ## Template Modification
 
-Each bug doc is a **self-contained, importable ticket** — everything needed to understand the bug, its fix, and its lessons in one document. Structured for direct import into Tactiq or any ticket system.
+Each bug doc is a **self-contained, importable ticket** — everything needed to understand the bug, its fix, and its lessons in one document. Structured for direct import into the issue tracker or any ticket system.
 
 ### After (with placeholders — the importable unit)
 
@@ -221,7 +221,7 @@ Each bug doc is a **self-contained, importable ticket** — everything needed to
 
 ### Why "importable unit"
 
-Each bug doc should be directly importable as a ticket into Tactiq (or any system) without additional context. The document contains:
+Each bug doc should be directly importable as a ticket into the issue tracker (or any system) without additional context. The document contains:
 
 - **What went wrong** (Problem + Code Context)
 - **Why it went wrong** (Root Cause)
@@ -230,7 +230,7 @@ Each bug doc should be directly importable as a ticket into Tactiq (or any syste
 - **How to prevent recurrence** (Regression Tests + Variant Search + Lessons)
 - **Full lifecycle** (Timeline)
 
-A future `bug-scribe.sh import` subcommand could push this directly to Tactiq via MCP:
+A future `bug-scribe.sh import` subcommand could push this directly to the issue tracker via MCP:
 ```bash
 scripts/bug-scribe.sh import docs/bugs/BUG-042-type-mismatch.md
 # → creates a ticket with title, description, labels, and all fields populated

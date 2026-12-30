@@ -3,7 +3,7 @@
 **Date:** 2026-07-18
 **Status:** Accepted
 **Deciders:** Sourjya S. Sen
-**Ticket:** KRL-18
+**Ticket:** task 18
 
 ---
 
@@ -180,7 +180,7 @@ Sub-tickets below track each individual concern.
 
 ## Cross-references
 
-- KRL-18: Hook Automation Sweep (parent ticket)
+- Hook Automation Sweep (parent ticket)
 - `docs/ideas/hook-automation-sweep-report.md`: implementation plan
 - `docs/ideas/hook-automation-sweep-remind-to-act.md`: original idea doc
 - ADR-001: Git Commit/PR Discipline (related — that ADR drove `branch-hygiene-check`)

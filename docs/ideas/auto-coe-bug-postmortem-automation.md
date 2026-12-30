@@ -416,7 +416,7 @@ This is a separate idea doc / spec once Auto-COE proves the pattern works.
 
 3. **Test skeleton language detection** — the shell script needs to pick the right test framework. Could read from `user-project-overrides.md` or detect from existing test files.
 
-4. **Integration with Tactiq** — should Auto-COE also create/update a ticket? Or is the bug doc sufficient?
+4. **Integration with the issue tracker** — should Auto-COE also create/update a ticket? Or is the bug doc sufficient?
 
 5. **Git hook vs Kiro hook** — the deterministic part could also be a git pre-commit hook for non-Kiro users. Worth shipping both?
 

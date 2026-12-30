@@ -56,7 +56,7 @@ install.ps1   -> $CurrentVersion = "0.18.0"
 ```
 
 (These drifted to 0.15.0 while tags reached 0.17.3 precisely because this list did
-not name them - KRL-13. A version reference not on this list is one that silently
+not name them. A version reference not on this list is one that silently
 never gets bumped.) If you fork kiro-rails into a project WITH a build manifest, add
 `pyproject.toml` / `package.json` here too; if you strip the installers, remove this
 block rather than pointing the checklist at a file that does not exist.

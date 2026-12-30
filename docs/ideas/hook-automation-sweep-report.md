@@ -1,7 +1,7 @@
-# KRL-18: Hook Automation Sweep — Triangulation Report & Implementation Plan
+# Hook Automation Sweep — Triangulation Report & Implementation Plan
 
 **Date:** 2026-07-18
-**Ticket:** KRL-18
+**Ticket:** task 18
 **Status:** Planning
 
 ---

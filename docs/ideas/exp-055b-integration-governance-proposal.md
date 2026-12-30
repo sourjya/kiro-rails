@@ -1,6 +1,6 @@
 # EXP-055B: Intelligent integration, dependency and CI governance (proposal)
 
-Status: APPROVED for planning 2026-12-12. Extends EXP-055 (KRL-57). Research: KR-R01.
+Status: APPROVED for planning 2026-12-12. Extends EXP-055. Research: KR-R01.
 
 ## 0. Triggering incident, as read live (2026-12-12)
 
@@ -22,13 +22,13 @@ Kiro Rails had nothing that checked for a dependent PR before the parent branch 
 | Area | Exists today | Gap |
 |---|---|---|
 | Delivery patterns | EXP-055 section 3: task branch, grouped feature branch, temporary integration branch, trunk with flags, optional release branch | No classification step that picks one; no stacking pattern at all |
-| Divergence control | `scripts/branch-check.sh` (collisions); KRL-72 planned: age, behind-main, ownership, merged-but-alive | Does not know about PRs, bases, dependents |
-| Verification tiers | EXP-055 section 4, V0 to V4; KRL-71 planned `verify-tier.sh` | Tiers are per change, not per stack or batch |
-| Evidence reuse | EXP-055 section 5; the verification runner Phase 2 receipts; KRL-57 conformance check merged (PR #11); KRL-74 advisory wiring | Receipts not tied to a changing integration base |
-| CI cost | EXP-055 section 6.2; KRL-73 templates (ask-first); KRL-77 docs-only ride-along | No stack-aware schedule; KRL-77 is absolute, needs a "blocked consumer" exception |
+| Divergence control | `scripts/branch-check.sh` (collisions); task 72 planned: age, behind-main, ownership, merged-but-alive | Does not know about PRs, bases, dependents |
+| Verification tiers | EXP-055 section 4, V0 to V4; task 71 planned `verify-tier.sh` | Tiers are per change, not per stack or batch |
+| Evidence reuse | EXP-055 section 5; the verification runner Phase 2 receipts; task 57 conformance check merged (PR #11); task 74 advisory wiring | Receipts not tied to a changing integration base |
+| CI cost | EXP-055 section 6.2; task 73 templates (ask-first); task 77 docs-only ride-along | No stack-aware schedule; task 77 is absolute, needs a "blocked consumer" exception |
 | Release separation | EXP-055 section 6.1 separates moments | No per-repo map of which merge starts a deploy or publish |
 | Dependencies | the ticket tracker tickets have links; GitHub PRs have bases | Nothing joins them into one graph |
-| Safety rules | Never force-push main; merge commit for multi-ticket PRs; never rebase-merge (KRL-57 reply) | Silent on rebasing feature branches inside a stack |
+| Safety rules | Never force-push main; merge commit for multi-ticket PRs; never rebase-merge (task 57 reply) | Silent on rebasing feature branches inside a stack |
 
 ## 2. Work classification and integration decision matrix
 
@@ -36,12 +36,12 @@ Classify before branching. Inputs are deterministic: the ticket tracker links, `
 
 | Class | Signal | Branch | Integration | Min tier at merge |
 |---|---|---|---|---|
-| Independent | no open dependency, no shared files with open branches | new task branch from main | own PR, merge when green | per diff (KRL-71) |
+| Independent | no open dependency, no shared files with open branches | new task branch from main | own PR, merge when green | per diff |
 | Sequential, one deliverable | same ticket or spec, ordered tasks | reuse one feature branch | one PR at the end | per diff, highest task |
 | Independently mergeable prerequisite | a contract, schema, fixture or lib that another ticket or repo needs | own branch from main | **merge first**, before dependents | V2 |
 | Dependent, separate review | needs the prerequisite and its own reviewer | branch from main after prerequisite merges; else managed stack | own PR | V2 |
 | Atomic | parts unsafe to merge alone (schema + migration + caller) | one branch | one PR | highest of parts |
-| Docs and minor maintenance | docs-class paths only | ride along (KRL-77) | next code push or batch | V0 |
+| Docs and minor maintenance | docs-class paths only | ride along | next code push or batch | V0 |
 | Urgent security fix | security label or SRR finding | fix branch from main | own PR now, skips batching, never skips checks | V2, plus security review |
 | Experimental | spike label | branch never merged as is | no PR to main; promote by new branch | none |
 
@@ -131,7 +131,7 @@ the ticket tracker). Fields:
 
 ```json
 { "schema": "kiro-rails.integration-advice/1",
-  "work_unit": "KRL-nn", "classification": "independently_mergeable_prerequisite",
+  "work_unit": "task nn", "classification": "independently_mergeable_prerequisite",
   "branch": {"name": "...", "head": "<sha>", "base": "main", "behind_main": 0, "age_days": 1},
   "pr": {"number": 12, "state": "open", "base": "main", "approved": false, "checks": "pending"},
   "dependencies": {"blocks": ["RUN-nn"], "blocked_by": [], "open_dependents": []},
@@ -155,7 +155,7 @@ Delay cost counts blocked tickets and repos; it is not a money figure.
 |---|---|---|
 | Is evidence valid for head H on base B? | receipt query by head sha, base sha, check id | asks; never stores receipts |
 | Base change invalidates evidence | receipts record base sha (`stack.base.sha` in CI) | treats a base change as stale |
-| Origin | `local`, `ci`, `reviewer` (agreed, KRL-57) | maps tier to origin |
+| Origin | `local`, `ci`, `reviewer` (agreed, task 57) | maps tier to origin |
 | Freshness | `max_age_hours` from policy | sets it per profile |
 
 Ask the verification runner: does the receipt input identity include the **merge base** with the target, or
@@ -174,7 +174,7 @@ One scenario file per case, each with a negative and a positive test:
 | 4 | child holds parent files | `contaminated`, merge refused |
 | 5 | prerequisite blocks another repo | classified prerequisite; merge-first advice |
 | 6 | docs-only prerequisite with blocked consumer | push allowed with named blocker |
-| 7 | docs-only, no blocker | ride-along (KRL-77) |
+| 7 | docs-only, no blocker | ride-along |
 | 8 | sequential tasks one branch | one PR, highest tier |
 | 9 | two open branches touch same files | collision warning (branch-check) |
 | 10 | superseded run | cancel config present in template |
@@ -186,14 +186,14 @@ One scenario file per case, each with a negative and a positive test:
 
 | Ticket | Title | Priority | Depends on |
 |---|---|---|---|
-| **amend KRL-77** | add "blocked consumer" exception (named ticket) | high | - |
-| **amend KRL-72** | add PR awareness: open dependents, orphan risk, contaminated diff | high | - |
-| **KRL-82** | pre-deletion guard: refuse deleting a branch that is an open PR base (hook + script) | high | KRL-72 |
-| **KRL-83** | `integration-advice.sh` receipt (section 7), read-only | medium | KRL-71, KRL-72 |
-| **KRL-84** | work-classification rule in steering (section 2), one module, no duplication | medium | KRL-64/65 routing |
-| **amend KRL-73** | stack-aware jobs, always-report required checks, per-repo `release_triggers` | medium | - |
-| **amend KRL-74** | base sha in evidence validity | medium | the verification runner answer |
-| **KRL-85** (ADR) | native stacked PR pilot decision (section 4) | low | ADR first |
+| **amend task 77** | add "blocked consumer" exception (named ticket) | high | - |
+| **amend task 72** | add PR awareness: open dependents, orphan risk, contaminated diff | high | - |
+| **task 82** | pre-deletion guard: refuse deleting a branch that is an open PR base (hook + script) | high | task 72 |
+| **task 83** | `integration-advice.sh` receipt (section 7), read-only | medium | task 71, task 72 |
+| **task 84** | work-classification rule in steering (section 2), one module, no duplication | medium | task 64/65 routing |
+| **amend task 73** | stack-aware jobs, always-report required checks, per-repo `release_triggers` | medium | - |
+| **amend task 74** | base sha in evidence validity | medium | the verification runner answer |
+| **task 85** (ADR) | native stacked PR pilot decision (section 4) | low | ADR first |
 
 ## 11. Research metrics and pilot
 

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Tickets | KRL-56 (EXP-054A), KRL-57 (EXP-055) |
+| Tickets | task 56 (EXP-054A), task 57 (EXP-055) |
 | Date | 2026-12-12 |
 | Status | Assessment. Cells marked **unverified** must be checked in benchmark Stage 0 (T0) before any adapter relies on them. |
 
@@ -37,7 +37,7 @@ to observe until enforcement criteria are met.
 | Subagent injection | Agents inherit steering (**in repo**) | `SubagentStart` (**upstream**) | **unverified** | Inherits `AGENTS.md` (**upstream**) |
 | Prompt-submit hook | `userPromptSubmit` (**in repo**) | `UserPromptSubmit` (**upstream**) | `UserPromptSubmit` (**upstream**) | Plugin command hooks (**upstream**) |
 | Pre-tool hook | `PreToolUse` in `.kiro/hooks/*.json` (**verified** live, Kiro CLI 3.10.2, 2026-12-12) | `PreToolUse` (**in repo**: `.claude/hooks/guard-bash.sh`) | **unverified** | **unverified** |
-| Pre-tool hook exit 2 blocks the call | **Yes, verified** live (Kiro CLI 3.10.2, 2026-12-12, KRL-82): with a `command` hook on `^(execute_bash\|execute_pwsh)$` exiting 2, the shell call did not run and the agent reported "blocked by hook"; the same hook exiting 0 let it run (positive control). Trap: the blocked agent then tried another tool (`fs_write`) to reach the same goal, which only trust settings stopped. A shell-only guard does not cover other tools. | Yes, exit 2 (**vendor docs**) | **unverified** | **unverified** |
+| Pre-tool hook exit 2 blocks the call | **Yes, verified** live (Kiro CLI 3.10.2, 2026-12-12, task 82): with a `command` hook on `^(execute_bash\|execute_pwsh)$` exiting 2, the shell call did not run and the agent reported "blocked by hook"; the same hook exiting 0 let it run (positive control). Trap: the blocked agent then tried another tool (`fs_write`) to reach the same goal, which only trust settings stopped. A shell-only guard does not cover other tools. | Yes, exit 2 (**vendor docs**) | **unverified** | **unverified** |
 | Stop / turn-end event | `agentStop` (**in repo**: `commit-checkpoint-on-stop`) | `Stop` (**vendor docs**) | **unverified** | idle/session event **unverified** |
 | Can the stop hook block? | **unverified** (in-repo use is `askAgent`, advisory) | Yes, `decision: block` with reason; `stop_hook_active` flag for loop guard (**vendor docs**) | **unverified** | **unverified** |
 | Model + effort visible to telemetry | **unverified** | Model in transcript (**vendor docs**) | `turn_context` model and effort in rollout files (verified in Rails Profiler join-feasibility review) | **unverified** |

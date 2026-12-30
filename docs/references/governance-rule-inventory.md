@@ -1,12 +1,12 @@
-# Governance rule inventory (KRL-60, P1a)
+# Governance rule inventory (task 60, P1a)
 
 | Field | Value |
 |---|---|
-| Ticket | KRL-60 (child of KRL-59, progressive governance loading) |
+| Ticket | task 60 (child of task 59, progressive governance loading) |
 | Date | 2026-12-12 |
 | Data | [governance-rule-inventory.tsv](governance-rule-inventory.tsv) - one row per unit: `id, layer, module, trigger, mandatory, notes` |
 | Tool | `scripts/governance-inventory.sh` lists units; `--check` proves the TSV covers all of them (tests: `tests/unit/test_governance_inventory.sh`) |
-| Status | Proposed classification. Final module boundaries are set in P2c (KRL-66). |
+| Status | Proposed classification. Final module boundaries are set in P2c. |
 
 Re-check coverage at any time:
 
@@ -28,7 +28,7 @@ Result on 2026-12-12: `units=231 problems=0`.
 
 `mandatory` values: `yes` (a rule an agent must follow when the trigger applies), `no` (guidance, intro or reference text), `config` (project settings), `enforcement` (a hook), `on-demand` (a review prompt or skill run when needed).
 
-## 2. Layers (KRL-59)
+## 2. Layers
 
 | Layer | Meaning | Steering units | Steering words |
 |---|---|---|---|
@@ -42,11 +42,11 @@ Today every steering word except the 4 manual/fileMatch files is resident in Kir
 (about 14.2k words), and every word is resident in the generated Claude and Codex
 files (about 17.9k words).
 
-Indicative effect (word counts, not tokens; tokens are measured in KRL-62):
+Indicative effect (word counts, not tokens; tokens are measured in task 62):
 
 | Situation | Loaded under progressive loading |
 |---|---|
-| Any session (L0 + L1) | ~2.2k words before kernel compression; target ~1.2k after KRL-64 |
+| Any session (L0 + L1) | ~2.2k words before kernel compression; target ~1.2k after task 64 |
 | Plus implementation work | + up to 4.6k (largest module; compression candidates noted in the TSV) |
 | Plus a UI task | + 1.5k frontend-ui, rubric only on demand |
 | Release task | + 0.6k release, + review tier as needed |
@@ -58,7 +58,7 @@ database 0.4k, API 0.4k), and from phase modules that apply only at one moment
 
 ## 3. Findings
 
-### 3.1 Duplicates (consolidate in P2c, KRL-66)
+### 3.1 Duplicates (consolidate in P2c, task 66)
 
 | Rule | Appears in |
 |---|---|
@@ -84,7 +84,7 @@ database 0.4k, API 0.4k), and from phase modules that apply only at one moment
 
 | Rule | Conflict | Resolved by |
 |---|---|---|
-| `git-and-focus#core-principle` (one task, one branch, merge to main) | EXP-055 delivery patterns | Motto in kernel (KRL-64), integration module rewrite |
+| `git-and-focus#core-principle` (one task, one branch, merge to main) | EXP-055 delivery patterns | Motto in kernel, integration module rewrite |
 | `git-and-focus` Part 6 Definition of Done step 5 (merge per task) | EXP-055 K2 | Split task-done vs integrated |
 | `git-and-focus` Part 8 ("never start Phase 2 before Phase 1 is merged") | EXP-055 integration branches | Scope to task branches |
 | `agent-boundaries` Always #4 (merge-and-delete as one motion) | Feature streams | "Retire when integrated" |
@@ -100,19 +100,19 @@ database 0.4k, API 0.4k), and from phase modules that apply only at one moment
 | public-repositories | nothing | disclosure / internal-name rules before publishing |
 | infrastructure | `review-iac-consistency` prompt only | rules for IaC changes |
 | authentication | `auth-implementation` skill only | trigger rule to load it |
-| ci-cd | `review-cicd-pipeline` prompt only | rules for CI changes, push cadence (KRL-77) |
+| ci-cd | `review-cicd-pipeline` prompt only | rules for CI changes, push cadence |
 | ai-features | `review-ai-agent-surface` prompt only | trigger rule |
 
-### 3.5 Hooks needing verification (KRL-61)
+### 3.5 Hooks needing verification
 
 - `bug-scribe-capture-diff`, `bug-scribe-on-fix`, `bug-scribe-pattern-detect` use a `trigger`/`action` file shape and event names (`fileEdit`, `beforeCommit`) that differ from the other 28 hooks (`when`/`then`, `fileEdited`, `preToolUse`). The Claude exporter already reports them as untranslatable. Whether Kiro runs them is unverified.
-- Exported Claude hooks now act, not remind (KRL-18): `changelog-maintenance` wrote malformed drafts on every commit (fixed: BUG-002 / KRL-76), `variant-search-on-fix-branch` output is noisy, `fix-spiral-detector` appended to the chokepoint log on every prompt (fixed: one entry per branch), `branch-hygiene-check` deletes merged local branches.
+- Exported Claude hooks now act, not remind: `changelog-maintenance` wrote malformed drafts on every commit (fixed: BUG-002 / task 76), `variant-search-on-fix-branch` output is noisy, `fix-spiral-detector` appended to the chokepoint log on every prompt (fixed: one entry per branch), `branch-hygiene-check` deletes merged local branches.
 
 ## 4. Next steps
 
 | Ticket | Uses this inventory for |
 |---|---|
-| KRL-62 (P1c) | Token measurement per layer and per projection |
-| KRL-64 (P2a) | Kernel draft from the 18 L0 units (compress 1.7k to ~0.8k words) |
-| KRL-65 (P2b) | Trigger vocabulary in the `trigger` column becomes the routing schema |
-| KRL-66 (P2c) | Final module boundaries, duplicates removed, gaps filled |
+| task 62 (P1c) | Token measurement per layer and per projection |
+| task 64 (P2a) | Kernel draft from the 18 L0 units (compress 1.7k to ~0.8k words) |
+| task 65 (P2b) | Trigger vocabulary in the `trigger` column becomes the routing schema |
+| task 66 (P2c) | Final module boundaries, duplicates removed, gaps filled |

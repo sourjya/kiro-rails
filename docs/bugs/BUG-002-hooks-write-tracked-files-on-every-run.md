@@ -5,7 +5,7 @@
 | Field | Value |
 |-------|-------|
 | **ID** | BUG-002 |
-| **Ticket** | KRL-76 |
+| **Ticket** | task 76 |
 | **Severity** | Medium |
 | **Status** | FIXED (pending merge) |
 | **Category** | Hook side effects / repository hygiene |
@@ -16,7 +16,7 @@
 
 ## Problem
 
-Once KRL-76 regenerated the stale `.claude/` export, the KRL-18 "remind → act"
+Once task 76 regenerated the stale `.claude/` export, the task 18 "remind → act"
 hooks started running in Claude Code sessions:
 
 1. `changelog-maintenance` ran `scripts/changelog-draft.sh` in **write** mode
@@ -33,7 +33,7 @@ hooks started running in Claude Code sessions:
    `### CP-NNN: Fix spiral detected ...` entry to
    `docs/engineering/chokepoint-log.md` on every prompt.
 
-Observed 4 times during KRL-58/KRL-60 work (changelog); reproduced for the
+Observed 4 times during task 58/task 60 work (changelog); reproduced for the
 chokepoint hook in a test repo.
 
 ## Root Cause
@@ -68,15 +68,15 @@ Checked every hook command in `.kiro/hooks/` for writes (`>>`, `sed -i`, `mv`,
 | `changelog-maintenance` | Wrote draft every commit | **Fixed** |
 | `fix-spiral-detector` | Appended entry every prompt | **Fixed** (same class) |
 | `changelog-consolidation-reminder` | Already `--dry-run` | OK |
-| `branch-hygiene-check` | Deletes merged local branches (`git branch -d`) on prompt | Different class (designed KRL-18 action). Noted for KRL-61 review |
-| `bug-scribe-*` (3) | Write bug docs when a `bug:` marker appears | Designed, marker-triggered; file shape unverified (KRL-61) |
+| `branch-hygiene-check` | Deletes merged local branches (`git branch -d`) on prompt | Different class (designed task 18 action). Noted for task 61 review |
+| `bug-scribe-*` (3) | Write bug docs when a `bug:` marker appears | Designed, marker-triggered; file shape unverified |
 | `import-path-autofix`, `test-file-scaffold` | Edit the edited file / create its test | Designed, same-file scope |
 
 Found 1 additional instance of the defect class (fix-spiral-detector).
 
 Remaining (not fixed here): the Claude export's command matcher is a substring
 grep, so the changelog hook still *prints* a draft for commands that merely
-mention `git commit`. Harmless after this fix; tracked as a KRL-61 note.
+mention `git commit`. Harmless after this fix; tracked as a task 61 note.
 
 ## Regression Tests
 

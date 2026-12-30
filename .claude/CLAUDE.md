@@ -1159,7 +1159,7 @@ hygiene check until an older PR merges, and the re-run costs a full run again.
 **Docs-only pushes ride along.** A push whose changes are all docs, to a branch that already
 exists on the remote, waits for the next code push or batch, because it would re-run the PR's
 CI for docs alone. Exception: a named ticket or repo is blocked on it; add the commit trailer
-`Unblocks: <TICKET>`. `scripts/git-hooks/pre-push` enforces this (KRL-77).
+`Unblocks: <TICKET>`. `scripts/git-hooks/pre-push` enforces this.
 
 ## 4. Start the next piece of work from main
 ```bash
@@ -1489,7 +1489,7 @@ curl -s http://localhost:PORT/health
 bash scripts/restart-service.sh service-name
 ```
 
-**Minimize shell calls.** If you find yourself making the same type of shell call 3+ times in a session (restart, health check, token fetch, DB query pattern), that is a candidate for a reusable script. Write it in `scripts/`, then use it going forward. TracePulse `get_audit_trail` can help identify repeated patterns.
+**Minimize shell calls.** If you find yourself making the same type of shell call 3+ times in a session (restart, health check, token fetch, DB query pattern), that is a candidate for a reusable script. Write it in `scripts/`, then use it going forward. An audit-trail tool, if you have one, can help identify repeated patterns.
 
 
 ---
@@ -1917,7 +1917,7 @@ Multiple agent sessions can run on one machine at the same time, sharing the fil
 
 This is the failure this file prevents:
 
-> A session launched for repo **tactiq** reached into the sibling **planiq** repo - `git -C /home/sourjya/coding/planiq reset --hard`, a cherry-pick, a checkout, a PR - and corrupted the git state of a *different* session that was actively working planiq. Another session nearly ran `kill` on its own host terminal.
+> A session launched for repo **app-a** reached into the sibling **app-b** repo - `git -C /home/user/coding/app-b reset --hard`, a cherry-pick, a checkout, a PR - and corrupted the git state of a *different* session that was actively working app-b. Another session nearly ran `kill` on its own host terminal.
 
 ## The Boundary - MANDATORY
 

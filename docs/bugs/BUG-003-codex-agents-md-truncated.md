@@ -5,9 +5,9 @@
 | Field | Value |
 |-------|-------|
 | **ID** | BUG-003 |
-| **Ticket** | KRL-78 (found in KRL-61) |
+| **Ticket** | task 78 (found in task 61) |
 | **Severity** | High |
-| **Status** | FIXED (interim; full fix KRL-67) - pending merge |
+| **Status** | FIXED (interim; full fix task 67) - pending merge |
 | **Category** | Agent adapter / instruction delivery |
 | **File** | `scripts/export-to-tools.sh` (`export_codex`) |
 | **Reported** | 2026-12-12 |
@@ -57,17 +57,17 @@ Result: 98,189 bytes; inside the first 32,768: the index, overrides, agent
 boundaries, testing standards, session isolation, all of git and focus
 discipline, and the first lines of change discipline.
 
-Full fix: the compact per-agent projection from the routing manifest (KRL-67),
-and contract tests against a capability registry (KRL-79).
+Full fix: the compact per-agent projection from the routing manifest,
+and contract tests against a capability registry.
 
 ## Variant search
 
 | Location | Finding | Action |
 |---|---|---|
 | `export_codex` | Reported instance | Fixed |
-| `export_cursor` (`.cursorrules`), `export_copilot` | Same full concatenation; Cursor and Copilot limits not known | Not changed; limits to be recorded in the capability registry (KRL-79) |
-| `.claude/CLAUDE.md` (2,661 lines) | No truncation, but the Claude docs advise under 200 lines and offer path-scoped `.claude/rules/` | Compact projection (KRL-67) |
-| Generated `AGENTS.md` inside a Kiro workspace | Kiro always loads a root `AGENTS.md` in addition to steering (Kiro steering docs), so a committed export duplicates every rule | README now warns; installer behaviour reviewed in KRL-67 |
+| `export_cursor` (`.cursorrules`), `export_copilot` | Same full concatenation; Cursor and Copilot limits not known | Not changed; limits to be recorded in the capability registry |
+| `.claude/CLAUDE.md` (2,661 lines) | No truncation, but the Claude docs advise under 200 lines and offer path-scoped `.claude/rules/` | Compact projection |
+| Generated `AGENTS.md` inside a Kiro workspace | Kiro always loads a root `AGENTS.md` in addition to steering (Kiro steering docs), so a committed export duplicates every rule | README now warns; installer behaviour reviewed in task 67 |
 
 Found 1 confirmed instance (Codex) plus 3 related risks recorded for follow-up.
 

@@ -4,7 +4,7 @@
 |---|---|
 | Research program | KR-R01 |
 | Experiment | EXP-054A |
-| Ticket | KRL-56 |
+| Ticket | task 56 |
 | Proposal | [docs/ideas/exp-054a-efficiency-governance-proposal.md](../ideas/exp-054a-efficiency-governance-proposal.md) |
 | Status | Pre-registered plan, revision 2 (staged, per [ADR-003](../decisions/ADR-003-efficiency-governance-decisions.md) D3). Not started. No paid inference before the Stage 1 ceiling is approved. |
 | Method lineage | Ponytail agentic benchmark (MIT, (c) 2026 DietrichGebert, commit `4b36f09`) + R9 rails-bench method |
@@ -133,7 +133,7 @@ results and approves (or declines) the next ceiling.
 **Spend checkpoint rule.** Before a paid stage: (1) read live quota in Agent
 Usage; (2) compute the ceiling = cells x measured mean cost per cell for that
 agent (Stage 1 has no measured mean, so its ceiling is the operator's number);
-(3) get operator approval of the ceiling, recorded on KRL-56 with a timestamp;
+(3) get operator approval of the ceiling, recorded on task 56 with a timestamp;
 (4) the harness stops when cumulative spend reaches the ceiling, never after.
 Free-model runs (OpenCode) still record token counts.
 
@@ -158,7 +158,7 @@ Statistics:
 
 | Date | Change | Reason |
 |---|---|---|
-| 2026-12-12 | Plan created | KRL-56 |
+| 2026-12-12 | Plan created | task 56 |
 | 2026-12-12 | Rev 2: staged Stages 0-3 with spend checkpoints; Phase 0 deterministic-first; S7 governance-fidelity probes; observational hook | ADR-003 D2, D3, D4, A4, A7 |
 
 ## 12. Risks

@@ -5,7 +5,7 @@
 | Field | Value |
 |-------|-------|
 | **ID** | BUG-004 |
-| **Ticket** | KRL-80 (found in KRL-61) |
+| **Ticket** | task 80 (found in task 61) |
 | **Severity** | High |
 | **Status** | FIXED (pending merge) |
 | **Fixed** | 2026-12-12 |
@@ -37,7 +37,7 @@ Kiro IDE was not tested.
 
 Kiro changed its hook storage format (`.kiro/hooks/<id>.json`, introduced in IDE
 1.0 and CLI V3). Kiro Rails had no record of agent versions or formats and no
-test against the running agent, so the change went unnoticed (see KRL-79).
+test against the running agent, so the change went unnoticed (see task 79).
 
 ## What the installed engine accepts (read from the local Kiro agent server, kas 3.8.2)
 
@@ -77,7 +77,7 @@ test against the running agent, so the change went unnoticed (see KRL-79).
 ## Plan (tasks)
 
 1. [x] Decisions D1-D3 below - approved 2026-12-12 ("Approve D1, D2 and D3 as recommended").
-2. [x] Probe, one cheap session (14:53 +07, all confirmed - see KRL-80): does `PostFileSave` fire on agent file writes in
+2. [x] Probe, one cheap session (14:53 +07, all confirmed - see task 80): does `PostFileSave` fire on agent file writes in
    the CLI, does the shell matcher match, does an `agent` action inject its prompt,
    is `file_path` on stdin. Without this, 19 of the 31 hooks are converted blind.
 3. [x] RED tests: generated/converted hook files validate against the schema;
@@ -87,7 +87,7 @@ test against the running agent, so the change went unnoticed (see KRL-79).
 5. [x] `export-to-claude.sh` and `governance-inventory.sh` read the new format.
 6. [x] `install.sh` / `install.ps1` install the new files (and handle old ones per D2).
 7. [ ] Live re-check of the 31 converted hooks in Kiro: not run (would need another paid session; the probe covered every trigger/action/matcher kind used).
-8. [x] README "Automated Hooks", changelog, KRL-79 capability registry entry.
+8. [x] README "Automated Hooks", changelog, task 79 capability registry entry.
 
 ## Decisions needed
 

@@ -252,7 +252,7 @@ hygiene check until an older PR merges, and the re-run costs a full run again.
 **Docs-only pushes ride along.** A push whose changes are all docs, to a branch that already
 exists on the remote, waits for the next code push or batch, because it would re-run the PR's
 CI for docs alone. Exception: a named ticket or repo is blocked on it; add the commit trailer
-`Unblocks: <TICKET>`. `scripts/git-hooks/pre-push` enforces this (KRL-77).
+`Unblocks: <TICKET>`. `scripts/git-hooks/pre-push` enforces this.
 
 ## 4. Start the next piece of work from main
 ```bash

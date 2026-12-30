@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | ID | BUG-005 |
-| Ticket | KRL-87 |
+| Ticket | task 87 |
 | Severity | Moderate (a safety control could be bypassed by command size) |
 | Status | FIXED |
-| Found | 2026-12-12, variant search for chokepoint CP-003 (KRL-72) |
+| Found | 2026-12-12, variant search for chokepoint CP-003 |
 | Fixed | 2026-12-12 |
 
 ## Description
@@ -46,4 +46,4 @@ before the RED/GREEN proof.
 
 Checked every `| grep -q` in `scripts/*.sh` and `scripts/lib/*.sh`: `bug-scribe.sh`, `export-to-claude.sh`,
 `git-commit-push.sh`, `governance-inventory.sh` and `push-cadence-guard.sh` feed short single values, which cannot
-leave unread input. `branch-check.sh` was fixed in KRL-72 (CP-003). Found 0 more instances.
+leave unread input. `branch-check.sh` was fixed in task 72 (CP-003). Found 0 more instances.
