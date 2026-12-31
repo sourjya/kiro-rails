@@ -5,7 +5,7 @@ description: "Audit test suite quality: coverage gaps, weak assertions, missing 
 
 ## Step 1: Read Lacuna findings first
 
-If `.lacuna/findings.json` exists, read it before scanning. Cite its fingerprints as evidence for every finding it already reports, and do not re-derive what it already reports: verify those findings and build on them.
+If `.lacuna/findings.json` exists, read it before scanning. Cite its fingerprints as evidence for every finding it already reports, and do not re-derive what it already reports: verify those findings and build on them. Since schema 2.0 each finding has a `pillars` list (R Risk, Q Quadrant, P Pyramid, S Size, T Trust: would a failure be seen?); use it to group findings, and treat T findings as the first to verify.
 
 Before scanning, read `docs/testing/` and `docs/decisions/` if they exist. Use documented test strategy decisions to distinguish intentional coverage gaps from accidental omissions.
 

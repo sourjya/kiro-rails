@@ -62,7 +62,7 @@ export: `KR_CLAUDE_EXPORT=full bash scripts/export-to-claude.sh`.
 | `review-iac-consistency.md` | `b5f8976b6fef` | `commands/review-iac-consistency.md` | adapted | frontmatter reduced to `description`; cross-refs rewritten |
 | `review-observability.md` | `66d70732af85` | `commands/review-observability.md` | adapted | frontmatter reduced to `description`; cross-refs rewritten |
 | `review-spec-readiness.md` | `47925763a381` | `commands/review-spec-readiness.md` | adapted | frontmatter reduced to `description`; cross-refs rewritten |
-| `review-test-quality.md` | `13c05fb8e04c` | `commands/review-test-quality.md` | adapted | frontmatter reduced to `description`; cross-refs rewritten |
+| `review-test-quality.md` | `390983e84a34` | `commands/review-test-quality.md` | adapted | frontmatter reduced to `description`; cross-refs rewritten |
 | `review-ux-audit.md` | `f32e3d55cce2` | `commands/review-ux-audit.md` | adapted | frontmatter reduced to `description`; cross-refs rewritten |
 | `review-ux-live.md` | `8d48cf3b8ab3` | `commands/review-ux-live.md` | adapted | frontmatter reduced to `description`; cross-refs rewritten |
 | `review-ux-preflight.md` | `897761daddae` | `commands/review-ux-preflight.md` | adapted | frontmatter reduced to `description`; cross-refs rewritten |

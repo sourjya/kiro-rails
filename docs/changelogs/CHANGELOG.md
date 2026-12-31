@@ -41,6 +41,8 @@ Rolling policy: archive to CHANGELOG.YYYY-MM-DD.md when exceeding 500 lines.
 
 - **Test-quality hint no longer hides a broken Lacuna (KRL-113)** — `.kiro/hooks/test-quality-hint.json` dropped `|| true`; when `lacuna scan` exits 2 (bad install, no files checked, crash) it prints `lacuna: scan failed (exit 2) on <file>; run: lacuna scan --file <file>` instead of looking like a clean file. It still never blocks (`exit 0`). Applied from the Lacuna repo's fleet-update patch; `.claude/settings.json` regenerated. Tests: `tests/unit/test_test_quality_hint.sh` (6, new exit-2 case with a fake `lacuna`).
 
+- **`/review-test-quality` reads Lacuna findings schema 2.0 (KRL-114)** — Step 1 of `.kiro/prompts/review-test-quality.md` (and its generated `.claude/commands/` copy) now says each finding has a `pillars` list (R Risk, Q Quadrant, P Pyramid, S Size, T Trust) that replaced the v1 `rqps` object; group by it and verify T findings first. Applied from the Lacuna repo's fleet-update patch.
+
 ## 2026-12-12 - v0.20.2 - Hooks Run in Kiro CLI V3, Gate-Safe Commit Script, Codex Core Rules
 
 ### Added
