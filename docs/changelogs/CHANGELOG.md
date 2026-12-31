@@ -39,6 +39,8 @@ Rolling policy: archive to CHANGELOG.YYYY-MM-DD.md when exceeding 500 lines.
 
 - **Installer retries downloads and lists failures at the end (KRL-112)** — every `curl` in `install.sh` now goes through one `fetch` helper with `--retry 2 --retry-delay 1`, so a brief GitHub CDN miss on a just-pushed file no longer skips it. A file that still fails is warned inline as before and listed again after `Done!` with a count and a re-run hint; doc-template and overrides failures, silent before, are counted too (an overrides failure no longer aborts the install under `set -e`). Tests: `tests/unit/test_install_retry.sh` (5, fake `curl` on PATH, file:// base URL).
 
+- **Test-quality hint no longer hides a broken Lacuna (KRL-113)** — `.kiro/hooks/test-quality-hint.json` dropped `|| true`; when `lacuna scan` exits 2 (bad install, no files checked, crash) it prints `lacuna: scan failed (exit 2) on <file>; run: lacuna scan --file <file>` instead of looking like a clean file. It still never blocks (`exit 0`). Applied from the Lacuna repo's fleet-update patch; `.claude/settings.json` regenerated. Tests: `tests/unit/test_test_quality_hint.sh` (6, new exit-2 case with a fake `lacuna`).
+
 ## 2026-12-12 - v0.20.2 - Hooks Run in Kiro CLI V3, Gate-Safe Commit Script, Codex Core Rules
 
 ### Added

@@ -141,7 +141,7 @@
           },
           {
             "type": "command",
-            "command": "IN=$(cat); FP=$(printf '%s' \"$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"$FP\" | grep -qE '((^|/)(.*/)?tests?/.*)|((^|/)(.*/)?[^/]*\\.test\\.tsx?$)|((^|/)(.*/)?[^/]*\\.spec\\.ts$)'; then printf '%s' \"$IN\" | { KR_FILE=\"$(bash scripts/lib/hook-input.sh file_path)\"; if [ -n \"${KR_FILE}\" ] && command -v lacuna >/dev/null 2>&1; then lacuna scan --file \"${KR_FILE}\" --format hints --max-hints 3 2>/dev/null || true; fi; }; else echo OK; fi"
+            "command": "IN=$(cat); FP=$(printf '%s' \"$IN\" | bash scripts/lib/hook-input.sh file_path); if printf '%s' \"$FP\" | grep -qE '((^|/)(.*/)?tests?/.*)|((^|/)(.*/)?[^/]*\\.test\\.tsx?$)|((^|/)(.*/)?[^/]*\\.spec\\.ts$)'; then printf '%s' \"$IN\" | { KR_FILE=\"$(bash scripts/lib/hook-input.sh file_path)\"; if [ -n \"${KR_FILE}\" ] && command -v lacuna >/dev/null 2>&1; then lacuna scan --file \"${KR_FILE}\" --format hints --max-hints 3 2>/dev/null; KR_RC=$?; if [ \"${KR_RC}\" -eq 2 ]; then echo \"lacuna: scan failed (exit 2) on ${KR_FILE}; run: lacuna scan --file ${KR_FILE}\"; fi; fi; exit 0; }; else echo OK; fi"
           }
         ]
       }

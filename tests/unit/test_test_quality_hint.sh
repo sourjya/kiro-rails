@@ -69,6 +69,16 @@ OUT="$(cd "$P" && printf '%s' "$EVENT_NO_ASSERT" | PATH="$WORK/nolacuna" bash -c
 if [ "$RC" = 0 ] && [ -z "$OUT" ]; then r=0; else r=1; fi
 check "Lacuna absent -> silent, exit 0" "$r" "rc=$RC out=$OUT"
 
+# KRL-113: when Lacuna itself fails (exit 2: bad install, no files checked, crash)
+# the hook must say so in one line, not look like a clean file, and still exit 0.
+mkdir -p "$WORK/broken"
+printf '#!/usr/bin/env bash\necho "lacuna: internal error" >&2\nexit 2\n' > "$WORK/broken/lacuna"
+chmod +x "$WORK/broken/lacuna"
+OUT="$(cd "$P" && printf '%s' "$EVENT_OK" | PATH="$WORK/broken:/usr/bin:/bin" bash -c "$CMD" 2>&1)"; RC=$?
+if [ "$RC" = 0 ] && [ "$(printf '%s\n' "$OUT" | grep -c .)" = 1 ] \
+  && printf '%s' "$OUT" | grep -q "lacuna: scan failed (exit 2) on $P/tests/unit/test_ok.py"; then r=0; else r=1; fi
+check "KRL-113: Lacuna exit 2 -> one 'scan failed' line, exit 0" "$r" "rc=$RC out=$OUT"
+
 TRIGGER="$(jq -r '.hooks[0].trigger' "$HOOK")"
 TIMEOUT="$(jq -r '.hooks[0].timeout' "$HOOK")"
 if [ "$TRIGGER" = "PostFileSave" ] && [ "$TIMEOUT" = "10" ]; then r=0; else r=1; fi

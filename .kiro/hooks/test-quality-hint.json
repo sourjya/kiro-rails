@@ -3,12 +3,12 @@
   "hooks": [
     {
       "name": "test-quality-hint",
-      "description": "On saving a test file, asks Lacuna for up to 3 test-quality hints (missing assertions, weak checks). Never blocks: the gate owns blocking. Silent when the file is clean or Lacuna is not installed.",
+      "description": "On saving a test file, asks Lacuna for up to 3 test-quality hints (missing assertions, fixed sleeps, live HTTP). Never blocks: the gate owns blocking. Silent when the file is clean or Lacuna is not installed; prints one line when Lacuna itself fails (exit 2), so a broken install does not look like a clean file.",
       "trigger": "PostFileSave",
       "matcher": "((^|/)(.*/)?tests?/.*)|((^|/)(.*/)?[^/]*\\.test\\.tsx?$)|((^|/)(.*/)?[^/]*\\.spec\\.ts$)",
       "action": {
         "type": "command",
-        "command": "KR_FILE=\"$(bash scripts/lib/hook-input.sh file_path)\"; if [ -n \"${KR_FILE}\" ] && command -v lacuna >/dev/null 2>&1; then lacuna scan --file \"${KR_FILE}\" --format hints --max-hints 3 2>/dev/null || true; fi"
+        "command": "KR_FILE=\"$(bash scripts/lib/hook-input.sh file_path)\"; if [ -n \"${KR_FILE}\" ] && command -v lacuna >/dev/null 2>&1; then lacuna scan --file \"${KR_FILE}\" --format hints --max-hints 3 2>/dev/null; KR_RC=$?; if [ \"${KR_RC}\" -eq 2 ]; then echo \"lacuna: scan failed (exit 2) on ${KR_FILE}; run: lacuna scan --file ${KR_FILE}\"; fi; fi; exit 0"
       },
       "timeout": 10
     }
