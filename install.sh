@@ -251,6 +251,17 @@ done
 downloaded=0
 updated=0
 failed=0
+# Files whose download failed after retries; listed again in the final summary
+# (KRL-112) so a mid-stream warning that scrolls past is not the only signal.
+failed_files=()
+
+# fetch FILE - download $BASE_URL/FILE to FILE. Retries twice, 1s apart, because a
+# freshly pushed file can briefly miss the GitHub CDN (KRL-112). Returns curl's status.
+# shortcut: curl's --retry covers transient errors (timeouts, 408, 429, 5xx), not a 404;
+# add --retry-all-errors if CDN misses keep showing up as 404s (needs curl 7.71+).
+fetch() {
+  curl -fsSL --retry 2 --retry-delay 1 "$BASE_URL/$1" -o "$1" 2>/dev/null
+}
 
 total=${#MANAGED_FILES[@]}
 current=0
@@ -259,20 +270,22 @@ for file in "${MANAGED_FILES[@]}"; do
   current=$((current + 1))
   printf "\r  Downloading [%d/%d] %-60s" "$current" "$total" "$(basename "$file")"
   if [ -f "$file" ] && [ "$install_type" = "upgrade" ]; then
-    if curl -fsSL "$BASE_URL/$file" -o "$file" 2>/dev/null; then
+    if fetch "$file"; then
       updated=$((updated + 1))
     else
       echo ""
       echo "  Warning: could not download $file"
       failed=$((failed + 1))
+      failed_files+=("$file")
     fi
   else
-    if curl -fsSL "$BASE_URL/$file" -o "$file" 2>/dev/null; then
+    if fetch "$file"; then
       downloaded=$((downloaded + 1))
     else
       echo ""
       echo "  Warning: could not download $file"
       failed=$((failed + 1))
+      failed_files+=("$file")
     fi
   fi
 done
@@ -291,8 +304,11 @@ DOC_TEMPLATES=(
 
 for file in "${DOC_TEMPLATES[@]}"; do
   if [ ! -f "$file" ]; then
-    if curl -fsSL "$BASE_URL/$file" -o "$file" 2>/dev/null; then
+    if fetch "$file"; then
       downloaded=$((downloaded + 1))
+    else
+      failed=$((failed + 1))
+      failed_files+=("$file")
     fi
   fi
 done
@@ -347,8 +363,12 @@ if [ -f "$OVERRIDES_FILE" ]; then
   echo "  user-project-overrides.md exists - not modified."
 else
   # Download the template first
-  curl -fsSL "$BASE_URL/$OVERRIDES_FILE" -o "$OVERRIDES_FILE" 2>/dev/null
-  downloaded=$((downloaded + 1))
+  if fetch "$OVERRIDES_FILE"; then
+    downloaded=$((downloaded + 1))
+  else
+    failed=$((failed + 1))
+    failed_files+=("$OVERRIDES_FILE")
+  fi
 
   # Interactive prompts (skip if not a terminal, e.g. piped install)
   if [ -t 0 ]; then
@@ -575,6 +595,14 @@ else
   echo "Your customization file was not modified: .kiro/steering/user-project-overrides.md"
   echo ""
   echo "Review changes with: git diff"
+fi
+
+# Failed downloads, repeated at the very end so they cannot scroll past (KRL-112).
+if [ "$failed" -gt 0 ]; then
+  echo ""
+  echo "Warning: $failed file(s) failed to download:"
+  for file in "${failed_files[@]}"; do echo "  - $file"; done
+  echo "Re-run the installer to fetch them (a just-pushed file can take a minute to reach the CDN)."
 fi
 
 # ──────────────────────────────────────────────
